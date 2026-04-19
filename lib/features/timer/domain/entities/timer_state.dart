@@ -1,0 +1,32 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+import 'package:pulse/core/constants/timer_defaults.dart';
+import 'package:pulse/features/timer/domain/enums/timer_status.dart';
+
+part 'timer_state.freezed.dart';
+
+/// Immutable state of the timer at any point in time.
+///
+/// The reducer produces new instances via copyWith — state is never mutated.
+@freezed
+abstract class TimerState with _$TimerState {
+  const factory TimerState({
+    required TimerStatus status,
+    required int remainingSeconds,
+    required int focusDurationSeconds,
+    required int breakDurationSeconds,
+    required int completedSessions,
+  }) = _TimerState;
+
+  /// Initial idle state with default or user-configured durations.
+  factory TimerState.initial({
+    int focusMinutes = TimerDefaults.focusDurationMinutes,
+    int breakMinutes = TimerDefaults.breakDurationMinutes,
+  }) => TimerState(
+    status: TimerStatus.idle,
+    remainingSeconds: focusMinutes * 60,
+    focusDurationSeconds: focusMinutes * 60,
+    breakDurationSeconds: breakMinutes * 60,
+    completedSessions: 0,
+  );
+}

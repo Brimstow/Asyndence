@@ -75,3 +75,41 @@ These apply at all times without loading sub-files:
 3. **Optimize for change, not for reuse.** Code that's easy to delete is better than code that's easy to reuse.
 4. **Name things by what they do, not how they're implemented.** `BiometricProvider`, not `SynheartWearWrapper`.
 5. **One module, one reason to change.** If a module has two reasons to change, it's two modules.
+
+---
+
+## Enforcement Gates
+
+Automated compliance checks are available to validate adherence to these guidelines:
+
+**Run enforcement checks:**
+```bash
+# Windows (PowerShell)
+powershell -ExecutionPolicy Bypass -File .agents/enforce.ps1
+
+# Linux/Mac (Bash)
+bash .agents/enforce.sh
+```
+
+**What gets checked:**
+- ✓ Gate 1: Dependency direction (domain never imports Flutter/infrastructure)
+- ✓ Gate 2: Error handling (no empty catch blocks, no print() statements)
+- ✓ Gate 3: Repository interfaces (Either<Failure, T> pattern)
+- ✓ Gate 4: Feature isolation (no cross-feature imports)
+- ✓ Gate 5: Test coverage (≥80% recommended)
+- ✓ Gate 6: Logging compliance (no PII in logs)
+- ✓ Gate 7: Sealed failure classes
+- ✓ Gate 8: Cipher memory upload (captures session context for knowledge retention)
+
+See [`.agents/enforcement-gates.md`](.agents/enforcement-gates.md) for detailed rules and implementation.
+
+**Cipher Memory Upload:**
+After successful development sessions, upload context to Cipher memory:
+```bash
+powershell -ExecutionPolicy Bypass -File .agents/upload-to-cipher.ps1
+```
+
+This captures features, tests, bug fixes, and architecture decisions for future reference.
+See [`.agents/gate-8-cipher-upload.md`](.agents/gate-8-cipher-upload.md) for details.
+
+**Pre-commit hook:** Add to `.git/hooks/pre-commit` to enforce before commits.

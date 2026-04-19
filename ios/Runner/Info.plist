@@ -66,5 +66,17 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>PULSE needs Bluetooth access to connect to heart rate monitors and collect biometric data during your focus sessions.</string>
+	<key>NSBluetoothPeripheralUsageDescription</key>
+	<string>PULSE needs Bluetooth access to connect to heart rate monitors and collect biometric data during your focus sessions.</string>
+	<key>NSHealthShareUsageDescription</key>
+	<string>PULSE needs access to your heart rate data from HealthKit to track your biometric response during focus sessions.</string>
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>PULSE needs permission to save heart rate data to HealthKit for your records.</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>bluetooth-central</string>
+	</array>
 </dict>
 </plist>

@@ -1,0 +1,54 @@
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:pulse/features/settings/data/shared_prefs_settings_repository.dart';
+import 'package:pulse/features/settings/domain/entities/user_settings.dart';
+import 'package:pulse/features/settings/domain/repositories/settings_repository.dart';
+
+part 'settings_notifier.g.dart';
+
+/// Provides the SharedPreferences instance.
+@Riverpod(keepAlive: true)
+Future<SharedPreferences> sharedPreferences(SharedPreferencesRef ref) =>
+    SharedPreferences.getInstance();
+
+/// Provides the settings repository.
+@Riverpod(keepAlive: true)
+SettingsRepository settingsRepository(SettingsRepositoryRef ref) {
+  final prefs = ref.watch(sharedPreferencesProvider).requireValue;
+  return SharedPrefsSettingsRepository(prefs);
+}
+
+/// Manages loading and saving user settings.
+///
+/// AsyncNotifier because initial load is async (SharedPreferences).
+@Riverpod(keepAlive: true)
+class SettingsNotifier extends _$SettingsNotifier {
+  @override
+  Future<UserSettings> build() async {
+    final repo = ref.watch(settingsRepositoryProvider);
+    final result = await repo.load();
+    return result.fold(
+      (failure) => const UserSettings(),
+      (settings) => settings,
+    );
+  }
+
+  Future<void> updateFocusMinutes(int minutes) async {
+    final current = state.valueOrNull ?? const UserSettings();
+    final updated = current.copyWith(focusMinutes: minutes);
+    await _persist(updated);
+  }
+
+  Future<void> updateBreakMinutes(int minutes) async {
+    final current = state.valueOrNull ?? const UserSettings();
+    final updated = current.copyWith(breakMinutes: minutes);
+    await _persist(updated);
+  }
+
+  Future<void> _persist(UserSettings settings) async {
+    state = AsyncData(settings);
+    final repo = ref.read(settingsRepositoryProvider);
+    await repo.save(settings);
+  }
+}

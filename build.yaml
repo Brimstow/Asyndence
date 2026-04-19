@@ -1,0 +1,8 @@
+targets:
+  $default:
+    builders:
+      freezed:
+        options:
+          # Disable formatting to prevent single-line getter compression
+          format: false
+
