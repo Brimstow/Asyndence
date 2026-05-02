@@ -1,0 +1,31 @@
+# CODEOWNERS — PULSE (Ultradian Focus Timer)
+# All changes require review from the code owner.
+# This file works with branch protection rules (GitHub Pro/Enterprise)
+# and serves as documentation for required reviewers on free plans.
+
+# Default: all changes require @Brimstow review
+* @Brimstow
+
+# Security-critical paths — biometric data handling
+.agents/security.md @Brimstow
+lib/core/platform/ @Brimstow
+lib/features/biometric/ @Brimstow
+
+# Domain layer — business logic (innermost layer)
+lib/core/domain/ @Brimstow
+
+# Platform bindings — FFI and native integration
+lib/core/platform/bindings/ @Brimstow
+windows/ @Brimstow
+android/ @Brimstow
+ios/ @Brimstow
+macos/ @Brimstow
+linux/ @Brimstow
+
+# CI/CD and enforcement
+.agents/ @Brimstow
+.github/ @Brimstow
+
+# Dependencies — supply chain risk
+pubspec.yaml @Brimstow
+pubspec.lock @Brimstow
