@@ -141,7 +141,7 @@ class WindowsPlatformService with TrayListener implements PlatformService {
     if (_tempIcoPath != null) {
       try {
         await File(_tempIcoPath!).delete();
-      } catch (e, stackTrace) {
+      } catch (e) {
         // Log but don't throw - temp file cleanup is non-critical
         debugPrint('Failed to delete temp icon file: $e');
       } finally {

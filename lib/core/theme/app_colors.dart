@@ -23,4 +23,10 @@ abstract final class AppColors {
   // Semantic
   static const Color error = Color(0xFFCF6679);
   static const Color onError = Color(0xFF1E1E1E);
+  static const Color warning = Color(0xFFFFB74D);
+
+  // Breathing phases — teal family with luminosity shifts
+  static const Color breathingInhale = Color(0xFF5EDDD4);
+  static const Color breathingHold = Color(0xFF45B7AA);
+  static const Color breathingExhale = Color(0xFF3EBDB4);
 }

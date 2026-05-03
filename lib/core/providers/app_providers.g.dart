@@ -24,9 +24,8 @@ String _$userSettingsHash() => r'cf4f16d198e82fddf3f6d318a1aaf1349a51bdfc';
 final userSettingsProvider = AutoDisposeProvider<UserSettings>.internal(
   userSettings,
   name: r'userSettingsProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$userSettingsHash,
+  debugGetCreateSourceHash:
+      const bool.fromEnvironment('dart.vm.product') ? null : _$userSettingsHash,
   dependencies: null,
   allTransitiveDependencies: null,
 );
