@@ -22,9 +22,9 @@ void main() {
     ) async {
       // Arrange & Act
       await tester.pumpWidget(
-        ProviderScope(
+        const ProviderScope(
           child: MaterialApp(
-            home: Scaffold(body: const DeviceConnectionButton()),
+            home: Scaffold(body: DeviceConnectionButton()),
           ),
         ),
       );
@@ -46,8 +46,8 @@ void main() {
               () => TestBiometricConnectionStatus(ConnectionStatus.scanning),
             ),
           ],
-          child: MaterialApp(
-            home: Scaffold(body: const DeviceConnectionButton()),
+          child: const MaterialApp(
+            home: Scaffold(body: DeviceConnectionButton()),
           ),
         ),
       );
@@ -68,8 +68,8 @@ void main() {
               () => TestBiometricConnectionStatus(ConnectionStatus.connecting),
             ),
           ],
-          child: MaterialApp(
-            home: Scaffold(body: const DeviceConnectionButton()),
+          child: const MaterialApp(
+            home: Scaffold(body: DeviceConnectionButton()),
           ),
         ),
       );
@@ -89,8 +89,8 @@ void main() {
               () => TestBiometricConnectionStatus(ConnectionStatus.connected),
             ),
           ],
-          child: MaterialApp(
-            home: Scaffold(body: const DeviceConnectionButton()),
+          child: const MaterialApp(
+            home: Scaffold(body: DeviceConnectionButton()),
           ),
         ),
       );
@@ -112,8 +112,8 @@ void main() {
               () => TestBiometricConnectionStatus(ConnectionStatus.streaming),
             ),
           ],
-          child: MaterialApp(
-            home: Scaffold(body: const DeviceConnectionButton()),
+          child: const MaterialApp(
+            home: Scaffold(body: DeviceConnectionButton()),
           ),
         ),
       );
@@ -134,8 +134,8 @@ void main() {
               () => TestBiometricConnectionStatus(ConnectionStatus.error),
             ),
           ],
-          child: MaterialApp(
-            home: Scaffold(body: const DeviceConnectionButton()),
+          child: const MaterialApp(
+            home: Scaffold(body: DeviceConnectionButton()),
           ),
         ),
       );
@@ -158,8 +158,8 @@ void main() {
                   TestBiometricConnectionStatus(ConnectionStatus.disconnected),
             ),
           ],
-          child: MaterialApp(
-            home: Scaffold(body: const DeviceConnectionButton()),
+          child: const MaterialApp(
+            home: Scaffold(body: DeviceConnectionButton()),
           ),
         ),
       );
@@ -178,8 +178,8 @@ void main() {
               () => TestBiometricConnectionStatus(ConnectionStatus.connected),
             ),
           ],
-          child: MaterialApp(
-            home: Scaffold(body: const DeviceConnectionButton()),
+          child: const MaterialApp(
+            home: Scaffold(body: DeviceConnectionButton()),
           ),
         ),
       );
@@ -200,8 +200,8 @@ void main() {
               () => TestBiometricConnectionStatus(ConnectionStatus.connecting),
             ),
           ],
-          child: MaterialApp(
-            home: Scaffold(body: const DeviceConnectionButton()),
+          child: const MaterialApp(
+            home: Scaffold(body: DeviceConnectionButton()),
           ),
         ),
       );

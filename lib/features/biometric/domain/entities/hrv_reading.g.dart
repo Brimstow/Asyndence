@@ -13,15 +13,18 @@ _$HrvReadingImpl _$$HrvReadingImplFromJson(Map<String, dynamic> json) =>
       timestamp: DateTime.parse(json['timestamp'] as String),
       sessionId: json['sessionId'] as String?,
       deviceId: json['deviceId'] as String?,
-      dataSource:
-          $enumDecodeNullable(
-            _$BiometricDataSourceTypeEnumMap,
-            json['dataSource'],
-          ) ??
+      dataSource: $enumDecodeNullable(
+              _$BiometricDataSourceTypeEnumMap, json['dataSource']) ??
           BiometricDataSourceType.unknown,
       synced: json['synced'] as bool? ?? false,
       createdAt: DateTime.parse(json['createdAt'] as String),
       updatedAt: DateTime.parse(json['updatedAt'] as String),
+      serverUpdatedAt: json['serverUpdatedAt'] == null
+          ? null
+          : DateTime.parse(json['serverUpdatedAt'] as String),
+      syncedAt: json['syncedAt'] == null
+          ? null
+          : DateTime.parse(json['syncedAt'] as String),
     );
 
 Map<String, dynamic> _$$HrvReadingImplToJson(_$HrvReadingImpl instance) =>
@@ -35,6 +38,8 @@ Map<String, dynamic> _$$HrvReadingImplToJson(_$HrvReadingImpl instance) =>
       'synced': instance.synced,
       'createdAt': instance.createdAt.toIso8601String(),
       'updatedAt': instance.updatedAt.toIso8601String(),
+      'serverUpdatedAt': instance.serverUpdatedAt?.toIso8601String(),
+      'syncedAt': instance.syncedAt?.toIso8601String(),
     };
 
 const _$BiometricDataSourceTypeEnumMap = {

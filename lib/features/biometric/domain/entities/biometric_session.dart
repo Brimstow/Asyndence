@@ -25,6 +25,8 @@ class BiometricSession with _$BiometricSession {
     @Default(false) bool synced,
     required DateTime createdAt,
     required DateTime updatedAt,
+    DateTime? serverUpdatedAt,
+    DateTime? syncedAt,
   }) = _BiometricSession;
 
   const BiometricSession._();

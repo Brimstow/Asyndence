@@ -87,8 +87,7 @@ class _MetricsGrid extends StatelessWidget {
   const _MetricsGrid({required this.reading});
 
   @override
-  Widget build(BuildContext context) {
-    return Column(
+  Widget build(BuildContext context) => Column(
       children: [
         Align(
           alignment: Alignment.centerLeft,
@@ -160,7 +159,6 @@ class _MetricsGrid extends StatelessWidget {
         ),
       ],
     );
-  }
 
   String _formatTimestamp(DateTime timestamp) {
     final now = DateTime.now();
@@ -220,8 +218,7 @@ class _PrimaryMetricCard extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
-    return Container(
+  Widget build(BuildContext context) => Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: color.withOpacity(0.1),
@@ -268,7 +265,6 @@ class _PrimaryMetricCard extends StatelessWidget {
         ],
       ),
     );
-  }
 }
 
 /// Small card for secondary metrics
@@ -286,8 +282,7 @@ class _SecondaryMetricCard extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
-    return Tooltip(
+  Widget build(BuildContext context) => Tooltip(
       message: tooltip,
       child: Container(
         padding: const EdgeInsets.all(12),
@@ -332,5 +327,4 @@ class _SecondaryMetricCard extends StatelessWidget {
         ),
       ),
     );
-  }
 }

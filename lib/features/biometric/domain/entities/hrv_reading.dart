@@ -22,6 +22,8 @@ class HrvReading with _$HrvReading {
     @Default(false) bool synced,
     required DateTime createdAt,
     required DateTime updatedAt,
+    DateTime? serverUpdatedAt,
+    DateTime? syncedAt,
   }) = _HrvReading;
 
   const HrvReading._();

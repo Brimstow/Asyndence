@@ -18,14 +18,14 @@ String _$biometricErrorNotifierHash() =>
 @ProviderFor(BiometricErrorNotifier)
 final biometricErrorNotifierProvider =
     AutoDisposeNotifierProvider<BiometricErrorNotifier, Failure?>.internal(
-      BiometricErrorNotifier.new,
-      name: r'biometricErrorNotifierProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$biometricErrorNotifierHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+  BiometricErrorNotifier.new,
+  name: r'biometricErrorNotifierProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$biometricErrorNotifierHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
 
 typedef _$BiometricErrorNotifier = AutoDisposeNotifier<Failure?>;
 // ignore_for_file: type=lint

@@ -21,7 +21,7 @@ return _HrvReading.fromJson(json);
 /// @nodoc
 mixin _$HrvReading {
 
- String get id => throw _privateConstructorUsedError; HrvMetrics get metrics => throw _privateConstructorUsedError; DateTime get timestamp => throw _privateConstructorUsedError; String? get sessionId => throw _privateConstructorUsedError; String? get deviceId => throw _privateConstructorUsedError; BiometricDataSourceType get dataSource => throw _privateConstructorUsedError; bool get synced => throw _privateConstructorUsedError; DateTime get createdAt => throw _privateConstructorUsedError; DateTime get updatedAt => throw _privateConstructorUsedError;
+ String get id => throw _privateConstructorUsedError; HrvMetrics get metrics => throw _privateConstructorUsedError; DateTime get timestamp => throw _privateConstructorUsedError; String? get sessionId => throw _privateConstructorUsedError; String? get deviceId => throw _privateConstructorUsedError; BiometricDataSourceType get dataSource => throw _privateConstructorUsedError; bool get synced => throw _privateConstructorUsedError; DateTime get createdAt => throw _privateConstructorUsedError; DateTime get updatedAt => throw _privateConstructorUsedError; DateTime? get serverUpdatedAt => throw _privateConstructorUsedError; DateTime? get syncedAt => throw _privateConstructorUsedError;
 
 
 
@@ -42,7 +42,7 @@ abstract class $HrvReadingCopyWith<$Res>  {
   factory $HrvReadingCopyWith(HrvReading value, $Res Function(HrvReading) then) = _$HrvReadingCopyWithImpl<$Res, HrvReading>;
 @useResult
 $Res call({
- String id, HrvMetrics metrics, DateTime timestamp, String? sessionId, String? deviceId, BiometricDataSourceType dataSource, bool synced, DateTime createdAt, DateTime updatedAt
+ String id, HrvMetrics metrics, DateTime timestamp, String? sessionId, String? deviceId, BiometricDataSourceType dataSource, bool synced, DateTime createdAt, DateTime updatedAt, DateTime? serverUpdatedAt, DateTime? syncedAt
 });
 
 
@@ -60,7 +60,7 @@ class _$HrvReadingCopyWithImpl<$Res,$Val extends HrvReading> implements $HrvRead
 
 /// Create a copy of HrvReading
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? metrics = null,Object? timestamp = null,Object? sessionId = freezed,Object? deviceId = freezed,Object? dataSource = null,Object? synced = null,Object? createdAt = null,Object? updatedAt = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? metrics = null,Object? timestamp = null,Object? sessionId = freezed,Object? deviceId = freezed,Object? dataSource = null,Object? synced = null,Object? createdAt = null,Object? updatedAt = null,Object? serverUpdatedAt = freezed,Object? syncedAt = freezed,}) {
   return _then(_value.copyWith(
 id: null == id ? _value.id : id // ignore: cast_nullable_to_non_nullable
 as String,metrics: null == metrics ? _value.metrics : metrics // ignore: cast_nullable_to_non_nullable
@@ -71,7 +71,9 @@ as String?,dataSource: null == dataSource ? _value.dataSource : dataSource // ig
 as BiometricDataSourceType,synced: null == synced ? _value.synced : synced // ignore: cast_nullable_to_non_nullable
 as bool,createdAt: null == createdAt ? _value.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime,updatedAt: null == updatedAt ? _value.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
-as DateTime,
+as DateTime,serverUpdatedAt: freezed == serverUpdatedAt ? _value.serverUpdatedAt : serverUpdatedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,syncedAt: freezed == syncedAt ? _value.syncedAt : syncedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,
   )as $Val);
 }
 /// Create a copy of HrvReading
@@ -92,7 +94,7 @@ abstract class _$$HrvReadingImplCopyWith<$Res> implements $HrvReadingCopyWith<$R
   factory _$$HrvReadingImplCopyWith(_$HrvReadingImpl value, $Res Function(_$HrvReadingImpl) then) = __$$HrvReadingImplCopyWithImpl<$Res>;
 @override @useResult
 $Res call({
- String id, HrvMetrics metrics, DateTime timestamp, String? sessionId, String? deviceId, BiometricDataSourceType dataSource, bool synced, DateTime createdAt, DateTime updatedAt
+ String id, HrvMetrics metrics, DateTime timestamp, String? sessionId, String? deviceId, BiometricDataSourceType dataSource, bool synced, DateTime createdAt, DateTime updatedAt, DateTime? serverUpdatedAt, DateTime? syncedAt
 });
 
 
@@ -107,7 +109,7 @@ class __$$HrvReadingImplCopyWithImpl<$Res> extends _$HrvReadingCopyWithImpl<$Res
 
 /// Create a copy of HrvReading
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? metrics = null,Object? timestamp = null,Object? sessionId = freezed,Object? deviceId = freezed,Object? dataSource = null,Object? synced = null,Object? createdAt = null,Object? updatedAt = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? metrics = null,Object? timestamp = null,Object? sessionId = freezed,Object? deviceId = freezed,Object? dataSource = null,Object? synced = null,Object? createdAt = null,Object? updatedAt = null,Object? serverUpdatedAt = freezed,Object? syncedAt = freezed,}) {
   return _then(_$HrvReadingImpl(
 id: null == id ? _value.id : id // ignore: cast_nullable_to_non_nullable
 as String,metrics: null == metrics ? _value.metrics : metrics // ignore: cast_nullable_to_non_nullable
@@ -118,7 +120,9 @@ as String?,dataSource: null == dataSource ? _value.dataSource : dataSource // ig
 as BiometricDataSourceType,synced: null == synced ? _value.synced : synced // ignore: cast_nullable_to_non_nullable
 as bool,createdAt: null == createdAt ? _value.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime,updatedAt: null == updatedAt ? _value.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
-as DateTime,
+as DateTime,serverUpdatedAt: freezed == serverUpdatedAt ? _value.serverUpdatedAt : serverUpdatedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,syncedAt: freezed == syncedAt ? _value.syncedAt : syncedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,
   ));
 }
 
@@ -129,7 +133,7 @@ as DateTime,
 @JsonSerializable()
 
 class _$HrvReadingImpl extends _HrvReading  {
-  const _$HrvReadingImpl({required this.id, required this.metrics, required this.timestamp, this.sessionId, this.deviceId, this.dataSource = BiometricDataSourceType.unknown, this.synced = false, required this.createdAt, required this.updatedAt}): super._();
+  const _$HrvReadingImpl({required this.id, required this.metrics, required this.timestamp, this.sessionId, this.deviceId, this.dataSource = BiometricDataSourceType.unknown, this.synced = false, required this.createdAt, required this.updatedAt, this.serverUpdatedAt, this.syncedAt}): super._();
 
   factory _$HrvReadingImpl.fromJson(Map<String, dynamic> json) => _$$HrvReadingImplFromJson(json);
 
@@ -142,21 +146,23 @@ class _$HrvReadingImpl extends _HrvReading  {
 @override@JsonKey() final  bool synced;
 @override final  DateTime createdAt;
 @override final  DateTime updatedAt;
+@override final  DateTime? serverUpdatedAt;
+@override final  DateTime? syncedAt;
 
 @override
 String toString() {
-  return 'HrvReading(id: $id, metrics: $metrics, timestamp: $timestamp, sessionId: $sessionId, deviceId: $deviceId, dataSource: $dataSource, synced: $synced, createdAt: $createdAt, updatedAt: $updatedAt)';
+  return 'HrvReading(id: $id, metrics: $metrics, timestamp: $timestamp, sessionId: $sessionId, deviceId: $deviceId, dataSource: $dataSource, synced: $synced, createdAt: $createdAt, updatedAt: $updatedAt, serverUpdatedAt: $serverUpdatedAt, syncedAt: $syncedAt)';
 }
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _$HrvReadingImpl&&(identical(other.id, id) || other.id == id)&&(identical(other.metrics, metrics) || other.metrics == metrics)&&(identical(other.timestamp, timestamp) || other.timestamp == timestamp)&&(identical(other.sessionId, sessionId) || other.sessionId == sessionId)&&(identical(other.deviceId, deviceId) || other.deviceId == deviceId)&&(identical(other.dataSource, dataSource) || other.dataSource == dataSource)&&(identical(other.synced, synced) || other.synced == synced)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _$HrvReadingImpl&&(identical(other.id, id) || other.id == id)&&(identical(other.metrics, metrics) || other.metrics == metrics)&&(identical(other.timestamp, timestamp) || other.timestamp == timestamp)&&(identical(other.sessionId, sessionId) || other.sessionId == sessionId)&&(identical(other.deviceId, deviceId) || other.deviceId == deviceId)&&(identical(other.dataSource, dataSource) || other.dataSource == dataSource)&&(identical(other.synced, synced) || other.synced == synced)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.serverUpdatedAt, serverUpdatedAt) || other.serverUpdatedAt == serverUpdatedAt)&&(identical(other.syncedAt, syncedAt) || other.syncedAt == syncedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,metrics,timestamp,sessionId,deviceId,dataSource,synced,createdAt,updatedAt);
+int get hashCode => Object.hash(runtimeType,id,metrics,timestamp,sessionId,deviceId,dataSource,synced,createdAt,updatedAt,serverUpdatedAt,syncedAt);
 
 /// Create a copy of HrvReading
 /// with the given fields replaced by the non-null parameter values.
@@ -179,12 +185,12 @@ Map<String, dynamic> toJson() {
 
 
 abstract class _HrvReading extends HrvReading {
-  const factory _HrvReading({required final  String id, required final  HrvMetrics metrics, required final  DateTime timestamp, final  String? sessionId, final  String? deviceId, final  BiometricDataSourceType dataSource, final  bool synced, required final  DateTime createdAt, required final  DateTime updatedAt}) = _$HrvReadingImpl;
+  const factory _HrvReading({required final  String id, required final  HrvMetrics metrics, required final  DateTime timestamp, final  String? sessionId, final  String? deviceId, final  BiometricDataSourceType dataSource, final  bool synced, required final  DateTime createdAt, required final  DateTime updatedAt, final  DateTime? serverUpdatedAt, final  DateTime? syncedAt}) = _$HrvReadingImpl;
   const _HrvReading._(): super._();
 
   factory _HrvReading.fromJson(Map<String, dynamic> json) = _$HrvReadingImpl.fromJson;
 
-@override String get id;@override HrvMetrics get metrics;@override DateTime get timestamp;@override String? get sessionId;@override String? get deviceId;@override BiometricDataSourceType get dataSource;@override bool get synced;@override DateTime get createdAt;@override DateTime get updatedAt;
+@override String get id;@override HrvMetrics get metrics;@override DateTime get timestamp;@override String? get sessionId;@override String? get deviceId;@override BiometricDataSourceType get dataSource;@override bool get synced;@override DateTime get createdAt;@override DateTime get updatedAt;@override DateTime? get serverUpdatedAt;@override DateTime? get syncedAt;
 /// Create a copy of HrvReading
 /// with the given fields replaced by the non-null parameter values.
 @override @JsonKey(includeFromJson: false, includeToJson: false)

@@ -35,13 +35,15 @@ class HrvReadingModelAdapter extends TypeAdapter<HrvReadingModel> {
       createdAt: fields[15] as DateTime,
       updatedAt: fields[16] as DateTime,
       dataSource: fields[17] == null ? 'unknown' : fields[17] as String,
+      serverUpdatedAt: fields[18] as DateTime?,
+      syncedAt: fields[19] as DateTime?,
     );
   }
 
   @override
   void write(BinaryWriter writer, HrvReadingModel obj) {
     writer
-      ..writeByte(18)
+      ..writeByte(20)
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)
@@ -77,7 +79,11 @@ class HrvReadingModelAdapter extends TypeAdapter<HrvReadingModel> {
       ..writeByte(16)
       ..write(obj.updatedAt)
       ..writeByte(17)
-      ..write(obj.dataSource);
+      ..write(obj.dataSource)
+      ..writeByte(18)
+      ..write(obj.serverUpdatedAt)
+      ..writeByte(19)
+      ..write(obj.syncedAt);
   }
 
   @override

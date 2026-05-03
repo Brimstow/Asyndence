@@ -1,6 +1,7 @@
 import 'package:flutter_blue_plus/flutter_blue_plus.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import 'package:pulse/core/data/sync/sync_providers.dart';
 import 'package:pulse/features/biometric/application/error_notifier.dart';
 import 'package:pulse/features/biometric/data/datasources/ble_device_scanner.dart';
 import 'package:pulse/features/biometric/data/datasources/health_platform_service.dart';
@@ -68,12 +69,14 @@ Future<BiometricRepository> biometricRepository(
     localBiometricDatasourceProvider.future,
   );
   final mockDatasource = ref.watch(mockBiometricDatasourceProvider);
+  final outbox = ref.watch(outboxProvider);
 
   return BiometricRepositoryImpl(
     bleScanner: scanner,
     healthService: healthService,
     localDatasource: localDatasource,
     mockDatasource: mockDatasource,
+    outbox: outbox,
   );
 }
 
@@ -256,3 +259,30 @@ class BiometricConnectionController extends _$BiometricConnectionController {
   }
 }
 
+// ============================================================================
+// HRV Reading Buffer
+// ============================================================================
+
+/// Accumulates live HRV readings up to [maxSize] entries.
+///
+/// Used by the biometric dashboard to feed the HRV chart and
+/// intensity classifier with a rolling window of readings.
+@riverpod
+class HrvReadingBuffer extends _$HrvReadingBuffer {
+  static const maxSize = 60;
+
+  @override
+  List<HrvReading> build() {
+    ref.listen(liveHrvReadingsProvider, (_, next) {
+      next.whenData((reading) {
+        final current = List<HrvReading>.of(state);
+        current.add(reading);
+        if (current.length > maxSize) {
+          current.removeAt(0);
+        }
+        state = current;
+      });
+    });
+    return const [];
+  }
+}

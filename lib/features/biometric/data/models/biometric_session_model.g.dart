@@ -38,13 +38,15 @@ class BiometricSessionModelAdapter extends TypeAdapter<BiometricSessionModel> {
       finalSdnn: (fields[18] as num?)?.toDouble(),
       finalCalculatedAt: fields[19] as DateTime?,
       intensityLevel: fields[20] as String?,
+      serverUpdatedAt: fields[21] as DateTime?,
+      syncedAt: fields[22] as DateTime?,
     );
   }
 
   @override
   void write(BinaryWriter writer, BiometricSessionModel obj) {
     writer
-      ..writeByte(21)
+      ..writeByte(23)
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)
@@ -86,7 +88,11 @@ class BiometricSessionModelAdapter extends TypeAdapter<BiometricSessionModel> {
       ..writeByte(19)
       ..write(obj.finalCalculatedAt)
       ..writeByte(20)
-      ..write(obj.intensityLevel);
+      ..write(obj.intensityLevel)
+      ..writeByte(21)
+      ..write(obj.serverUpdatedAt)
+      ..writeByte(22)
+      ..write(obj.syncedAt);
   }
 
   @override

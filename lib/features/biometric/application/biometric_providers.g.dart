@@ -74,19 +74,19 @@ String _$localBiometricDatasourceHash() =>
 @ProviderFor(localBiometricDatasource)
 final localBiometricDatasourceProvider =
     FutureProvider<LocalBiometricDatasource>.internal(
-      localBiometricDatasource,
-      name: r'localBiometricDatasourceProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$localBiometricDatasourceHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+  localBiometricDatasource,
+  name: r'localBiometricDatasourceProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$localBiometricDatasourceHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
 
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
-typedef LocalBiometricDatasourceRef =
-    FutureProviderRef<LocalBiometricDatasource>;
+typedef LocalBiometricDatasourceRef
+    = FutureProviderRef<LocalBiometricDatasource>;
 String _$mockBiometricDatasourceHash() =>
     r'48f42c60ef444573372336df1d7f4104ef997152';
 
@@ -96,20 +96,20 @@ String _$mockBiometricDatasourceHash() =>
 @ProviderFor(mockBiometricDatasource)
 final mockBiometricDatasourceProvider =
     Provider<MockBiometricDatasource>.internal(
-      mockBiometricDatasource,
-      name: r'mockBiometricDatasourceProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$mockBiometricDatasourceHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+  mockBiometricDatasource,
+  name: r'mockBiometricDatasourceProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$mockBiometricDatasourceHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
 
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef MockBiometricDatasourceRef = ProviderRef<MockBiometricDatasource>;
 String _$biometricRepositoryHash() =>
-    r'dba49c852dd14d0500c3a0e9a1a86947a0518365';
+    r'40e27f43ff4c3d97efc7e0a3bf3cc196a10f5073';
 
 /// Provider for Biometric Repository
 ///
@@ -120,14 +120,14 @@ String _$biometricRepositoryHash() =>
 @ProviderFor(biometricRepository)
 final biometricRepositoryProvider =
     FutureProvider<BiometricRepository>.internal(
-      biometricRepository,
-      name: r'biometricRepositoryProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$biometricRepositoryHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+  biometricRepository,
+  name: r'biometricRepositoryProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$biometricRepositoryHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
 
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
@@ -142,14 +142,14 @@ String _$bleScanResultsHash() => r'88a591f2a267dcf33ffcaaadc61791fad427c8ec';
 @ProviderFor(bleScanResults)
 final bleScanResultsProvider =
     AutoDisposeStreamProvider<List<ScanResult>>.internal(
-      bleScanResults,
-      name: r'bleScanResultsProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$bleScanResultsHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+  bleScanResults,
+  name: r'bleScanResultsProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$bleScanResultsHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
 
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
@@ -206,19 +206,16 @@ String _$biometricConnectionStatusHash() =>
 ///
 /// Copied from [BiometricConnectionStatus].
 @ProviderFor(BiometricConnectionStatus)
-final biometricConnectionStatusProvider =
-    AutoDisposeNotifierProvider<
-      BiometricConnectionStatus,
-      ConnectionStatus
-    >.internal(
-      BiometricConnectionStatus.new,
-      name: r'biometricConnectionStatusProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$biometricConnectionStatusHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+final biometricConnectionStatusProvider = AutoDisposeNotifierProvider<
+    BiometricConnectionStatus, ConnectionStatus>.internal(
+  BiometricConnectionStatus.new,
+  name: r'biometricConnectionStatusProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$biometricConnectionStatusHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
 
 typedef _$BiometricConnectionStatus = AutoDisposeNotifier<ConnectionStatus>;
 String _$selectedDataSourceHash() =>
@@ -235,14 +232,14 @@ String _$selectedDataSourceHash() =>
 @ProviderFor(SelectedDataSource)
 final selectedDataSourceProvider =
     AutoDisposeNotifierProvider<SelectedDataSource, String>.internal(
-      SelectedDataSource.new,
-      name: r'selectedDataSourceProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$selectedDataSourceHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+  SelectedDataSource.new,
+  name: r'selectedDataSourceProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$selectedDataSourceHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
 
 typedef _$SelectedDataSource = AutoDisposeNotifier<String>;
 String _$connectedDeviceNameHash() =>
@@ -256,14 +253,14 @@ String _$connectedDeviceNameHash() =>
 @ProviderFor(ConnectedDeviceName)
 final connectedDeviceNameProvider =
     AutoDisposeNotifierProvider<ConnectedDeviceName, String?>.internal(
-      ConnectedDeviceName.new,
-      name: r'connectedDeviceNameProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$connectedDeviceNameHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+  ConnectedDeviceName.new,
+  name: r'connectedDeviceNameProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$connectedDeviceNameHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
 
 typedef _$ConnectedDeviceName = AutoDisposeNotifier<String?>;
 String _$bleScanControllerHash() => r'4a810ea5032c62104a7366e60e45310b624d38ea';
@@ -276,14 +273,14 @@ String _$bleScanControllerHash() => r'4a810ea5032c62104a7366e60e45310b624d38ea';
 @ProviderFor(BleScanController)
 final bleScanControllerProvider =
     AutoDisposeNotifierProvider<BleScanController, void>.internal(
-      BleScanController.new,
-      name: r'bleScanControllerProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$bleScanControllerHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+  BleScanController.new,
+  name: r'bleScanControllerProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$bleScanControllerHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
 
 typedef _$BleScanController = AutoDisposeNotifier<void>;
 String _$biometricConnectionControllerHash() =>
@@ -297,15 +294,36 @@ String _$biometricConnectionControllerHash() =>
 @ProviderFor(BiometricConnectionController)
 final biometricConnectionControllerProvider =
     AutoDisposeNotifierProvider<BiometricConnectionController, void>.internal(
-      BiometricConnectionController.new,
-      name: r'biometricConnectionControllerProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$biometricConnectionControllerHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+  BiometricConnectionController.new,
+  name: r'biometricConnectionControllerProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$biometricConnectionControllerHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
 
 typedef _$BiometricConnectionController = AutoDisposeNotifier<void>;
+String _$hrvReadingBufferHash() => r'58f482e33d0eae9c0b4db1f1a1a7ad97403509e5';
+
+/// Accumulates live HRV readings up to [maxSize] entries.
+///
+/// Used by the biometric dashboard to feed the HRV chart and
+/// intensity classifier with a rolling window of readings.
+///
+/// Copied from [HrvReadingBuffer].
+@ProviderFor(HrvReadingBuffer)
+final hrvReadingBufferProvider =
+    AutoDisposeNotifierProvider<HrvReadingBuffer, List<HrvReading>>.internal(
+  HrvReadingBuffer.new,
+  name: r'hrvReadingBufferProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$hrvReadingBufferHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
+
+typedef _$HrvReadingBuffer = AutoDisposeNotifier<List<HrvReading>>;
 // ignore_for_file: type=lint
 // ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

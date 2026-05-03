@@ -1,8 +1,10 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_blue_plus/flutter_blue_plus.dart';
 
 import 'package:pulse/core/utils/either.dart';
+import 'package:pulse/core/data/sync/outbox.dart';
 import 'package:pulse/core/domain/failures/failure.dart';
 import 'package:pulse/features/biometric/data/datasources/ble_device_scanner.dart';
 import 'package:pulse/features/biometric/data/datasources/ble_heart_rate_service.dart';
@@ -27,6 +29,7 @@ class BiometricRepositoryImpl implements BiometricRepository {
   final BLEDeviceScanner _bleScanner;
   final HealthPlatformService _healthService;
   final MockBiometricDatasource? _mockDatasource;
+  final Outbox? _outbox;
 
   final StreamController<ConnectionStatus> _connectionStatusController =
       StreamController<ConnectionStatus>.broadcast();
@@ -42,10 +45,12 @@ class BiometricRepositoryImpl implements BiometricRepository {
     required BLEDeviceScanner bleScanner,
     required HealthPlatformService healthService,
     MockBiometricDatasource? mockDatasource,
+    Outbox? outbox,
   }) : _localDatasource = localDatasource,
        _bleScanner = bleScanner,
        _healthService = healthService,
-       _mockDatasource = mockDatasource;
+       _mockDatasource = mockDatasource,
+       _outbox = outbox;
 
   /// Initialize the repository and local storage.
   Future<Either<Failure, void>> initialize() async {
@@ -326,9 +331,7 @@ class BiometricRepositoryImpl implements BiometricRepository {
   }
 
   @override
-  Future<Either<Failure, BiometricSession?>> getCurrentSession() async {
-    return Right(_currentSession);
-  }
+  Future<Either<Failure, BiometricSession?>> getCurrentSession() async => Right(_currentSession);
 
   // ============================================================================
   // Local Storage
@@ -543,10 +546,43 @@ class BiometricRepositoryImpl implements BiometricRepository {
 
   @override
   Future<Either<Failure, int>> syncPendingData() async {
-    // Phase 2B: Implement server sync
-    return const Left(
-      DatabaseFailure(message: 'Server sync not yet implemented (Phase 2B)'),
-    );
+    final outbox = _outbox;
+    if (outbox == null) {
+      return const Left(
+        DatabaseFailure(message: 'Sync not configured (no outbox)'),
+      );
+    }
+    try {
+      // Get all unsynced sessions and readings
+      final sessions = await _localDatasource.getUnsyncedSessions();
+      final readings = await _localDatasource.getUnsyncedReadings();
+      int queued = 0;
+
+      for (final session in sessions) {
+        await outbox.add(
+          tableName: 'biometric_sessions',
+          recordId: session.id,
+          payload: session.toJson(),
+        );
+        queued++;
+      }
+
+      for (final reading in readings) {
+        await outbox.add(
+          tableName: 'hrv_readings',
+          recordId: reading.id,
+          payload: reading.toJson(),
+        );
+        queued++;
+      }
+
+      return Right(queued);
+    } catch (e, st) {
+      debugPrint('BiometricRepo: syncPendingData failed: $e');
+      return Left(
+        DatabaseFailure(message: 'Failed to queue sync: $e', stackTrace: st),
+      );
+    }
   }
 
   // ============================================================================

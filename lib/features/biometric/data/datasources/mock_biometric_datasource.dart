@@ -110,8 +110,7 @@ class MockBiometricDatasource {
   }
 
   /// Get pattern-specific modifiers for HRV metrics.
-  (double, double, double) _getPatternModifiers() {
-    return switch (_currentPattern) {
+  (double, double, double) _getPatternModifiers() => switch (_currentPattern) {
       MockDataPattern.normal => (1.0, 1.0, 1.0),
       MockDataPattern.stress => (0.6, 0.7, 1.15), // Low HRV, high HR
       MockDataPattern.recovery => (1.3, 1.2, 0.9), // High HRV, low HR
@@ -119,7 +118,6 @@ class MockBiometricDatasource {
       MockDataPattern.improving => _getImprovingModifiers(),
       MockDataPattern.declining => _getDecliningModifiers(),
     };
-  }
 
   /// Get modifiers for improving pattern (gradual increase).
   (double, double, double) _getImprovingModifiers() {
@@ -136,9 +134,7 @@ class MockBiometricDatasource {
   }
 
   /// Generate random noise within range.
-  double _randomNoise(double range) {
-    return (_random.nextDouble() - 0.5) * 2 * range;
-  }
+  double _randomNoise(double range) => (_random.nextDouble() - 0.5) * 2 * range;
 
   /// Dispose resources.
   void dispose() {

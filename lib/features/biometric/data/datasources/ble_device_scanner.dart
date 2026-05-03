@@ -30,8 +30,7 @@ class BLEDeviceScanner {
   );
 
   /// Stream of scan results filtered by heart rate service
-  Stream<List<ScanResult>> get scanResults {
-    return FlutterBluePlus.scanResults.map((results) {
+  Stream<List<ScanResult>> get scanResults => FlutterBluePlus.scanResults.map((results) {
       return results.where((result) {
         // Filter by service UUIDs in advertisement data
         final serviceUuids = result.advertisementData.serviceUuids;
@@ -39,7 +38,6 @@ class BLEDeviceScanner {
             serviceUuids.contains(deviceInfoServiceUuid);
       }).toList();
     });
-  }
 
   /// Stream of all scan results (unfiltered)
   Stream<List<ScanResult>> get allScanResults => FlutterBluePlus.scanResults;
@@ -95,14 +93,10 @@ class BLEDeviceScanner {
   }
 
   /// Get list of currently connected devices
-  List<BluetoothDevice> get connectedDevices {
-    return FlutterBluePlus.connectedDevices;
-  }
+  List<BluetoothDevice> get connectedDevices => FlutterBluePlus.connectedDevices;
 
   /// Get system devices (bonded/paired devices on Android, connected devices on iOS)
-  Future<List<BluetoothDevice>> get systemDevices async {
-    return await FlutterBluePlus.systemDevices([heartRateServiceUuid]);
-  }
+  Future<List<BluetoothDevice>> get systemDevices async => await FlutterBluePlus.systemDevices([heartRateServiceUuid]);
 
   /// Dispose resources
   ///

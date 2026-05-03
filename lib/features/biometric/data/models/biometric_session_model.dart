@@ -75,6 +75,13 @@ class BiometricSessionModel extends HiveObject {
   @HiveField(20)
   final String? intensityLevel;
 
+  // Sync fields
+  @HiveField(21)
+  final DateTime? serverUpdatedAt;
+
+  @HiveField(22)
+  final DateTime? syncedAt;
+
   BiometricSessionModel({
     required this.id,
     required this.timerSessionId,
@@ -97,11 +104,12 @@ class BiometricSessionModel extends HiveObject {
     this.finalSdnn,
     this.finalCalculatedAt,
     this.intensityLevel,
+    this.serverUpdatedAt,
+    this.syncedAt,
   });
 
   /// Convert domain entity to Hive model
-  factory BiometricSessionModel.fromDomain(BiometricSession session) {
-    return BiometricSessionModel(
+  factory BiometricSessionModel.fromDomain(BiometricSession session) => BiometricSessionModel(
       id: session.id,
       timerSessionId: session.timerSessionId,
       startTime: session.startTime,
@@ -123,12 +131,12 @@ class BiometricSessionModel extends HiveObject {
       finalSdnn: session.finalMetrics?.sdnn,
       finalCalculatedAt: session.finalMetrics?.calculatedAt,
       intensityLevel: session.intensityLevel?.name,
+      serverUpdatedAt: session.serverUpdatedAt,
+      syncedAt: session.syncedAt,
     );
-  }
 
   /// Convert Hive model to domain entity
-  BiometricSession toDomain() {
-    return BiometricSession(
+  BiometricSession toDomain() => BiometricSession(
       id: id,
       timerSessionId: timerSessionId,
       startTime: startTime,
@@ -138,6 +146,8 @@ class BiometricSessionModel extends HiveObject {
       synced: synced,
       createdAt: createdAt,
       updatedAt: updatedAt,
+      serverUpdatedAt: serverUpdatedAt,
+      syncedAt: syncedAt,
       averageMetrics: avgCalculatedAt != null
           ? HrvMetrics(
               rmssd: avgRmssd,
@@ -168,11 +178,8 @@ class BiometricSessionModel extends HiveObject {
             )
           : null,
     );
-  }
 
   @override
-  String toString() {
-    return 'BiometricSessionModel(id: $id, timer: $timerSessionId, readings: $readingCount)';
-  }
+  String toString() => 'BiometricSessionModel(id: $id, timer: $timerSessionId, readings: $readingCount)';
 }
 

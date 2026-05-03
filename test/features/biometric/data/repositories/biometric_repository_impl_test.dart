@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:pulse/core/data/sync/outbox.dart';
 import 'package:pulse/features/biometric/data/datasources/ble_device_scanner.dart';
 import 'package:pulse/features/biometric/data/datasources/health_platform_service.dart';
 import 'package:pulse/features/biometric/data/datasources/local_biometric_datasource.dart';
@@ -13,6 +14,8 @@ import 'package:pulse/features/biometric/domain/value_objects/hrv_metrics.dart';
 // Mock classes
 class MockLocalBiometricDatasource extends Mock
     implements LocalBiometricDatasource {}
+
+class MockOutbox extends Mock implements Outbox {}
 
 class MockBLEDeviceScanner extends Mock implements BLEDeviceScanner {}
 
@@ -437,6 +440,139 @@ void main() {
           (data) => expect(data, hasLength(2)),
         );
       });
+    });
+
+    group('syncPendingData without outbox', () {
+      test('returns Left when outbox is not configured', () async {
+        final result = await repository.syncPendingData();
+
+        expect(result.isLeft(), isTrue);
+        result.fold(
+          (failure) => expect(failure.userMessage, contains('no outbox')),
+          (_) => fail('Should return failure'),
+        );
+      });
+    });
+  });
+
+  group('BiometricRepositoryImpl with Outbox', () {
+    late BiometricRepositoryImpl repoWithOutbox;
+    late MockLocalBiometricDatasource mockLocal;
+    late MockBLEDeviceScanner mockBle;
+    late MockHealthPlatformService mockHealth;
+    late MockMockBiometricDatasource mockMock;
+    late MockOutbox mockOutbox;
+
+    setUp(() {
+      mockLocal = MockLocalBiometricDatasource();
+      mockBle = MockBLEDeviceScanner();
+      mockHealth = MockHealthPlatformService();
+      mockMock = MockMockBiometricDatasource();
+      mockOutbox = MockOutbox();
+
+      repoWithOutbox = BiometricRepositoryImpl(
+        localDatasource: mockLocal,
+        bleScanner: mockBle,
+        healthService: mockHealth,
+        mockDatasource: mockMock,
+        outbox: mockOutbox,
+      );
+
+      when(() => mockLocal.initialize()).thenAnswer((_) async {});
+      when(() => mockHealth.isPolling).thenReturn(false);
+      when(() => mockMock.readingStream)
+          .thenAnswer((_) => const Stream.empty());
+    });
+
+    test('syncPendingData queues unsynced sessions and readings', () async {
+      final now = DateTime.now();
+      final sessions = [
+        BiometricSession(
+          id: 'bs-1',
+          timerSessionId: 'ts-1',
+          startTime: now,
+          createdAt: now,
+          updatedAt: now,
+        ),
+      ];
+      final readings = [
+        HrvReading(
+          id: 'hr-1',
+          metrics: HrvMetrics(rmssd: 42.0, calculatedAt: now),
+          timestamp: now,
+          createdAt: now,
+          updatedAt: now,
+        ),
+        HrvReading(
+          id: 'hr-2',
+          metrics: HrvMetrics(rmssd: 45.0, calculatedAt: now),
+          timestamp: now,
+          createdAt: now,
+          updatedAt: now,
+        ),
+      ];
+
+      when(() => mockLocal.getUnsyncedSessions())
+          .thenAnswer((_) async => sessions);
+      when(() => mockLocal.getUnsyncedReadings())
+          .thenAnswer((_) async => readings);
+      when(() => mockOutbox.add(
+            tableName: any(named: 'tableName'),
+            recordId: any(named: 'recordId'),
+            payload: any(named: 'payload'),
+          )).thenAnswer((_) async {});
+
+      final result = await repoWithOutbox.syncPendingData();
+
+      expect(result.isRight(), isTrue);
+      result.fold(
+        (_) => fail('Should return count'),
+        (count) => expect(count, 3), // 1 session + 2 readings
+      );
+
+      verify(() => mockOutbox.add(
+            tableName: 'biometric_sessions',
+            recordId: 'bs-1',
+            payload: any(named: 'payload'),
+          )).called(1);
+      verify(() => mockOutbox.add(
+            tableName: 'hrv_readings',
+            recordId: any(named: 'recordId'),
+            payload: any(named: 'payload'),
+          )).called(2);
+    });
+
+    test('syncPendingData returns Right(0) when nothing to sync', () async {
+      when(() => mockLocal.getUnsyncedSessions())
+          .thenAnswer((_) async => []);
+      when(() => mockLocal.getUnsyncedReadings())
+          .thenAnswer((_) async => []);
+
+      final result = await repoWithOutbox.syncPendingData();
+
+      expect(result.isRight(), isTrue);
+      result.fold(
+        (_) => fail('Should return count'),
+        (count) => expect(count, 0),
+      );
+      verifyNever(() => mockOutbox.add(
+            tableName: any(named: 'tableName'),
+            recordId: any(named: 'recordId'),
+            payload: any(named: 'payload'),
+          ));
+    });
+
+    test('syncPendingData returns Left when datasource throws', () async {
+      when(() => mockLocal.getUnsyncedSessions())
+          .thenThrow(Exception('Hive error'));
+
+      final result = await repoWithOutbox.syncPendingData();
+
+      expect(result.isLeft(), isTrue);
+      result.fold(
+        (failure) => expect(failure.userMessage, contains('Failed to queue sync')),
+        (_) => fail('Should return failure'),
+      );
     });
   });
 }

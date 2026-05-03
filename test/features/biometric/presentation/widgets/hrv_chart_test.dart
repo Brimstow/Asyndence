@@ -3,7 +3,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:pulse/features/biometric/domain/entities/hrv_reading.dart';
 import 'package:pulse/features/biometric/domain/value_objects/hrv_metrics.dart';
-import 'package:pulse/features/biometric/domain/enums/intensity_level.dart';
 import 'package:pulse/features/biometric/presentation/widgets/hrv_chart.dart';
 
 void main() {
@@ -105,8 +104,8 @@ void main() {
 
     testWidgets('handles empty readings list', (tester) async {
       await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(body: HrvChart(readings: const [])),
+        const MaterialApp(
+          home: Scaffold(body: HrvChart(readings: [])),
         ),
       );
 
@@ -300,4 +299,3 @@ void main() {
     });
   });
 }
-

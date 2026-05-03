@@ -53,7 +53,7 @@ class DeviceConnectionButton extends ConsumerWidget {
             );
           },
           loading: () => const SizedBox.shrink(),
-          error: (_, __) => const SizedBox.shrink(),
+          error: (e, st) => const SizedBox.shrink(),
         ),
       ],
     );
@@ -155,34 +155,31 @@ class _ScanResultsList extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
-    return Container(
-      constraints: const BoxConstraints(maxHeight: 200),
-      decoration: BoxDecoration(
-        border: Border.all(color: Colors.grey.shade300),
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: ListView.separated(
-        shrinkWrap: true,
-        itemCount: devices.length,
-        separatorBuilder: (_, __) => const Divider(height: 1),
-        itemBuilder: (context, index) {
-          final device = devices[index].device;
-          final name = device.platformName.isEmpty
-              ? 'Unknown Device'
-              : device.platformName;
-          final id = device.remoteId.toString();
+  Widget build(BuildContext context) => Container(
+        constraints: const BoxConstraints(maxHeight: 200),
+        decoration: BoxDecoration(
+          border: Border.all(color: Colors.grey.shade300),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: ListView.separated(
+          shrinkWrap: true,
+          itemCount: devices.length,
+          separatorBuilder: (_, __) => const Divider(height: 1),
+          itemBuilder: (context, index) {
+            final device = devices[index].device;
+            final name = device.platformName.isEmpty
+                ? 'Unknown Device'
+                : device.platformName;
+            final id = device.remoteId.toString();
 
-          return ListTile(
-            leading: const Icon(Icons.bluetooth),
-            title: Text(name),
-            subtitle: Text(id, style: const TextStyle(fontSize: 12)),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => onDeviceSelected(id),
-          );
-        },
-      ),
-    );
-  }
+            return ListTile(
+              leading: const Icon(Icons.bluetooth),
+              title: Text(name),
+              subtitle: Text(id, style: const TextStyle(fontSize: 12)),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => onDeviceSelected(id),
+            );
+          },
+        ),
+      );
 }
-

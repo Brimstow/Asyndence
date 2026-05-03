@@ -73,12 +73,10 @@ class HrvChart extends StatelessWidget {
                   sideTitles: SideTitles(
                     showTitles: true,
                     reservedSize: 40,
-                    getTitlesWidget: (value, meta) {
-                      return Text(
+                    getTitlesWidget: (value, meta) => Text(
                         value.toInt().toString(),
                         style: const TextStyle(fontSize: 10),
-                      );
-                    },
+                      ),
                   ),
                 ),
                 bottomTitles: AxisTitles(
@@ -114,12 +112,10 @@ class HrvChart extends StatelessWidget {
                 show: true,
                 drawVerticalLine: false,
                 horizontalInterval: 10,
-                getDrawingHorizontalLine: (value) {
-                  return FlLine(
+                getDrawingHorizontalLine: (value) => FlLine(
                     color: Colors.grey.withOpacity(0.2),
                     strokeWidth: 1,
-                  );
-                },
+                  ),
               ),
               borderData: FlBorderData(
                 show: true,
@@ -131,8 +127,7 @@ class HrvChart extends StatelessWidget {
               lineTouchData: LineTouchData(
                 enabled: true,
                 touchTooltipData: LineTouchTooltipData(
-                  getTooltipItems: (touchedSpots) {
-                    return touchedSpots.map((spot) {
+                  getTooltipItems: (touchedSpots) => touchedSpots.map((spot) {
                       final index = spot.x.toInt();
                       if (index < 0 || index >= displayReadings.length) {
                         return null;
@@ -148,8 +143,7 @@ class HrvChart extends StatelessWidget {
                           fontWeight: FontWeight.bold,
                         ),
                       );
-                    }).toList();
-                  },
+                    }).toList(),
                 ),
               ),
               minY: 0,
@@ -162,12 +156,10 @@ class HrvChart extends StatelessWidget {
   }
 
   /// Convert HRV readings to FlSpot data points.
-  List<FlSpot> _convertToSpots(List<HrvReading> readings) {
-    return List.generate(readings.length, (index) {
+  List<FlSpot> _convertToSpots(List<HrvReading> readings) => List.generate(readings.length, (index) {
       final rmssd = readings[index].metrics.rmssd ?? 0.0;
       return FlSpot(index.toDouble(), rmssd);
     });
-  }
 
   /// Calculate intensity level from readings using trend analysis.
   IntensityLevel _calculateAverageIntensity(List<HrvReading> readings) {

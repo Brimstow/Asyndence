@@ -65,6 +65,12 @@ class HrvReadingModel extends HiveObject {
   @HiveField(17)
   final String dataSource;
 
+  @HiveField(18)
+  final DateTime? serverUpdatedAt;
+
+  @HiveField(19)
+  final DateTime? syncedAt;
+
   HrvReadingModel({
     required this.id,
     required this.timestamp,
@@ -84,11 +90,12 @@ class HrvReadingModel extends HiveObject {
     required this.createdAt,
     required this.updatedAt,
     this.dataSource = 'unknown',
+    this.serverUpdatedAt,
+    this.syncedAt,
   });
 
   /// Convert domain entity to Hive model
-  factory HrvReadingModel.fromDomain(HrvReading reading) {
-    return HrvReadingModel(
+  factory HrvReadingModel.fromDomain(HrvReading reading) => HrvReadingModel(
       id: reading.id,
       timestamp: reading.timestamp,
       rmssd: reading.metrics.rmssd,
@@ -107,12 +114,12 @@ class HrvReadingModel extends HiveObject {
       createdAt: reading.createdAt,
       updatedAt: reading.updatedAt,
       dataSource: reading.dataSource.name,
+      serverUpdatedAt: reading.serverUpdatedAt,
+      syncedAt: reading.syncedAt,
     );
-  }
 
   /// Convert Hive model to domain entity
-  HrvReading toDomain() {
-    return HrvReading(
+  HrvReading toDomain() => HrvReading(
       id: id,
       timestamp: timestamp,
       metrics: HrvMetrics(
@@ -133,8 +140,9 @@ class HrvReadingModel extends HiveObject {
       synced: synced,
       createdAt: createdAt,
       updatedAt: updatedAt,
+      serverUpdatedAt: serverUpdatedAt,
+      syncedAt: syncedAt,
     );
-  }
 
   BiometricDataSourceType _parseDataSource(String source, String? deviceId) {
     for (final value in BiometricDataSourceType.values) {
@@ -149,7 +157,5 @@ class HrvReadingModel extends HiveObject {
   }
 
   @override
-  String toString() {
-    return 'HrvReadingModel(id: $id, timestamp: $timestamp, rmssd: $rmssd, synced: $synced)';
-  }
+  String toString() => 'HrvReadingModel(id: $id, timestamp: $timestamp, rmssd: $rmssd, synced: $synced)';
 }
