@@ -5,12 +5,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:pulse/core/providers/app_providers.dart';
+import 'package:pulse/core/providers/auth_exports.dart';
 import 'package:pulse/features/timer/application/timer_notifier.dart';
 import 'package:pulse/features/timer/domain/enums/timer_status.dart';
+import 'package:pulse/features/timer/presentation/widgets/break_breathing_prompt.dart';
 import 'package:pulse/features/timer/presentation/widgets/phase_indicator.dart';
+import 'package:pulse/features/timer/presentation/widgets/free_tier_stats.dart';
+import 'package:pulse/features/timer/presentation/widgets/ramp_up_overlay.dart';
 import 'package:pulse/features/timer/presentation/widgets/session_counter.dart';
 import 'package:pulse/features/timer/presentation/widgets/timer_controls.dart';
 import 'package:pulse/features/timer/presentation/widgets/timer_display.dart';
+import 'package:pulse/features/timer/presentation/widgets/wind_down_overlay.dart';
 
 /// Main timer screen — composes all timer widgets.
 ///
@@ -32,9 +37,11 @@ class TimerPage extends ConsumerWidget {
     // Total seconds for progress calculation
     final totalSeconds = switch (timerState.status) {
       TimerStatus.focusing ||
-      TimerStatus.paused => timerState.focusDurationSeconds,
+      TimerStatus.paused =>
+        timerState.focusDurationSeconds,
       TimerStatus.breakTime ||
-      TimerStatus.breakPaused => timerState.breakDurationSeconds,
+      TimerStatus.breakPaused =>
+        timerState.breakDurationSeconds,
       _ => timerState.focusDurationSeconds,
     };
 
@@ -83,18 +90,51 @@ class TimerPage extends ConsumerWidget {
                       SessionCounter(
                         completedSessions: timerState.completedSessions,
                       ),
+                      const SizedBox(height: 16),
+                      const FreeTierStats(),
                     ],
                   ),
                 ),
               ),
-              // Settings gear — top right
+              // Self-managing overlays
+              const WindDownOverlay(),
+              const BreakBreathingPrompt(),
+              const RampUpOverlay(),
+              // Navigation — top right
               Positioned(
                 top: 16,
                 right: 16,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const AuthStatusChip(),
+                    const SizedBox(width: 4),
+                    IconButton(
+                      icon: const Icon(Icons.history_rounded),
+                      tooltip: 'Session History',
+                      onPressed: () => context.go('/history'),
+                    ),
+                    IconButton(
+                      icon: const Icon(Icons.bar_chart_rounded),
+                      tooltip: 'Analytics',
+                      onPressed: () => context.go('/analytics'),
+                    ),
+                    IconButton(
+                      icon: const Icon(Icons.settings_rounded),
+                      tooltip: 'Settings',
+                      onPressed: () => context.go('/settings'),
+                    ),
+                  ],
+                ),
+              ),
+              // Breathing — top left
+              Positioned(
+                top: 16,
+                left: 16,
                 child: IconButton(
-                  icon: const Icon(Icons.settings_rounded),
-                  tooltip: 'Settings',
-                  onPressed: () => context.go('/settings'),
+                  icon: const Icon(Icons.air_rounded),
+                  tooltip: 'Breathing Exercises',
+                  onPressed: () => context.go('/breathing'),
                 ),
               ),
               // Debug-only biometric panel entry — bottom right

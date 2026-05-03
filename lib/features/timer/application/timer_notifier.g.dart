@@ -6,7 +6,7 @@ part of 'timer_notifier.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$timerNotifierHash() => r'21a2926f185189b6e10c5ab2539c00a3e59cab9c';
+String _$timerNotifierHash() => r'51e226f53b289d07217ab84b34a2446535f61754';
 
 /// Riverpod Notifier that bridges the pure timer reducer to Flutter.
 ///
@@ -14,21 +14,24 @@ String _$timerNotifierHash() => r'21a2926f185189b6e10c5ab2539c00a3e59cab9c';
 /// 1. Manage the periodic ticker using a wall-clock anchor to prevent drift
 /// 2. Delegate all state-machine transitions to [timerReducer]
 /// 3. Expose clean methods for the presentation layer
+/// 4. Record durable [TimerSession] records as fire-and-forget side-effects
 ///
 /// The notifier does NOT contain business logic — it's plumbing only.
+/// Session recording never blocks or breaks the timer. All recording calls
+/// are async fire-and-forget with try/catch guards.
 ///
 /// Copied from [TimerNotifier].
 @ProviderFor(TimerNotifier)
 final timerNotifierProvider =
     NotifierProvider<TimerNotifier, TimerState>.internal(
-      TimerNotifier.new,
-      name: r'timerNotifierProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$timerNotifierHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+  TimerNotifier.new,
+  name: r'timerNotifierProvider',
+  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
+      ? null
+      : _$timerNotifierHash,
+  dependencies: null,
+  allTransitiveDependencies: null,
+);
 
 typedef _$TimerNotifier = Notifier<TimerState>;
 // ignore_for_file: type=lint

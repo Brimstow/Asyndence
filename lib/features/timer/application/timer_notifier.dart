@@ -4,9 +4,13 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:uuid/uuid.dart';
 
 import 'package:pulse/core/constants/timer_defaults.dart';
+import 'package:pulse/features/timer/application/timer_session_providers.dart';
+import 'package:pulse/features/timer/domain/entities/timer_session.dart';
 import 'package:pulse/features/timer/domain/entities/timer_state.dart';
+import 'package:pulse/features/timer/domain/enums/session_outcome.dart';
 import 'package:pulse/features/timer/domain/enums/timer_event.dart';
 import 'package:pulse/features/timer/domain/enums/timer_status.dart';
 import 'package:pulse/features/timer/domain/logic/timer_reducer.dart';
@@ -19,8 +23,11 @@ part 'timer_notifier.g.dart';
 /// 1. Manage the periodic ticker using a wall-clock anchor to prevent drift
 /// 2. Delegate all state-machine transitions to [timerReducer]
 /// 3. Expose clean methods for the presentation layer
+/// 4. Record durable [TimerSession] records as fire-and-forget side-effects
 ///
 /// The notifier does NOT contain business logic — it's plumbing only.
+/// Session recording never blocks or breaks the timer. All recording calls
+/// are async fire-and-forget with try/catch guards.
 @Riverpod(keepAlive: true)
 class TimerNotifier extends _$TimerNotifier {
   Timer? _ticker;
@@ -32,17 +39,24 @@ class TimerNotifier extends _$TimerNotifier {
   int _phaseStartSeconds = 0;
 
   static const _prefKey = 'timer_state_v1';
+  static const _uuid = Uuid();
+
+  /// Tracks the currently active session being recorded.
+  String? _currentSessionId;
 
   @override
   TimerState build() {
     final loaded = _loadPersistedState();
-    return loaded ?? TimerState.initial(
-      focusMinutes: TimerDefaults.focusDurationMinutes,
-      breakMinutes: TimerDefaults.breakDurationMinutes,
-    );
+    return loaded ??
+        TimerState.initial(
+          focusMinutes: TimerDefaults.focusDurationMinutes,
+          breakMinutes: TimerDefaults.breakDurationMinutes,
+        );
   }
 
   void start({int? focusMinutes, int? breakMinutes}) {
+    final wasCompleted = state.status == TimerStatus.completed;
+
     if (state.status == TimerStatus.idle ||
         state.status == TimerStatus.completed) {
       if (focusMinutes != null || breakMinutes != null) {
@@ -52,6 +66,15 @@ class TimerNotifier extends _$TimerNotifier {
         );
       }
     }
+
+    // Record session: create new if no active session, continue if restarting
+    // from completed (user is doing another cycle in the same sitting).
+    if (_currentSessionId == null) {
+      _createSession();
+    } else if (wasCompleted) {
+      // Session continues with another cycle — no action needed.
+    }
+
     _dispatch(TimerEvent.start);
   }
 
@@ -62,15 +85,30 @@ class TimerNotifier extends _$TimerNotifier {
   void skip() => _dispatch(TimerEvent.skip);
 
   void reset() {
+    // Finalize the active session before resetting state.
+    if (_currentSessionId != null) {
+      final outcome = state.status == TimerStatus.completed
+          ? SessionOutcome.completed
+          : SessionOutcome.abandoned;
+      _finalizeSession(outcome);
+    }
+
     _dispatch(TimerEvent.reset);
     _clearPersistedState();
   }
 
   void _dispatch(TimerEvent event) {
+    final previousSessions = state.completedSessions;
     final previousStatus = state.status;
     state = timerReducer(state, event);
     _syncTicker(previousStatus, state.status);
     _maybePersist(event);
+
+    // Record cycle completion as a fire-and-forget side-effect.
+    if (state.completedSessions > previousSessions &&
+        _currentSessionId != null) {
+      _updateSessionCycles(state.completedSessions);
+    }
   }
 
   /// Persist on transitions that a user would want to survive a restart.
@@ -127,7 +165,8 @@ class TimerNotifier extends _$TimerNotifier {
     if (anchor == null) return;
 
     final elapsed = DateTime.now().difference(anchor).inSeconds;
-    final remaining = (_phaseStartSeconds - elapsed).clamp(0, _phaseStartSeconds);
+    final remaining =
+        (_phaseStartSeconds - elapsed).clamp(0, _phaseStartSeconds);
 
     if (remaining <= 0) {
       // Phase complete — let the reducer handle the transition.
@@ -150,8 +189,8 @@ class TimerNotifier extends _$TimerNotifier {
       final snapshot = state.status == TimerStatus.focusing
           ? state.copyWith(status: TimerStatus.paused)
           : state.status == TimerStatus.breakTime
-          ? state.copyWith(status: TimerStatus.breakPaused)
-          : state;
+              ? state.copyWith(status: TimerStatus.breakPaused)
+              : state;
 
       final json = jsonEncode({
         'status': snapshot.status.name,
@@ -224,5 +263,92 @@ class TimerNotifier extends _$TimerNotifier {
 
   void _clearPersistedState() {
     SharedPreferences.getInstance().then((prefs) => prefs.remove(_prefKey));
+  }
+
+  // ---------------------------------------------------------------------------
+  // Session recording — fire-and-forget side-effects.
+  // These never block the timer. Failures are logged but never thrown.
+  // ---------------------------------------------------------------------------
+
+  /// Create a new TimerSession when the user starts a fresh focus cycle.
+  void _createSession() {
+    final now = DateTime.now();
+    final id = _uuid.v4();
+    _currentSessionId = id;
+
+    final session = TimerSession(
+      id: id,
+      startTime: now,
+      focusDurationSeconds: state.focusDurationSeconds,
+      breakDurationSeconds: state.breakDurationSeconds,
+      completedCycles: 0,
+      outcome: SessionOutcome.inProgress,
+      createdAt: now,
+      updatedAt: now,
+    );
+
+    _saveSessionAsync(session);
+  }
+
+  /// Update the cycle count on the active session.
+  void _updateSessionCycles(int cycles) {
+    final id = _currentSessionId;
+    if (id == null) return;
+
+    _updateSessionAsync(
+        id,
+        (session) => session.copyWith(
+              completedCycles: cycles,
+              updatedAt: DateTime.now(),
+            ));
+  }
+
+  /// Finalize the active session with an outcome and end time.
+  void _finalizeSession(SessionOutcome outcome) {
+    final id = _currentSessionId;
+    if (id == null) return;
+    _currentSessionId = null;
+
+    _updateSessionAsync(
+        id,
+        (session) => session.copyWith(
+              endTime: DateTime.now(),
+              outcome: outcome,
+              completedCycles: state.completedSessions,
+              updatedAt: DateTime.now(),
+            ));
+
+    // Refresh the session list so any watching UI updates.
+    ref.invalidate(allTimerSessionsProvider);
+  }
+
+  /// Save a session to the repository. Fire-and-forget.
+  void _saveSessionAsync(TimerSession session) {
+    Future(() async {
+      try {
+        final repo = ref.read(timerSessionRepositoryProvider);
+        await repo.save(session);
+      } catch (e) {
+        debugPrint('TimerNotifier: failed to save session: $e');
+      }
+    });
+  }
+
+  /// Load, transform, and re-save a session. Fire-and-forget.
+  void _updateSessionAsync(
+    String id,
+    TimerSession Function(TimerSession) transform,
+  ) {
+    Future(() async {
+      try {
+        final repo = ref.read(timerSessionRepositoryProvider);
+        final result = await repo.getById(id);
+        final session = result.fold((_) => null, (s) => s);
+        if (session == null) return;
+        await repo.save(transform(session));
+      } catch (e) {
+        debugPrint('TimerNotifier: failed to update session $id: $e');
+      }
+    });
   }
 }
