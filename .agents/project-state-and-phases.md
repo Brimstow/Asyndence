@@ -15,7 +15,7 @@ implementation phases. Written to survive context/memory compaction.
 
 ---
 
-## Current State (as of 2026-04-26)
+## Current State (as of 2026-05-03)
 
 ### What's Built and Working
 
@@ -46,167 +46,265 @@ implementation phases. Written to survive context/memory compaction.
 
 **Dynamic Taskbar Icon**
 - `icon_render_spec.dart` — Pure function: TimerState → IconRenderSpec?
-  - idle → returns spec (dimmed, progress=0, shows "90")
-  - focusing → orange arc, not dimmed
-  - paused → orange arc, dimmed
-  - breakTime → teal arc, not dimmed
-  - breakPaused → teal arc, dimmed
-  - completed → returns null (restore static icon)
-  - displayText: minutes if ≥60s ("90"), else ":SS" format (":09")
-  - progress = 1.0 - (remainingSeconds / totalSeconds) [fraction elapsed]
 - `dynamic_icon_renderer.dart` — dart:ui Canvas: spec → 32x32 PNG
-  - Dark background, track ring, progress arc, centered text
-  - Dimmed arc at 40% opacity
-- `windows_icon_ffi.dart` — Win32 FFI bindings
-  - FindWindowW, SendMessageW/WM_SETICON, LoadImageW, DestroyIcon
-  - wrapPngInIco() — PNG → ICO format converter
+- `windows_icon_ffi.dart` — Win32 FFI bindings + wrapPngInIco
 - `windows_platform_service.dart` — Full implementation
-  - updateDynamicIcon: PNG → ICO → temp file → LoadImageW → WM_SETICON
-  - clearDynamicIcon: restore original icon from exe
-  - GDI handle cleanup (destroy old after setting new)
 - `platform_providers.dart` — Reactive sync with dedup optimization
-  - Tracks lastIconSpec, skips render if unchanged
-- Interface: `platform_service.dart` has updateDynamicIcon + clearDynamicIcon
-- Noop: `noop_platform_service.dart` has empty stubs
 
 **macOS & Linux Platform Integration (Phase 1 — COMPLETED)**
-- `linux_platform_service.dart` — Full Linux desktop integration
-  - Tray icon/tooltip/menu via tray_manager + window title via window_manager
-  - Taskbar progress + dynamic dock icon = intentional no-ops (no standard Linux API)
-  - TrayListener: left-click shows/focuses window, right-click opens context menu
-- `macos_platform_service.dart` — Full macOS desktop integration
-  - Tray + window title via tray_manager/window_manager (cross-platform)
-  - Dynamic dock icon via MethodChannel `com.pulse.platform/dock_icon`
-    - `updateDockIcon` — sends raw PNG bytes to Swift
-    - `clearDockIcon` — restores default dock icon
-  - Taskbar progress = no-op (deferred)
-  - Errors caught + logged, never rethrown (reactive sync safety)
-- `macos/Runner/AppDelegate.swift` — MethodChannel stub registered
-  - `applicationDidFinishLaunching` registers handler on `com.pulse.platform/dock_icon`
-  - `updateDockIcon` / `clearDockIcon` stubs with TODO comments for NSDockTile impl
-  - Requires Mac to compile; TODOs document exact NSImage → NSDockTile steps
-- `main.dart` — Platform routing: Windows/macOS/Linux each get their service
-  - `window_manager.ensureInitialized()` now runs on all 3 desktop platforms
-  - Fallback: NoopPlatformService for mobile/web/unknown
-- `assets/app_icon.png` — 32x32 PNG tray icon for macOS/Linux (from xcassets)
-- `pubspec.yaml` — Added `assets/app_icon.png` to asset bundle
+- Linux: tray/tooltip/window title, no-op dock/taskbar
+- macOS: tray+window, MethodChannel for NSDockTile dock icon
+- Swift AppDelegate stub with TODOs
 
-### Test Count: 133 tests passing
+**D1: Foundation & Tier Scaffolding (COMPLETED)**
+- Entitlement system: ProductTier/FeatureFlag/EntitlementService/TierGate
+- TimerSession entity (Freezed, sync fields) + SessionOutcome enum
+- UserSettings sync fields (id, updatedAt, deviceId, serverUpdatedAt)
+- Route gating: Biometric route wrapped with TierGate
+- main.dart: LocalEntitlementService wired into ProviderScope
 
-- timer_reducer: 32 tests
-- icon_render_spec: 18 tests
-- dynamic_icon_renderer: 7 tests
-- windows_icon_ffi (ICO builder): 8 tests
-- timer_title_formatter: 7 tests
-- tray_menu_builder: 7 tests
-- time_format: 8 tests
-- duration_minutes: 7 tests
-- user_settings: 8 tests
-- timer_state: 6 tests (incl. copyWith)
-- timer_controls: 6 tests
-- timer_display: 4 tests
-- macos_platform_service: 6 tests (MethodChannel contract + error handling + no-ops)
-- linux_platform_service: 4 tests (no-op verification)
+**D2: Session History & Analytics (COMPLETED)**
+- **Data layer**: TimerSessionRepository (Hive-backed CRUD, typeId=2, unencrypted)
+  - `timer_session_repository.dart` — Interface with Either<Failure, T>
+  - `timer_session_model.dart` — Hive model with fromDomain/toDomain
+  - `local_timer_session_datasource.dart` — Hive box CRUD operations
+  - `timer_session_repository_impl.dart` — Wraps datasource with try/catch → Either
+  - `timer_session_providers.dart` — Riverpod providers (keepAlive + refreshable)
+- **Session recording**: Fire-and-forget side-effects in TimerNotifier
+  - start() → _createSession(), cycle complete → _updateSessionCycles()
+  - reset() → _finalizeSession(completed|abandoned)
+  - Never blocks timer; failures logged via debugPrint
+- **Free-tier stats**: FreeTierStats widget on timer page (Today/Week/Streak)
+  - `session_stats_providers.dart` — Computed providers watching allTimerSessions
+  - `basicStats` added to FeatureFlag as free-tier feature
+  - Upgrade nudge hidden for Pro+ users
+- **Session history page**: Pro-gated via TierGate in router
+  - `session_history_notifier.dart` — Freezed state + DateFilter (allTime/thisWeek/thisMonth)
+  - `session_card.dart` — Dumb widget with date, duration, cycles, outcome badge
+  - `session_history_page.dart` — Filter chips + ListView + empty state
+- **Analytics dashboard**: Pro-gated via TierGate in router
+  - `summary_cards.dart` — 2x2 grid: Total Sessions, Avg Focus, Completion, Streak
+  - `daily_focus_chart.dart` — fl_chart BarChart (14 days), RepaintBoundary
+  - `analytics_page.dart` — Dashboard page
+- **Pure domain logic**:
+  - `streak_calculator.dart` — calculateCurrentStreak() + sessionsPerDay()
+  - `session_export_service.dart` — exportToCsv() + exportToJson()
+- **Export UI**: `export_button.dart` — Format picker + file write + snackbar
+- **Routes**: /history and /analytics added with TierGate wrapping
+- **Strategy**: Silent data collection (all tiers record), gated visualization (Pro views)
+
+### Test Count: 339 tests passing, 1 pre-existing fail
+
+**D2 new tests (67 tests):**
+- timer_session_model: 6 tests (fromDomain, toDomain, fallback)
+- streak_calculator: 14 tests (streak + sessionsPerDay)
+- session_export_service: 10 tests (CSV + JSON)
+- timer_session_repository_impl: 12 tests (all CRUD + error paths)
+- session_card: 5 widget tests
+- summary_cards: 6 widget tests
+- daily_focus_chart: 3 widget tests
+- free_tier_stats: 4 widget tests
+- session_history_page: 4 page tests
+- analytics_page: 3 page tests
+- timer_notifier_session_recording: 6 tests (create, no-dup, finalize, resilience, logging)
+
+**Pre-existing tests (272 pass, 1 fail):**
+- 1 FAIL: device_connection_button_test (pre-existing duplicate_definition error)
+
+**D3: Guided Breathing & Recovery (COMPLETED 2026-05-02)**
+- Breathing engine: breathing_state FSM (Freezed), breathing_reducer (pure), breathing_patterns factory
+- 4 patterns: box breathing, 4-7-8, resonant breathing, custom
+- BreathingNotifier: @Riverpod(keepAlive), wall-clock ticker
+- Recovery domain: RecoveryProtocol, recovery_selector (time-of-day + session heuristics)
+- Audio cues: JustAudioCueService (abstract interface + just_audio impl + noop test double)
+- Settings integration: 6 new fields in UserSettings (breathing/audio prefs)
+- Breathing presentation: breathing_circle (CustomPainter 60fps), controls, pattern_selector, breathing_page
+- Break screen integration: wind_down_overlay, break_breathing_prompt, ramp_up_overlay
+- Break prompt 3-strike dismiss rule via break_prompt_providers
+- Cross-feature shared types moved to core/: BreathingPatternType, recovery_bridge_providers
+- 136 D3-specific tests, total 483 tests passing
+
+**D4: InsForge Dart Client & Auth (COMPLETED 2026-05-03)**
+- **InsForge config**: `insforge_config.dart` -- reads INSFORGE_URL/INSFORGE_API_KEY from --dart-define
+  - Default URL: `https://vm45sc7k.us-west.insforge.app`
+  - Project: "Ultradian focus timer" (id: 04917346-23a9-4d07-8be5-e40cc858d080)
+  - AppKey: vm45sc7k, Region: us-west
+- **Token storage**: `token_storage.dart` -- FlutterSecureStorage wrapper (pulse_access_token, pulse_refresh_token)
+- **InsForge client**: `insforge_client.dart` (~200 lines) -- REST wrapper
+  - JWT header injection, apikey header, 15s timeout
+  - Auto-refresh on 401 (retry once), error mapping to Failure types
+  - PostgREST upsert with `Prefer: resolution=merge-duplicates`
+  - API: get<T>, post<T>, patch<T>, delete, upsert<T>
+- **Desktop OAuth**: `desktop_oauth_handler.dart` -- local HTTP server on random port + browser
+  - Handles query param and URL fragment token delivery
+  - 60s timeout, OAuthTokens result
+- **Auth domain**: AuthUser (Freezed), AuthRepository (abstract, Either<Failure,T>)
+- **Auth implementation**: `insforge_auth_repository.dart`
+  - JWT base64Url decode for user extraction
+  - Error mapping: 409=accountExists, 422=weakPassword, 401=invalidCredentials, 403=emailNotVerified
+  - restoreSession gracefully returns null on failure
+- **Auth providers**: Injectable providers (UnimplementedError override pattern in main.dart)
+  - tokenStorageProvider, insForgeClientProvider, insForgeConfigProvider
+  - authRepositoryProvider, currentUserProvider, isAuthenticatedProvider
+- **Auth notifier**: @Riverpod(keepAlive) with session restore on build()
+  - signIn, signUp, signInWithGoogle, signOut
+- **Auth presentation**: SignInPage (email/password + Google OAuth toggle) + AuthStatusChip (compact nav)
+- **Failure types added**: NetworkFailure (statusCode, 429 rate limit), AuthFailure (6 reasons), SyncFailure
+- **Integration**: main.dart (init + overrides), app_router (/sign-in), timer_page (chip), settings_page (account section)
+- **Cross-feature fix**: `core/providers/auth_exports.dart` barrel re-export for Gate 4 compliance
+- **Auth is optional** -- free tier works fully offline without sign-in
+- 83 D4-specific tests, total **566 tests passing, 0 errors, 0 warnings**
+- InsForge auth endpoints: POST /api/auth/users, /sessions, GET /oauth/{provider}, /sessions/current, DELETE /sessions, POST /sessions/refresh
 
 ### Dependencies
 ```yaml
+# Core
 flutter_riverpod: ^2.6.1
 riverpod_annotation: ^2.6.1
-freezed_annotation: ^3.0.0
+freezed_annotation: 2.4.4
 go_router: ^15.1.2
 shared_preferences: ^2.5.3
 fpdart: ^1.1.0
+uuid: ^4.5.1
+# Desktop platform
 window_manager: ^0.5.1
 windows_taskbar: ^1.1.2
 tray_manager: ^0.5.2
 ffi: ^2.1.3
+# Storage
+hive_ce: ^2.6.0
+flutter_secure_storage: ^9.2.2
+# Networking
+http: ^1.3.0
+connectivity_plus: ^6.1.4
+rxdart: ^0.28.0
+url_launcher: ^6.3.0
+# BLE
+flutter_blue_plus: ^1.32.0
+# Visualization
+fl_chart: ^0.69.0
 ```
 
 ---
 
 ## Remaining Phases / Roadmap
 
-### Phase 1: macOS & Linux Platform Integration
+> **PIVOT (2026-05-02)**: Shifted from original phase progression to desktop-first
+> modular architecture. See `desktop-first-modular-pivot.md` for full plan.
+> Original phases preserved below for reference — new D-phases supersede them.
+
+### D1: Foundation & Tier Scaffolding
+**Status: COMPLETED (2026-05-02)**
+
+- pubspec.yaml cleanup: uuid, http, connectivity_plus added; platform guards documented
+- Entitlement system: ProductTier/FeatureFlag/EntitlementService/TierGate
+- TimerSession entity (Freezed, sync fields) + SessionOutcome enum
+- UserSettings sync fields (id, updatedAt, deviceId, serverUpdatedAt)
+- main.dart: LocalEntitlementService wired into ProviderScope
+- Route gating: Biometric route wrapped with TierGate
+
+### D2: Session History & Analytics (Pro tier)
+**Status: COMPLETED (2026-05-02)**
+
+- TimerSessionRepository (Hive-backed CRUD, typeId=2)
+- TimerNotifier fire-and-forget session recording
+- Session history page (Pro-gated, date filters)
+- Analytics dashboard (Pro-gated, summary cards + bar chart)
+- Free-tier stats widget (Today/Week/Streak on timer page)
+- Streak calculator (pure domain logic)
+- Data export (CSV/JSON) with UI
+- 67 new tests, all passing
+
+### D3: Guided Breathing (Pro tier)
+**Status: COMPLETED (2026-05-02)**
+
+- Breathing exercise engine (box breathing, 4-7-8, resonant, custom patterns)
+- Animated breathing circle widget (CustomPainter 60fps)
+- Post-break breathing prompts with 3-strike dismiss
+- Recovery protocol integration (time-of-day + session heuristics)
+- Audio cue service (just_audio implementation)
+- 136 new tests, total 483 passing
+
+### D4: InsForge Dart Client & Auth
+**Status: COMPLETED (2026-05-03)**
+
+- Thin InsForge REST client (~200 lines, http + JWT auto-refresh)
+- Auth flow (email/password + Google OAuth, desktop OAuth via local HTTP server)
+- Token storage (FlutterSecureStorage)
+- Auth UI (SignInPage + AuthStatusChip)
+- Failure types: NetworkFailure, AuthFailure (6 reasons), SyncFailure
+- Auth is optional — free tier works fully offline
+- 83 new tests, total 566 passing
+
+### D5: Desktop BLE + Biometric (Bio tier)
+**Status: Not started**
+
+- flutter_blue_plus_winrt for Windows BLE (auto-resolves)
+- Polar H10 heart rate service integration
+- Mock BLE data source for development
+- Live HRV display + biometric session recording
+- Desktop ↔ wearable direct connection (no phone intermediary)
+
+### D6: AI Recovery + Voice (Bio tier)
+**Status: Not started**
+
+- InsForge AI Gateway integration
+- Recovery recommendation engine
+- ElevenLabs TTS for voice guidance
+- Graceful degradation: AI down → default protocol, TTS down → text-only
+
+### D7: Cross-Device Sync
+**Status: Not started**
+
+- Bidirectional sync: Desktop ↔ InsForge ↔ Mobile ↔ Wearable
+- Session transfer (desktop idle → offer to mobile)
+- Offline queue with resync on reconnect
+
+### D8: Payment, CI/CD, Polish
+**Status: Not started**
+
+- Payment integration for tier upgrades
+- CI/CD pipeline (PR gate, staging, production)
+- Security hardening (cert pinning, obfuscation)
+- Visual polish + golden tests
+
+---
+
+### Original Phases (Pre-Pivot Reference)
+
+<details>
+<summary>Click to expand original phase plan</summary>
+
+#### Phase 1: macOS & Linux Platform Integration
 **Status: COMPLETED (2026-04-26)**
 
 - macOS: `MacosPlatformService` with MethodChannel for NSDockTile dock icon
-  - Swift AppDelegate stub with TODO comments (needs Mac to compile + test)
-  - Tray + window title working via cross-platform packages
 - Linux: `LinuxPlatformService` with tray/tooltip/window title
-  - Dynamic dock icon = intentional no-op (no standard API)
-- main.dart: Platform routing for Windows/macOS/Linux + NoopPlatformService fallback
-- window_manager.ensureInitialized() runs on all 3 desktop platforms
-- 10 new tests (6 macOS MethodChannel contract, 4 Linux no-op verification)
+- 10 new tests
 
-### Phase 2: Biometric Integration (Synheart-Wear)
-**Status: Specified in .agents/ docs, not started**
+#### Phase 2: Biometric Integration (Synheart-Wear)
+- Interface: BiometricProvider, HRV trend classification, Intensity classifier
+- BLE/SDK, encrypted data flow, graceful degradation
 
-- Interface already defined: `BiometricProvider` (readings stream, start/stop session)
-- Implementation: `SynheartBiometricProvider` via BLE/SDK
-- HRV trend classification: crashed/declining/stable/rising
-- Intensity classifier: `(HrvReading[]) → IntensityLevel`
-- Data flow: watch → phone → backend (encrypted)
-- Security: AES-256-GCM at rest, HTTPS + cert pinning in transit
-- Never log biometric readings (PII)
-- Must degrade gracefully: timer works without watch
+#### Phase 3: AI Recovery Prescriptions
+- InsForge AI Gateway, ElevenLabs TTS, Recovery protocol selector
 
-### Phase 3: AI Recovery Prescriptions
-**Status: Specified in .agents/ docs, not started**
+#### Phase 4: Cross-Device Sync
+- InsForge Realtime WebSocket, session transfer, offline queue
 
-- AI service interface: generate recovery based on biometric snapshot
-- InsForge AI Gateway integration (API key in CI env var, never in source)
-- ElevenLabs TTS for voice guidance (key on backend only)
-- Recovery protocol selector: `(BiometricSnapshot, TimeOfDay, SessionCount) → RecoveryProtocol`
-- Recovery types: fullNsdr, shortBreathwork, microReset
-- AI output is non-deterministic — test input/parse/error-handling, not content
-- Degradation: fall back to default protocol, text-only if TTS unavailable
+#### Phase 5: Payment & Monetization
+- RevenueCat, paywall, subscription flow
 
-### Phase 4: Cross-Device Sync
-**Status: Specified in .agents/ docs, not started**
+#### Phase 6: CI/CD Pipeline Setup
+- Three pipelines, staged rollout, secrets management
 
-- InsForge Realtime WebSocket for session transfer
-- Desktop idle → offer transfer to mobile
-- Mobile receives session state, continues timer
-- Mock WebSocket for testing; test timeout behavior
-- Sync queue when offline, resync on reconnect
+#### Phase 7: Security Hardening
+- flutter_secure_storage, cert pinning, obfuscation, pre-release checklist
 
-### Phase 5: Payment & Monetization
-**Status: Specified in .agents/ docs, not started**
+#### Phase 8: Visual Polish & Golden Tests
+- Golden tests for custom painters, breathing circle animation
 
-- RevenueCat integration (public key acceptable in source)
-- Paywall before premium features
-- Subscription purchase flow (test with mock server, never production API)
-- Integration test: paywall → purchase → premium unlocks
-
-### Phase 6: CI/CD Pipeline Setup
-**Status: Guidelines in .agents/ci-cd.md, not implemented**
-
-- Three pipelines: PR Quality Gate (<5min), Staging (<15min), Production (<30min)
-- PR gate: format, analyze, test, coverage threshold, dependency scan
-- Staging: + integration tests, signed debug build, Firebase App Distribution
-- Production: + security scan, obfuscated build, staged rollout (5%→25%→100%)
-- Branch strategy: feature/* → develop → staging → main
-- Secrets in CI encrypted variables, injected via --dart-define
-- Post-deploy: monitor crash rate (alert at 0.5%, halt at 1%)
-
-### Phase 7: Security Hardening
-**Status: Guidelines in .agents/security.md, partially addressed**
-
-- [x] No hardcoded secrets in current code
-- [ ] flutter_secure_storage for tokens
-- [ ] Certificate pinning for API endpoints
-- [ ] --obfuscate in release builds
-- [ ] Debug logging disabled in release
-- [ ] App masked in task switcher
-- [ ] Pre-release security checklist (in security.md)
-
-### Phase 8: Visual Polish & Golden Tests
-**Status: Partial**
-
-- Custom painters (_RingPainter, dynamic icon renderer) are candidates for golden tests
-- Set FLUTTER_TEST_FONT in CI for cross-platform consistency
-- Design system components: extract into shared package if/when needed
-- Breathing circle animation for recovery (not yet built)
+</details>
 
 ---
 
@@ -217,8 +315,20 @@ ffi: ^2.1.3
 lib/
 ├── core/
 │   ├── constants/timer_defaults.dart       — Default 90/20 durations
+│   ├── data/
+│   │   ├── entitlement/
+│   │   │   └── local_entitlement_service.dart — SharedPrefs-backed tier storage
+│   │   └── insforge/
+│   │       ├── insforge_config.dart         — Compile-time env config (D4)
+│   │       ├── insforge_client.dart         — REST wrapper ~200 lines (D4)
+│   │       ├── token_storage.dart           — FlutterSecureStorage JWT (D4)
+│   │       └── desktop_oauth_handler.dart   — Local HTTP server OAuth (D4)
 │   ├── domain/
-│   │   ├── failures/failure.dart           — Sealed Failure types
+│   │   ├── entitlement/
+│   │   │   ├── product_tier.dart           — Free/Pro/Bio enum with hierarchy
+│   │   │   ├── feature_flag.dart           — 17 features mapped to tiers
+│   │   │   └── entitlement_service.dart    — Abstract interface
+│   │   ├── failures/failure.dart           — Sealed Failure types + NetworkFailure, AuthFailure, SyncFailure (D4)
 │   │   └── value_objects/                  — DurationMinutes, SessionId
 │   ├── platform/
 │   │   ├── platform_service.dart           — Abstract interface
@@ -233,21 +343,65 @@ lib/
 │   │   ├── tray_menu_builder.dart          — Pure: status → tray menu items
 │   │   ├── platform_providers.dart         — Riverpod reactive bridge
 │   │   └── platform_initializer.dart       — Widget that activates sync
+│   ├── presentation/
+│   │   └── widgets/
+│   │       └── tier_gate.dart              — Gating widget with upgrade prompt
+│   ├── providers/
+│   │   ├── app_providers.dart              — Cross-feature UserSettings facade
+│   │   ├── entitlement_providers.dart      — Tier/access Riverpod providers
+│   │   └── auth_exports.dart               — Barrel re-export for auth (D4, Gate 4 fix)
 │   ├── theme/                              — AppColors, AppTheme, AppTypography
 │   └── utils/                              — time_format, either helpers
 ├── features/
 │   ├── timer/
-│   │   ├── domain/    — TimerState (freezed), TimerStatus, TimerEvent, timer_reducer
-│   │   ├── application/ — TimerNotifier (Riverpod)
-│   │   ├── data/      — TimerRepositoryImpl
-│   │   └── presentation/ — TimerPage, TimerDisplay, TimerControls, PhaseIndicator, SessionCounter
-│   └── settings/
-│       ├── domain/    — UserSettings (freezed), SettingsRepository interface
-│       ├── application/ — SettingsNotifier
-│       ├── data/      — SharedPrefsSettingsRepository
-│       └── presentation/ — SettingsPage, DurationPicker, SettingsTile
-├── routing/app_router.dart                 — go_router config
-└── main.dart                               — Bootstrap: platform detection, async init
+│   │   ├── domain/
+│   │   │   ├── entities/
+│   │   │   │   ├── timer_state.dart        — FSM state (freezed)
+│   │   │   │   └── timer_session.dart      — Durable session record (freezed, sync fields)
+│   │   │   ├── enums/
+│   │   │   │   ├── timer_status.dart       — 6 FSM statuses
+│   │   │   │   ├── timer_event.dart        — FSM events
+│   │   │   │   └── session_outcome.dart    — completed/abandoned/inProgress
+│   │   │   └── logic/
+│   │   │       ├── timer_reducer.dart    — Pure (TimerState, TimerEvent) → TimerState
+│   │   │       └── streak_calculator.dart — calculateCurrentStreak + sessionsPerDay (D2)
+│   │   ├── application/
+│   │   │   ├── timer_notifier.dart       — Riverpod notifier + session recording
+│   │   │   ├── timer_session_providers.dart — Datasource/repo/session list providers (D2)
+│   │   │   ├── session_stats_providers.dart — Computed stat providers (D2)
+│   │   │   └── session_history_notifier.dart — History page state + date filters (D2)
+│   │   ├── domain/
+│   │   │   ├── repositories/timer_session_repository.dart — CRUD interface (D2)
+│   │   │   └── services/session_export_service.dart — CSV/JSON export (D2)
+│   │   ├── data/
+│   │   │   ├── models/timer_session_model.dart — Hive model typeId=2 (D2)
+│   │   │   ├── datasources/local_timer_session_datasource.dart — Hive box (D2)
+│   │   │   └── timer_session_repository_impl.dart — Either-wrapped impl (D2)
+│   │   └── presentation/
+│   │       ├── pages/
+│   │       │   ├── timer_page.dart        — Main timer + FreeTierStats + nav buttons
+│   │       │   ├── session_history_page.dart — Pro-gated history list (D2)
+│   │       │   └── analytics_page.dart    — Pro-gated dashboard (D2)
+│   │       └── widgets/
+│   │           ├── timer_display.dart, timer_controls.dart, etc.
+│   │           ├── free_tier_stats.dart    — Today/Week/Streak stats (D2)
+│   │           ├── session_card.dart       — Session list card (D2)
+│   │           ├── summary_cards.dart      — 2x2 stat grid (D2)
+│   │           ├── daily_focus_chart.dart  — fl_chart bar chart (D2)
+│   │           └── export_button.dart      — CSV/JSON export dialog (D2)
+│   ├── settings/
+│   │   ├── domain/    — UserSettings (freezed + sync fields), SettingsRepository interface
+│   │   ├── application/ — SettingsNotifier
+│   │   ├── data/      — SharedPrefsSettingsRepository
+│   │   └── presentation/ — SettingsPage (+ACCOUNT section D4), DurationPicker, SettingsTile
+│   ├── auth/            — (D4) InsForge authentication
+│   │   ├── domain/      — AuthUser (Freezed), AuthRepository interface
+│   │   ├── application/ — auth_notifier, auth_providers (injectable)
+│   │   ├── data/        — insforge_auth_repository (JWT decode, error mapping)
+│   │   └── presentation/ — SignInPage, AuthStatusChip
+│   └── biometric/     — BLE scanner, HR service, HRV entities, debug page (Bio tier)
+├── routing/app_router.dart                 — go_router: /, /settings, /biometric, /history, /analytics, /sign-in
+└── main.dart                               — Bootstrap: platform, entitlement, Hive init, async init
 ```
 
 ### Dependency Rule (always enforced)
@@ -258,12 +412,16 @@ presentation → application → domain ← data
 ```
 
 ### Key Design Patterns
-- **Pure functions** for state machines and data transforms (timer_reducer, buildIconSpec, renderIconPng, formatWindowTitle, buildTrayMenu)
-- **Interface + implementation** at platform boundaries (PlatformService)
-- **Freezed** for immutable entities with value equality (TimerState, UserSettings)
+- **Pure functions** for state machines and data transforms (timer_reducer, buildIconSpec, renderIconPng, formatWindowTitle, buildTrayMenu, streak_calculator, session_export_service)
+- **Interface + implementation** at platform boundaries (PlatformService, EntitlementService, TimerSessionRepository)
+- **Freezed** for immutable entities with value equality (TimerState, UserSettings, TimerSession)
 - **Riverpod** for reactive state + dependency injection
 - **fpdart Either** for error paths in use cases
 - **Dedup optimization** in reactive providers (skip render if spec unchanged)
+- **Tier gating** via TierGate widget + canAccessProvider for feature access control
+- **Sync-ready entities** with id, synced, createdAt, updatedAt, deviceId fields
+- **Fire-and-forget side-effects** for session recording (never blocks timer, failures logged)
+- **Silent data collection** pattern: record all tiers, gate visualization to Pro
 
 ### Flutter Path on This Machine
 `B:/flutter/bin/flutter.bat`

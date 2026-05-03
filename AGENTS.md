@@ -66,6 +66,19 @@ Load a sub-file ONLY when your current task matches its trigger condition.
 
 ---
 
+### `.agents/gate-8-cipher-upload.md`
+
+**Load when:** Completing a development phase or milestone. Ending a session. Uploading context to Cipher memory. Looking for spec files. Wondering where plans/specs are stored.
+
+**Covers:** Spec persistence workflow (`sync-specs.ps1`), Cipher memory upload (`upload-to-cipher.ps1`), what gets captured, agent instructions for context upload, file locations.
+
+**Always apply these rules:**
+- Specs created during plan mode **MUST** be persisted to `docs/specs/` before session end.
+- After completing a phase or significant feature, run the Cipher upload workflow.
+- Never rely on Qoder's AppData cache as the only copy of a spec.
+
+---
+
 ## Core Principles (Always Active)
 
 These apply at all times without loading sub-files:
@@ -103,13 +116,20 @@ bash .agents/enforce.sh
 
 See [`.agents/enforcement-gates.md`](.agents/enforcement-gates.md) for detailed rules and implementation.
 
+**Spec Persistence:**
+Sync spec/plan files from Qoder's internal cache to the project repo:
+```bash
+powershell -ExecutionPolicy Bypass -File .agents/sync-specs.ps1
+```
+All specs persist in `docs/specs/` — the single source of truth for implementation plans.
+
 **Cipher Memory Upload:**
 After successful development sessions, upload context to Cipher memory:
 ```bash
 powershell -ExecutionPolicy Bypass -File .agents/upload-to-cipher.ps1
 ```
 
-This captures features, tests, bug fixes, and architecture decisions for future reference.
+This auto-syncs specs, gathers git context, and prepares a session summary for Cipher ingestion.
 See [`.agents/gate-8-cipher-upload.md`](.agents/gate-8-cipher-upload.md) for details.
 
 **Pre-commit hook:** Add to `.git/hooks/pre-commit` to enforce before commits.
