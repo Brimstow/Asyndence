@@ -46,6 +46,42 @@ class SettingsNotifier extends _$SettingsNotifier {
     await _persist(updated);
   }
 
+  Future<void> updateAudioEnabled(bool enabled) async {
+    final current = state.valueOrNull ?? const UserSettings();
+    final updated = current.copyWith(audioEnabled: enabled);
+    await _persist(updated);
+  }
+
+  Future<void> updateVisualCuesEnabled(bool enabled) async {
+    final current = state.valueOrNull ?? const UserSettings();
+    final updated = current.copyWith(visualCuesEnabled: enabled);
+    await _persist(updated);
+  }
+
+  Future<void> updateAudioVolume(double volume) async {
+    final current = state.valueOrNull ?? const UserSettings();
+    final updated = current.copyWith(audioVolume: volume.clamp(0.0, 1.0));
+    await _persist(updated);
+  }
+
+  Future<void> updateWindDownSeconds(int seconds) async {
+    final current = state.valueOrNull ?? const UserSettings();
+    final updated = current.copyWith(windDownSeconds: seconds.clamp(0, 300));
+    await _persist(updated);
+  }
+
+  Future<void> updateRampUpSeconds(int seconds) async {
+    final current = state.valueOrNull ?? const UserSettings();
+    final updated = current.copyWith(rampUpSeconds: seconds.clamp(0, 180));
+    await _persist(updated);
+  }
+
+  Future<void> updatePreferredBreathingPattern(String? pattern) async {
+    final current = state.valueOrNull ?? const UserSettings();
+    final updated = current.copyWith(preferredBreathingPattern: pattern);
+    await _persist(updated);
+  }
+
   Future<void> _persist(UserSettings settings) async {
     state = AsyncData(settings);
     final repo = ref.read(settingsRepositoryProvider);

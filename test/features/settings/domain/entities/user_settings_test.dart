@@ -12,6 +12,14 @@ void main() {
       expect(settings.breakMinutes, 20);
     });
 
+    test('sync fields default to null', () {
+      const settings = UserSettings();
+      expect(settings.id, isNull);
+      expect(settings.updatedAt, isNull);
+      expect(settings.deviceId, isNull);
+      expect(settings.serverUpdatedAt, isNull);
+    });
+
     test('custom values are preserved', () {
       const settings = UserSettings(focusMinutes: 45, breakMinutes: 10);
       expect(settings.focusMinutes, 45);
@@ -36,6 +44,30 @@ void main() {
       expect(copied.focusMinutes, 90);
       expect(copied.breakMinutes, 15);
     });
+
+    test('copyWith sets sync fields', () {
+      const settings = UserSettings();
+      final now = DateTime.utc(2026, 5, 2);
+      final copied = settings.copyWith(
+        id: 'sync-uuid-001',
+        updatedAt: now,
+        deviceId: 'desktop-win-01',
+        serverUpdatedAt: now,
+      );
+      expect(copied.id, 'sync-uuid-001');
+      expect(copied.updatedAt, now);
+      expect(copied.deviceId, 'desktop-win-01');
+      expect(copied.serverUpdatedAt, now);
+      // Original fields unchanged.
+      expect(copied.focusMinutes, 90);
+      expect(copied.breakMinutes, 20);
+    });
+
+    test('settings with different sync fields are not equal', () {
+      const a = UserSettings();
+      final b = a.copyWith(id: 'some-id');
+      expect(a, isNot(b));
+    });
   });
 
   group('JSON serialization', () {
@@ -59,6 +91,25 @@ void main() {
       final settings = UserSettings.fromJson(<String, dynamic>{});
       expect(settings.focusMinutes, 90);
       expect(settings.breakMinutes, 20);
+    });
+
+    test('fromJson roundtrip with sync fields', () {
+      final now = DateTime.utc(2026, 5, 2);
+      final original = UserSettings(
+        focusMinutes: 60,
+        breakMinutes: 15,
+        id: 'uuid-123',
+        updatedAt: now,
+        deviceId: 'device-1',
+        serverUpdatedAt: now,
+      );
+      final jsonStr = jsonEncode(original.toJson());
+      final decoded = UserSettings.fromJson(
+        jsonDecode(jsonStr) as Map<String, dynamic>,
+      );
+      expect(decoded, original);
+      expect(decoded.id, 'uuid-123');
+      expect(decoded.deviceId, 'device-1');
     });
   });
 }
