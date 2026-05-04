@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:http/http.dart' as http;
 
@@ -129,7 +130,9 @@ class InsForgeAiRecoveryService implements RecoveryRepository {
       if (decoded is Map<String, dynamic>) {
         return (decoded['error'] ?? decoded['message']) as String?;
       }
-    } catch (_) {}
+    } catch (e) {
+      debugPrint('Failed to extract error message: $e');
+    }
     return body.isNotEmpty ? body : null;
   }
 }
