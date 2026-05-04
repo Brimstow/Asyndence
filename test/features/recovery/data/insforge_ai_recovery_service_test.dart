@@ -263,6 +263,123 @@ void main() {
       expect(aiResult.protocol.type, RecoveryType.shortBreathwork);
     });
 
+    // ── _extractMessage edge cases (exercised via non-200 responses) ──
+
+    test('extracts error field from JSON error body', () async {
+      final client = MockClient(
+        (_) async => http.Response(
+            '{"error":"Rate limit exceeded"}', 429),
+      );
+
+      final service = createService(client);
+      final result = await service.getPersonalizedRecovery(
+        snapshot: snapshot, hour: 10, sessionCount: 0,
+      );
+
+      expect(result.isLeft(), true);
+      result.fold(
+        (failure) {
+          expect(failure, isA<NetworkFailure>());
+          expect(
+            (failure as NetworkFailure).serverMessage,
+            'Rate limit exceeded',
+          );
+        },
+        (_) => fail('Expected failure'),
+      );
+    });
+
+    test('extracts message field when error field is absent', () async {
+      final client = MockClient(
+        (_) async => http.Response(
+            '{"message":"Service unavailable"}', 503),
+      );
+
+      final service = createService(client);
+      final result = await service.getPersonalizedRecovery(
+        snapshot: snapshot, hour: 10, sessionCount: 0,
+      );
+
+      expect(result.isLeft(), true);
+      result.fold(
+        (failure) {
+          expect(failure, isA<NetworkFailure>());
+          expect(
+            (failure as NetworkFailure).serverMessage,
+            'Service unavailable',
+          );
+        },
+        (_) => fail('Expected failure'),
+      );
+    });
+
+    test('returns raw body when response is plain text (not JSON)', () async {
+      final client = MockClient(
+        (_) async => http.Response('Bad Gateway', 502),
+      );
+
+      final service = createService(client);
+      final result = await service.getPersonalizedRecovery(
+        snapshot: snapshot, hour: 10, sessionCount: 0,
+      );
+
+      expect(result.isLeft(), true);
+      result.fold(
+        (failure) {
+          expect(failure, isA<NetworkFailure>());
+          expect(
+            (failure as NetworkFailure).serverMessage,
+            'Bad Gateway',
+          );
+        },
+        (_) => fail('Expected failure'),
+      );
+    });
+
+    test('returns null message when error body is empty', () async {
+      final client = MockClient(
+        (_) async => http.Response('', 500),
+      );
+
+      final service = createService(client);
+      final result = await service.getPersonalizedRecovery(
+        snapshot: snapshot, hour: 10, sessionCount: 0,
+      );
+
+      expect(result.isLeft(), true);
+      result.fold(
+        (failure) {
+          expect(failure, isA<NetworkFailure>());
+          expect((failure as NetworkFailure).serverMessage, isNull);
+        },
+        (_) => fail('Expected failure'),
+      );
+    });
+
+    test('handles malformed JSON in error body gracefully', () async {
+      final client = MockClient(
+        (_) async => http.Response('{not valid json', 500),
+      );
+
+      final service = createService(client);
+      final result = await service.getPersonalizedRecovery(
+        snapshot: snapshot, hour: 10, sessionCount: 0,
+      );
+
+      expect(result.isLeft(), true);
+      result.fold(
+        (failure) {
+          expect(failure, isA<NetworkFailure>());
+          // Falls back to raw body since JSON parsing fails
+          expect(
+            (failure as NetworkFailure).serverMessage,
+            '{not valid json',
+          );
+        },
+        (_) => fail('Expected failure'),
+      );
+    });
+
     test('handles missing optional fields', () async {
       final client = MockClient((_) async => http.Response(
             jsonEncode({

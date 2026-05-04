@@ -282,4 +282,162 @@ void main() {
       expect(repository.currentUser, isNull);
     });
   });
+
+  group('JWT decoding edge cases', () {
+    test('malformed token with 2 parts returns fallback user', () async {
+      final twoPartToken = 'header.payload'; // missing signature segment
+
+      when(() => mockClient.post<Map<String, dynamic>>(
+            any(),
+            body: any(named: 'body'),
+            fromJson: any(named: 'fromJson'),
+          )).thenAnswer((_) async => Right({
+            'access_token': twoPartToken,
+            'refresh_token': 'refresh',
+          }));
+      when(() => mockTokenStorage.saveTokens(
+            accessToken: any(named: 'accessToken'),
+            refreshToken: any(named: 'refreshToken'),
+          )).thenAnswer((_) async {});
+
+      final result = await repository.signIn(
+        email: 'test@example.com',
+        password: 'password123',
+      );
+
+      expect(result.isRight(), isTrue);
+      result.fold(
+        (_) => fail('Expected Right'),
+        (user) {
+          expect(user.id, 'unknown');
+          expect(user.email, 'unknown');
+        },
+      );
+    });
+
+    test('malformed token with 4+ parts returns fallback user', () async {
+      final fourPartToken = 'a.b.c.d'; // extra segments
+
+      when(() => mockClient.post<Map<String, dynamic>>(
+            any(),
+            body: any(named: 'body'),
+            fromJson: any(named: 'fromJson'),
+          )).thenAnswer((_) async => Right({
+            'access_token': fourPartToken,
+            'refresh_token': 'refresh',
+          }));
+      when(() => mockTokenStorage.saveTokens(
+            accessToken: any(named: 'accessToken'),
+            refreshToken: any(named: 'refreshToken'),
+          )).thenAnswer((_) async {});
+
+      final result = await repository.signIn(
+        email: 'test@example.com',
+        password: 'password123',
+      );
+
+      expect(result.isRight(), isTrue);
+      result.fold(
+        (_) => fail('Expected Right'),
+        (user) {
+          expect(user.id, 'unknown');
+          expect(user.email, 'unknown');
+        },
+      );
+    });
+
+    test('token with empty claims uses fallback values', () async {
+      // JWT with empty object {} as payload
+      final emptyClaimsPayload = base64Url.encode(utf8.encode('{}'));
+      final emptyClaimsToken = 'header.$emptyClaimsPayload.signature';
+
+      when(() => mockClient.post<Map<String, dynamic>>(
+            any(),
+            body: any(named: 'body'),
+            fromJson: any(named: 'fromJson'),
+          )).thenAnswer((_) async => Right({
+            'access_token': emptyClaimsToken,
+            'refresh_token': 'refresh',
+          }));
+      when(() => mockTokenStorage.saveTokens(
+            accessToken: any(named: 'accessToken'),
+            refreshToken: any(named: 'refreshToken'),
+          )).thenAnswer((_) async {});
+
+      final result = await repository.signIn(
+        email: 'test@example.com',
+        password: 'password123',
+      );
+
+      expect(result.isRight(), isTrue);
+      result.fold(
+        (_) => fail('Expected Right'),
+        (user) {
+          expect(user.id, 'unknown');
+          expect(user.email, 'unknown');
+          expect(user.displayName, isNull);
+        },
+      );
+    });
+
+    test('token payload requiring base64 padding (len%4==2) decodes correctly',
+        () async {
+      // Create a payload that, when base64url encoded, has length%4==2
+      final payload = base64Url
+          .encode(utf8.encode(jsonEncode({'sub': 'u1', 'email': 'a@b.c'})));
+      // Strip trailing padding to simulate real JWT (JWTs omit padding)
+      final unpadded = payload.replaceAll('=', '');
+      final token = 'hdr.$unpadded.sig';
+
+      when(() => mockClient.post<Map<String, dynamic>>(
+            any(),
+            body: any(named: 'body'),
+            fromJson: any(named: 'fromJson'),
+          )).thenAnswer((_) async => Right({
+            'access_token': token,
+            'refresh_token': 'refresh',
+          }));
+      when(() => mockTokenStorage.saveTokens(
+            accessToken: any(named: 'accessToken'),
+            refreshToken: any(named: 'refreshToken'),
+          )).thenAnswer((_) async {});
+
+      final result = await repository.signIn(
+        email: 'a@b.c',
+        password: 'password123',
+      );
+
+      expect(result.isRight(), isTrue);
+      result.fold(
+        (_) => fail('Expected Right'),
+        (user) {
+          expect(user.id, 'u1');
+          expect(user.email, 'a@b.c');
+        },
+      );
+    });
+
+    test('token with no access_token in response returns AuthFailure',
+        () async {
+      when(() => mockClient.post<Map<String, dynamic>>(
+            any(),
+            body: any(named: 'body'),
+            fromJson: any(named: 'fromJson'),
+          )).thenAnswer((_) async => Right({
+            'refresh_token': 'refresh',
+            // no access_token
+          }));
+
+      final result = await repository.signIn(
+        email: 'test@example.com',
+        password: 'password123',
+      );
+
+      expect(result.isLeft(), isTrue);
+      result.fold(
+        (failure) => expect(failure, isA<AuthFailure>()),
+        (_) => fail('Expected Left'),
+      );
+    });
+  });
 }
