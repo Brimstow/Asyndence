@@ -30,23 +30,21 @@ class PhaseFlashBorder extends StatelessWidget {
       tween: Tween(begin: 0.8, end: 0.0),
       duration: const Duration(milliseconds: 600),
       curve: Curves.easeOut,
-      builder: (context, value, child) {
-        return Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            boxShadow: value > 0.01
-                ? [
-                    BoxShadow(
-                      color: color.withValues(alpha: value * 0.4),
-                      blurRadius: 20 * value,
-                      spreadRadius: 5 * value,
-                    ),
-                  ]
-                : null,
-          ),
-          child: child,
-        );
-      },
+      builder: (context, value, child) => Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: value > 0.01
+              ? [
+                  BoxShadow(
+                    color: color.withValues(alpha: value * 0.4),
+                    blurRadius: 20 * value,
+                    spreadRadius: 5 * value,
+                  ),
+                ]
+              : null,
+        ),
+        child: child,
+      ),
       child: child,
     );
   }

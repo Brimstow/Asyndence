@@ -7,7 +7,7 @@ part of 'breathing_providers.dart';
 // **************************************************************************
 
 String _$selectedBreathingPatternHash() =>
-    r'cdc7af4b91ec9a74287c24ce5768a5cab6f17498';
+    r'6786a0d6290d917188c6dcd712baced2e7a0b929';
 
 /// Builds the [BreathingPattern] for the currently selected type.
 ///
@@ -69,9 +69,12 @@ final isBreathingInProgressProvider = AutoDisposeProvider<bool>.internal(
 // ignore: unused_element
 typedef IsBreathingInProgressRef = AutoDisposeProviderRef<bool>;
 String _$availableBreathingPatternsHash() =>
-    r'01db66f6a27ab08ed496599f3f967da0af5593e5';
+    r'4810693cc12fecd1d3c794c687bc0c8f0798413f';
 
 /// All available breathing patterns for display in the pattern selector.
+///
+/// Personal-use patterns (e.g. WHM) are included only when
+/// [UserSettings.enablePersonalPatterns] is true or in debug builds.
 ///
 /// Copied from [availableBreathingPatterns].
 @ProviderFor(availableBreathingPatterns)

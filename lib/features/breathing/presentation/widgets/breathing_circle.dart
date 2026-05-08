@@ -17,6 +17,7 @@ class BreathingCircle extends StatefulWidget {
     required this.phaseProgress,
     required this.phaseLabel,
     required this.phaseRemainingSeconds,
+    this.isOpenEnded = false,
   });
 
   final BreathingStatus status;
@@ -25,6 +26,10 @@ class BreathingCircle extends StatefulWidget {
   final double phaseProgress;
   final String phaseLabel;
   final int phaseRemainingSeconds;
+
+  /// When true the phase is open-ended (e.g. WHM retention).
+  /// Displays elapsed time as M:SS instead of a countdown integer.
+  final bool isOpenEnded;
 
   @override
   State<BreathingCircle> createState() => _BreathingCircleState();
@@ -50,56 +55,56 @@ class _BreathingCircleState extends State<BreathingCircle>
   }
 
   @override
-  Widget build(BuildContext context) {
-    return RepaintBoundary(
-      child: AnimatedBuilder(
-        animation: _controller,
-        builder: (context, child) {
-          final scale = _scaleForStatus(widget.status, widget.phaseProgress);
-          final color = _colorForStatus(widget.status);
-          final glowSigma = _glowSigma(widget.phaseProgress);
+  Widget build(BuildContext context) => RepaintBoundary(
+        child: AnimatedBuilder(
+          animation: _controller,
+          builder: (context, child) {
+            final scale = _scaleForStatus(widget.status, widget.phaseProgress);
+            final color = _colorForStatus(widget.status);
+            final glowSigma = _glowSigma(widget.phaseProgress);
 
-          return SizedBox(
-            width: 280,
-            height: 280,
-            child: CustomPaint(
-              painter: _BreathingCirclePainter(
-                scale: scale,
-                color: color,
-                glowSigma: glowSigma,
-              ),
-              child: Center(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      widget.phaseLabel,
-                      style: const TextStyle(
-                        color: AppColors.onSurface,
-                        fontSize: 18,
-                        fontWeight: FontWeight.w300,
-                        letterSpacing: 1.5,
+            return SizedBox(
+              width: 280,
+              height: 280,
+              child: CustomPaint(
+                painter: _BreathingCirclePainter(
+                  scale: scale,
+                  color: color,
+                  glowSigma: glowSigma,
+                ),
+                child: Center(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        widget.phaseLabel,
+                        style: const TextStyle(
+                          color: AppColors.onSurface,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w300,
+                          letterSpacing: 1.5,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      '${widget.phaseRemainingSeconds}',
-                      style: const TextStyle(
-                        color: AppColors.onBackground,
-                        fontSize: 48,
-                        fontWeight: FontWeight.w200,
-                        letterSpacing: 2,
+                      const SizedBox(height: 8),
+                      Text(
+                        widget.isOpenEnded
+                            ? _formatElapsed(widget.phaseRemainingSeconds)
+                            : '${widget.phaseRemainingSeconds}',
+                        style: const TextStyle(
+                          color: AppColors.onBackground,
+                          fontSize: 48,
+                          fontWeight: FontWeight.w200,
+                          letterSpacing: 2,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
-            ),
-          );
-        },
-      ),
-    );
-  }
+            );
+          },
+        ),
+      );
 
   /// Circle scale: 0.6 at rest, expands to 1.0 on inhale, contracts on exhale.
   double _scaleForStatus(BreathingStatus status, double progress) =>
@@ -124,6 +129,13 @@ class _BreathingCircleState extends State<BreathingCircle>
   /// Glow sigma pulses gently between 2 and 6.
   double _glowSigma(double progress) =>
       2.0 + (4.0 * math.sin(progress * math.pi));
+
+  /// Formats seconds as M:SS for open-ended elapsed display.
+  static String _formatElapsed(int totalSeconds) {
+    final m = totalSeconds ~/ 60;
+    final s = totalSeconds % 60;
+    return '$m:${s.toString().padLeft(2, '0')}';
+  }
 }
 
 class _BreathingCirclePainter extends CustomPainter {

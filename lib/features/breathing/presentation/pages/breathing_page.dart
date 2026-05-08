@@ -2,18 +2,24 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:pulse/core/theme/app_colors.dart';
 import 'package:pulse/core/theme/app_typography.dart';
 import 'package:pulse/features/breathing/application/breathing_notifier.dart';
 import 'package:pulse/features/breathing/application/breathing_providers.dart';
+import 'package:pulse/features/breathing/domain/entities/breathing_pattern.dart';
+import 'package:pulse/features/breathing/domain/enums/breathing_pattern_type.dart';
 import 'package:pulse/features/breathing/domain/enums/breathing_status.dart';
+import 'package:pulse/features/breathing/domain/logic/whm_helpers.dart';
 import 'package:pulse/features/breathing/presentation/widgets/breathing_circle.dart';
 import 'package:pulse/features/breathing/presentation/widgets/breathing_controls.dart';
 import 'package:pulse/features/breathing/presentation/widgets/cycle_progress_indicator.dart';
 import 'package:pulse/features/breathing/presentation/widgets/pattern_selector.dart';
 import 'package:pulse/features/breathing/presentation/widgets/phase_flash_border.dart';
 import 'package:pulse/features/breathing/presentation/widgets/technique_attribution.dart';
+import 'package:pulse/features/breathing/presentation/widgets/whm_safety_dialog.dart';
+import 'package:pulse/features/settings/application/settings_notifier.dart';
 
 /// Full-page breathing exercise screen.
 ///
@@ -27,6 +33,11 @@ class BreathingPage extends ConsumerWidget {
     final state = ref.watch(breathingNotifierProvider);
     final notifier = ref.read(breathingNotifierProvider.notifier);
     final patterns = ref.watch(availableBreathingPatternsProvider);
+
+    final settings = ref.watch(settingsNotifierProvider).valueOrNull;
+    final breakDefaultType = BreathingPatternType.fromName(
+      settings?.preferredBreathingPattern,
+    );
 
     return CallbackShortcuts(
       bindings: {
@@ -70,7 +81,8 @@ class BreathingPage extends ConsumerWidget {
           body: Center(
             child: SingleChildScrollView(
               padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
-              child: _buildContent(context, ref, state, notifier, patterns),
+              child: _buildContent(
+                  context, ref, state, notifier, patterns, breakDefaultType),
             ),
           ),
         ),
@@ -84,6 +96,7 @@ class BreathingPage extends ConsumerWidget {
     breathingState,
     BreathingNotifier notifier,
     List patterns,
+    BreathingPatternType? breakDefaultType,
   ) {
     // Idle or completed: show pattern selector.
     if (breathingState.status == BreathingStatus.idle ||
@@ -100,20 +113,39 @@ class BreathingPage extends ConsumerWidget {
           const SizedBox(height: 32),
           PatternSelector(
             patterns: List.from(patterns),
-            onSelect: (pattern) => notifier.startExercise(pattern),
+            onSelect: (pattern) => _startPattern(context, pattern, notifier),
+            onSetBreakDefault: (pattern) {
+              ref
+                  .read(settingsNotifierProvider.notifier)
+                  .updatePreferredBreathingPattern(pattern.type.name);
+            },
+            breakDefaultType: breakDefaultType,
           ),
         ],
       );
+    }
+
+    final isWhm = isWhmPattern(breathingState);
+
+    // Phase label: WHM-specific labels during active exercise.
+    final String phaseLabel;
+    if (breathingState.status == BreathingStatus.paused) {
+      phaseLabel = 'Paused';
+    } else if (isWhm) {
+      phaseLabel = whmPhaseLabel(breathingState);
+    } else {
+      phaseLabel = breathingState.currentPhase.type.label;
     }
 
     // Active or paused: show breathing exercise.
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        // Cycle indicator
+        // Cycle / Round indicator
         CycleProgressIndicator(
           currentCycle: breathingState.currentCycle,
           totalCycles: breathingState.totalCycles,
+          labelPrefix: isWhm ? 'Round' : 'Cycle',
         ),
         const SizedBox(height: 40),
 
@@ -124,13 +156,30 @@ class BreathingPage extends ConsumerWidget {
           child: BreathingCircle(
             status: breathingState.status,
             phaseProgress: breathingState.phaseProgress,
-            phaseLabel: breathingState.status == BreathingStatus.paused
-                ? 'Paused'
-                : breathingState.currentPhase.type.label,
+            phaseLabel: phaseLabel,
             phaseRemainingSeconds: breathingState.phaseRemainingSeconds,
+            isOpenEnded: breathingState.isOpenEndedPhase,
           ),
         ),
         const SizedBox(height: 16),
+
+        // WHM breath counter (e.g. "Breath 5 of 30")
+        if (isWhm) ...[
+          Builder(builder: (_) {
+            final breathNum = whmBreathNumber(breathingState);
+            if (breathNum == null) return const SizedBox.shrink();
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Text(
+                'Breath $breathNum of ${whmTotalBreaths(breathingState.pattern)}',
+                style: AppTypography.label.copyWith(
+                  color: AppColors.breakPrimary,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            );
+          }),
+        ],
 
         // Pattern name
         Text(
@@ -148,6 +197,7 @@ class BreathingPage extends ConsumerWidget {
           onResume: notifier.resume,
           onSkipPhase: notifier.skipPhase,
           onStop: notifier.stop,
+          skipLabel: breathingState.isOpenEndedPhase ? 'End Hold' : null,
         ),
         const SizedBox(height: 24),
 
@@ -158,5 +208,23 @@ class BreathingPage extends ConsumerWidget {
         ),
       ],
     );
+  }
+
+  /// Starts a breathing exercise, showing the WHM safety dialog first if needed.
+  Future<void> _startPattern(
+    BuildContext context,
+    BreathingPattern pattern,
+    BreathingNotifier notifier,
+  ) async {
+    if (pattern.type == BreathingPatternType.wimHofMethod) {
+      final prefs = await SharedPreferences.getInstance();
+      final acknowledged = prefs.getBool(kWhmSafetyAcknowledgedKey) ?? false;
+      if (!acknowledged && context.mounted) {
+        final accepted = await showWhmSafetyDialog(context);
+        if (accepted != true) return;
+        await prefs.setBool(kWhmSafetyAcknowledgedKey, true);
+      }
+    }
+    notifier.startExercise(pattern);
   }
 }
