@@ -75,6 +75,7 @@ void _syncTaskbarProgress(PlatformService service, TimerState state) {
         progress: progress,
         isPaused: state.status == TimerStatus.paused,
       );
+    case TimerStatus.windDown:
     case TimerStatus.breakTime:
     case TimerStatus.breakPaused:
       final total = state.breakDurationSeconds;
@@ -82,6 +83,13 @@ void _syncTaskbarProgress(PlatformService service, TimerState state) {
       service.updateTaskbarProgress(
         progress: progress,
         isPaused: state.status == TimerStatus.breakPaused,
+      );
+    case TimerStatus.rampUp:
+      final total = state.rampUpSeconds;
+      final progress = total > 0 ? state.remainingSeconds / total : 0.0;
+      service.updateTaskbarProgress(
+        progress: progress,
+        isPaused: false,
       );
   }
 }

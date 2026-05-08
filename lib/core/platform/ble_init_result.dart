@@ -13,10 +13,10 @@ enum BleInitResult {
 
   /// Human-readable message for UI display.
   String get message => switch (this) {
-    ready => 'Bluetooth ready',
-    unsupported => 'Bluetooth not supported on this device',
-    adapterOff => 'Bluetooth is turned off',
-  };
+        ready => 'Bluetooth ready',
+        unsupported => 'Bluetooth not supported on this device',
+        adapterOff => 'Bluetooth is turned off',
+      };
 
   /// Whether BLE scanning can proceed.
   bool get canScan => this == ready;
