@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import 'package:flutter/foundation.dart';
 
+import 'package:pulse/core/constants/timer_defaults.dart';
 import 'package:pulse/core/data/sync/sync_providers.dart';
 import 'package:pulse/core/data/sync/sync_status.dart';
 import 'package:pulse/core/domain/entitlement/product_tier.dart';
@@ -12,7 +13,9 @@ import 'package:pulse/core/theme/app_colors.dart';
 import 'package:pulse/core/theme/app_typography.dart';
 import 'package:pulse/core/domain/enums/breathing_pattern_type.dart';
 import 'package:pulse/core/providers/auth_exports.dart';
+import 'package:pulse/features/breathing/domain/logic/breathing_patterns.dart';
 import 'package:pulse/features/settings/application/settings_notifier.dart';
+import 'package:pulse/features/settings/domain/entities/user_settings.dart';
 import 'package:pulse/features/settings/presentation/widgets/duration_picker.dart';
 
 /// Settings screen — allows configuring focus and break durations,
@@ -51,18 +54,30 @@ class SettingsPage extends ConsumerWidget {
               DurationPicker(
                 label: 'Focus Duration',
                 value: settings.focusMinutes,
+                defaultValue: TimerDefaults.focusDurationMinutes,
                 onChanged: (v) => ref
                     .read(settingsNotifierProvider.notifier)
                     .updateFocusMinutes(v),
               ),
               const SizedBox(height: 24),
-              DurationPicker(
-                label: 'Break Duration',
-                value: settings.breakMinutes,
+              _BreakModeSelector(
+                value: settings.breakMode,
                 onChanged: (v) => ref
                     .read(settingsNotifierProvider.notifier)
-                    .updateBreakMinutes(v),
+                    .updateBreakMode(v),
               ),
+              const SizedBox(height: 24),
+              if (settings.breakMode == 'free')
+                DurationPicker(
+                  label: 'Break Duration',
+                  value: settings.breakMinutes,
+                  defaultValue: TimerDefaults.breakDurationMinutes,
+                  onChanged: (v) => ref
+                      .read(settingsNotifierProvider.notifier)
+                      .updateBreakMinutes(v),
+                )
+              else
+                _StructuredBreakConfig(settings: settings),
 
               const SizedBox(height: 48),
 
@@ -157,6 +172,10 @@ class SettingsPage extends ConsumerWidget {
               if (kDebugMode) ...[
                 const SizedBox(height: 48),
                 const _DebugTierSection(),
+                const SizedBox(height: 24),
+                const _DebugPersonalPatternsToggle(),
+                const SizedBox(height: 24),
+                const _DebugTtsProviderDropdown(),
               ],
             ],
           ),
@@ -171,15 +190,13 @@ class _SectionHeader extends StatelessWidget {
   final String label;
 
   @override
-  Widget build(BuildContext context) {
-    return Text(
-      label,
-      style: AppTypography.caption.copyWith(
-        color: AppColors.onSurfaceDim,
-        letterSpacing: 2,
-      ),
-    );
-  }
+  Widget build(BuildContext context) => Text(
+        label,
+        style: AppTypography.caption.copyWith(
+          color: AppColors.onSurfaceDim,
+          letterSpacing: 2,
+        ),
+      );
 }
 
 class _ToggleRow extends StatelessWidget {
@@ -193,19 +210,17 @@ class _ToggleRow extends StatelessWidget {
   final ValueChanged<bool> onChanged;
 
   @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Text(label, style: AppTypography.body),
-        Switch(
-          value: value,
-          onChanged: onChanged,
-          activeTrackColor: AppColors.focusPrimary,
-        ),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(label, style: AppTypography.body),
+          Switch(
+            value: value,
+            onChanged: onChanged,
+            activeTrackColor: AppColors.focusPrimary,
+          ),
+        ],
+      );
 }
 
 class _SliderRow extends StatelessWidget {
@@ -227,36 +242,34 @@ class _SliderRow extends StatelessWidget {
   final ValueChanged<double>? onChanged;
 
   @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(label, style: AppTypography.body),
-            Text(
-              valueLabel,
-              style: AppTypography.body.copyWith(
-                color: onChanged != null
-                    ? AppColors.onSurface
-                    : AppColors.onSurfaceDim,
+  Widget build(BuildContext context) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(label, style: AppTypography.body),
+              Text(
+                valueLabel,
+                style: AppTypography.body.copyWith(
+                  color: onChanged != null
+                      ? AppColors.onSurface
+                      : AppColors.onSurfaceDim,
+                ),
               ),
-            ),
-          ],
-        ),
-        Slider(
-          value: value,
-          min: min,
-          max: max,
-          divisions: divisions,
-          onChanged: onChanged,
-          activeColor: AppColors.focusPrimary,
-          inactiveColor: AppColors.surface,
-        ),
-      ],
-    );
-  }
+            ],
+          ),
+          Slider(
+            value: value,
+            min: min,
+            max: max,
+            divisions: divisions,
+            onChanged: onChanged,
+            activeColor: AppColors.focusPrimary,
+            inactiveColor: AppColors.surface,
+          ),
+        ],
+      );
 }
 
 class _PatternDropdown extends StatelessWidget {
@@ -268,32 +281,34 @@ class _PatternDropdown extends StatelessWidget {
   final ValueChanged<String?> onChanged;
 
   @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Text('Preferred Pattern', style: AppTypography.body),
-        DropdownButton<String?>(
-          value: value,
-          dropdownColor: AppColors.surface,
-          style: AppTypography.body,
-          items: [
-            const DropdownMenuItem(
-              value: null,
-              child: Text('Auto-recommend'),
+  Widget build(BuildContext context) => Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          const Text('Preferred Pattern', style: AppTypography.body),
+          Flexible(
+            child: DropdownButton<String?>(
+              value: value,
+              dropdownColor: AppColors.surface,
+              style: AppTypography.body,
+              isExpanded: true,
+              alignment: AlignmentDirectional.centerEnd,
+              items: [
+                const DropdownMenuItem(
+                  value: null,
+                  child: Text('Auto-recommend'),
+                ),
+                ...BreathingPatternType.values
+                    .where((t) => t != BreathingPatternType.custom)
+                    .map((t) => DropdownMenuItem(
+                          value: t.name,
+                          child: Text(t.displayName),
+                        )),
+              ],
+              onChanged: onChanged,
             ),
-            ...BreathingPatternType.values
-                .where((t) => t != BreathingPatternType.custom)
-                .map((t) => DropdownMenuItem(
-                      value: t.name,
-                      child: Text(t.displayName),
-                    )),
-          ],
-          onChanged: onChanged,
-        ),
-      ],
-    );
-  }
+          ),
+        ],
+      );
 }
 
 class _SyncSection extends ConsumerWidget {
@@ -375,11 +390,11 @@ class _SyncSection extends ConsumerWidget {
   }
 
   static String _syncStateLabel(SyncState state) => switch (state) {
-    SyncState.idle => 'Idle',
-    SyncState.syncing => 'Syncing...',
-    SyncState.completed => 'Up to date',
-    SyncState.error => 'Sync failed',
-  };
+        SyncState.idle => 'Idle',
+        SyncState.syncing => 'Syncing...',
+        SyncState.completed => 'Up to date',
+        SyncState.error => 'Sync failed',
+      };
 
   static String _formatTimeAgo(DateTime time) {
     final diff = DateTime.now().difference(time);
@@ -415,7 +430,8 @@ class _AccountSection extends ConsumerWidget {
       children: [
         Row(
           children: [
-            const Icon(Icons.person_rounded, size: 20, color: AppColors.breakPrimary),
+            const Icon(Icons.person_rounded,
+                size: 20, color: AppColors.breakPrimary),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
@@ -467,9 +483,7 @@ class _DebugTierSection extends ConsumerWidget {
               .toList(),
           selected: {currentTier},
           onSelectionChanged: (selected) {
-            ref
-                .read(localEntitlementServiceProvider)
-                .setTier(selected.first);
+            ref.read(localEntitlementServiceProvider).setTier(selected.first);
             ref.invalidate(currentTierProvider);
           },
           style: ButtonStyle(
@@ -490,5 +504,209 @@ class _DebugTierSection extends ConsumerWidget {
         ),
       ],
     );
+  }
+}
+
+class _DebugPersonalPatternsToggle extends ConsumerWidget {
+  const _DebugPersonalPatternsToggle();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final settings = ref.watch(settingsNotifierProvider).valueOrNull;
+    final enabled = settings?.enablePersonalPatterns ?? false;
+
+    return _ToggleRow(
+      label: 'Personal Patterns (WHM)',
+      value: enabled,
+      onChanged: (value) => ref
+          .read(settingsNotifierProvider.notifier)
+          .updateEnablePersonalPatterns(value),
+    );
+  }
+}
+
+class _DebugTtsProviderDropdown extends ConsumerWidget {
+  const _DebugTtsProviderDropdown();
+
+  static const _options = [
+    ('piper', 'Piper (local, free)'),
+    ('elevenlabs', 'ElevenLabs (cloud, paid)'),
+  ];
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final settings = ref.watch(settingsNotifierProvider).valueOrNull;
+    final current = settings?.ttsProvider ?? 'piper';
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const _SectionHeader(label: 'DEBUG: TTS ENGINE'),
+        const SizedBox(height: 16),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            const Text('Voice Provider', style: AppTypography.body),
+            DropdownButton<String>(
+              value: current,
+              dropdownColor: AppColors.surface,
+              style: AppTypography.body,
+              items: _options
+                  .map((opt) => DropdownMenuItem(
+                        value: opt.$1,
+                        child: Text(opt.$2),
+                      ))
+                  .toList(),
+              onChanged: (value) {
+                if (value != null) {
+                  ref
+                      .read(settingsNotifierProvider.notifier)
+                      .updateTtsProvider(value);
+                }
+              },
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        Text(
+          'Restart app to apply TTS engine change.',
+          style: AppTypography.caption.copyWith(
+            color: AppColors.onSurfaceDim,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Segmented button to choose between structured and free break modes.
+class _BreakModeSelector extends StatelessWidget {
+  const _BreakModeSelector({
+    required this.value,
+    required this.onChanged,
+  });
+  final String value;
+  final ValueChanged<String> onChanged;
+
+  @override
+  Widget build(BuildContext context) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text('Break Mode', style: AppTypography.body),
+          const SizedBox(height: 8),
+          SegmentedButton<String>(
+            segments: const [
+              ButtonSegment(
+                value: 'structured',
+                label: Text('Structured'),
+                tooltip: 'Wind Down \u2192 Breathing \u2192 Ramp Up',
+              ),
+              ButtonSegment(
+                value: 'free',
+                label: Text('Free Break'),
+                tooltip: 'Traditional countdown',
+              ),
+            ],
+            selected: {value},
+            onSelectionChanged: (selected) => onChanged(selected.first),
+            style: ButtonStyle(
+              backgroundColor: WidgetStateProperty.resolveWith((states) {
+                if (states.contains(WidgetState.selected)) {
+                  return AppColors.focusPrimary;
+                }
+                return AppColors.surface;
+              }),
+            ),
+          ),
+        ],
+      );
+}
+
+/// Interactive config for structured break duration.
+///
+/// Shows a DurationPicker for the target breathing duration (the breathing
+/// IS the break), with validation that it's at least 1 cycle of the selected
+/// pattern. Displays computed total (wind-down + breathing + ramp-up).
+class _StructuredBreakConfig extends ConsumerWidget {
+  const _StructuredBreakConfig({required this.settings});
+  final UserSettings settings;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final windDown = settings.windDownSeconds;
+    final rampUp = settings.rampUpSeconds;
+
+    // Resolve the selected breathing pattern.
+    final patternType = BreathingPatternType.fromName(
+      settings.preferredBreathingPattern,
+    );
+
+    final pattern = patternForType(patternType);
+    final cycleDuration = pattern.cycleDurationSeconds;
+    final targetSeconds = settings.structuredBreakMinutes * 60;
+
+    // Ceiling division: breathing always completes its last full cycle.
+    final cycles = (targetSeconds / cycleDuration).ceil().clamp(1, 999);
+    final actualBreathingSeconds = cycles * cycleDuration;
+    final totalSeconds = windDown + actualBreathingSeconds + rampUp;
+    final totalMinutes = (totalSeconds / 60).ceil();
+
+    // Validation: target must be >= 1 cycle.
+    final minMinutes = (cycleDuration / 60).ceil();
+    final isTooShort = targetSeconds < cycleDuration;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        DurationPicker(
+          label: 'Breathing Duration',
+          value: settings.structuredBreakMinutes,
+          min: minMinutes,
+          defaultValue: TimerDefaults.breakDurationMinutes,
+          onChanged: (v) => ref
+              .read(settingsNotifierProvider.notifier)
+              .updateStructuredBreakMinutes(v),
+        ),
+        const SizedBox(height: 8),
+        if (isTooShort)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Text(
+              'Duration too short for ${pattern.name}. '
+              'Minimum is $minMinutes min for 1 cycle.',
+              style: AppTypography.caption.copyWith(
+                color: AppColors.warning,
+              ),
+            ),
+          )
+        else ...[
+          Text(
+            '${pattern.name}: $cycles cycles '
+            '(${_formatSeconds(actualBreathingSeconds)})',
+            style: AppTypography.caption.copyWith(
+              color: AppColors.onSurfaceDim,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            'Wind-down: ${_formatSeconds(windDown)} + '
+            '${pattern.name}: ${_formatSeconds(actualBreathingSeconds)} + '
+            'Ramp-up: ${_formatSeconds(rampUp)} '
+            '= ~$totalMinutes min total',
+            style: AppTypography.caption.copyWith(
+              color: AppColors.onSurfaceDim,
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+
+  static String _formatSeconds(int seconds) {
+    if (seconds == 0) return 'off';
+    if (seconds < 60) return '${seconds}s';
+    final min = seconds ~/ 60;
+    final rem = seconds % 60;
+    return rem == 0 ? '$min min' : '$min min ${rem}s';
   }
 }

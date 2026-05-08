@@ -32,8 +32,7 @@ class RecoveryNotifier extends _$RecoveryNotifier {
   }
 
   Future<void> _computeRecovery() async {
-    final canUseAi =
-        ref.read(canAccessProvider(FeatureFlag.aiRecovery));
+    final canUseAi = ref.read(canAccessProvider(FeatureFlag.aiRecovery));
     final snapshot = ref.read(currentBiometricSnapshotProvider);
     final todayCount = ref.read(todaySessionCountProvider);
     final now = DateTime.now();

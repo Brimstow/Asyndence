@@ -117,7 +117,8 @@ class InsForgeAiRecoveryService implements RecoveryRepository {
         _ => RecoveryType.shortBreathwork,
       };
 
-  BreathingPatternType? _parseBreathingPattern(String? value) => switch (value) {
+  BreathingPatternType? _parseBreathingPattern(String? value) =>
+      switch (value) {
         'boxBreathing' => BreathingPatternType.boxBreathing,
         'breathing478' => BreathingPatternType.breathing478,
         'resonanceBreathing' => BreathingPatternType.resonanceBreathing,

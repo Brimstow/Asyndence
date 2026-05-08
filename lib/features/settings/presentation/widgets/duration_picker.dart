@@ -13,41 +13,74 @@ class DurationPicker extends StatelessWidget {
     required this.label,
     required this.value,
     required this.onChanged,
+    this.min = TimerDefaults.minDurationMinutes,
+    this.defaultValue,
   });
 
   final String label;
   final int value;
   final ValueChanged<int> onChanged;
 
+  /// Minimum value for the slider. Defaults to [TimerDefaults.minDurationMinutes].
+  final int min;
+
+  /// App preset default. When provided and [value] differs, a reset button is shown.
+  final int? defaultValue;
+
   @override
   Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            label,
-            style: AppTypography.label.copyWith(color: AppColors.onSurface),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Flexible(
+                child: Text(
+                  label,
+                  style:
+                      AppTypography.label.copyWith(color: AppColors.onSurface),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    '$value min',
+                    style: AppTypography.body.copyWith(
+                      color: AppColors.onBackground,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  if (defaultValue != null && value != defaultValue) ...[
+                    const SizedBox(width: 8),
+                    TextButton(
+                      onPressed: () => onChanged(defaultValue!),
+                      style: TextButton.styleFrom(
+                        padding: EdgeInsets.zero,
+                        minimumSize: Size.zero,
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        foregroundColor: AppColors.focusPrimary,
+                      ),
+                      child: Text(
+                        'Reset ($defaultValue)',
+                        style: AppTypography.caption,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ],
           ),
-          Text(
-            '$value min',
-            style: AppTypography.body.copyWith(
-              color: AppColors.onBackground,
-              fontWeight: FontWeight.w600,
-            ),
+          const SizedBox(height: 8),
+          Slider(
+            value: value.toDouble().clamp(
+                min.toDouble(), TimerDefaults.maxDurationMinutes.toDouble()),
+            min: min.toDouble(),
+            max: TimerDefaults.maxDurationMinutes.toDouble(),
+            divisions: TimerDefaults.maxDurationMinutes - min,
+            onChanged: (v) => onChanged(v.round()),
           ),
         ],
-      ),
-      const SizedBox(height: 8),
-      Slider(
-        value: value.toDouble(),
-        min: TimerDefaults.minDurationMinutes.toDouble(),
-        max: TimerDefaults.maxDurationMinutes.toDouble(),
-        divisions:
-            TimerDefaults.maxDurationMinutes - TimerDefaults.minDurationMinutes,
-        onChanged: (v) => onChanged(v.round()),
-      ),
-    ],
-  );
+      );
 }
