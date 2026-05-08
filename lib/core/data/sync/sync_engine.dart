@@ -170,7 +170,8 @@ class SyncEngine {
     };
 
     if (lastPull != null) {
-      queryParams['server_updated_at'] = 'gt.${lastPull.toUtc().toIso8601String()}';
+      queryParams['server_updated_at'] =
+          'gt.${lastPull.toUtc().toIso8601String()}';
     }
 
     final Either<Failure, dynamic> result = await _client.get<dynamic>(

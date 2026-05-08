@@ -71,7 +71,9 @@ class InsForgeAuthRepository implements AuthRepository {
 
         if (accessToken == null) {
           return const Left(
-            AuthFailure(reason: AuthFailureReason.unknown, detail: 'No token in response'),
+            AuthFailure(
+                reason: AuthFailureReason.unknown,
+                detail: 'No token in response'),
           );
         }
 

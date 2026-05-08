@@ -45,7 +45,8 @@ class DesktopOAuthHandler {
         '?redirectTo=${Uri.encodeComponent(callbackUrl)}',
       );
 
-      final launched = await launchUrl(oauthUrl, mode: LaunchMode.externalApplication);
+      final launched =
+          await launchUrl(oauthUrl, mode: LaunchMode.externalApplication);
       if (!launched) {
         throw Exception('Failed to open browser for authentication');
       }

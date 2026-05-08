@@ -136,12 +136,14 @@ class _SignInPageState extends ConsumerState<SignInPage> {
                     // Divider
                     Row(
                       children: [
-                        const Expanded(child: Divider(color: AppColors.surfaceVariant)),
+                        const Expanded(
+                            child: Divider(color: AppColors.surfaceVariant)),
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 16),
                           child: Text('or', style: AppTypography.caption),
                         ),
-                        const Expanded(child: Divider(color: AppColors.surfaceVariant)),
+                        const Expanded(
+                            child: Divider(color: AppColors.surfaceVariant)),
                       ],
                     ),
                     const SizedBox(height: 24),
@@ -156,7 +158,8 @@ class _SignInPageState extends ConsumerState<SignInPage> {
                         ),
                         textInputAction: TextInputAction.next,
                         validator: (value) {
-                          if (_isSignUp && (value == null || value.trim().isEmpty)) {
+                          if (_isSignUp &&
+                              (value == null || value.trim().isEmpty)) {
                             return 'Name is required';
                           }
                           return null;
@@ -214,7 +217,8 @@ class _SignInPageState extends ConsumerState<SignInPage> {
                         padding: const EdgeInsets.only(bottom: 16),
                         child: Text(
                           _errorMessage!,
-                          style: AppTypography.body.copyWith(color: AppColors.error),
+                          style: AppTypography.body
+                              .copyWith(color: AppColors.error),
                           textAlign: TextAlign.center,
                         ),
                       ),
