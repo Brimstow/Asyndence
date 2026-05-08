@@ -109,77 +109,78 @@ class BiometricSessionModel extends HiveObject {
   });
 
   /// Convert domain entity to Hive model
-  factory BiometricSessionModel.fromDomain(BiometricSession session) => BiometricSessionModel(
-      id: session.id,
-      timerSessionId: session.timerSessionId,
-      startTime: session.startTime,
-      endTime: session.endTime,
-      readingCount: session.readingCount,
-      deviceId: session.deviceId,
-      synced: session.synced,
-      createdAt: session.createdAt,
-      updatedAt: session.updatedAt,
-      avgRmssd: session.averageMetrics?.rmssd,
-      avgSdnn: session.averageMetrics?.sdnn,
-      avgPnn50: session.averageMetrics?.pnn50,
-      avgMeanHr: session.averageMetrics?.meanHr,
-      avgCalculatedAt: session.averageMetrics?.calculatedAt,
-      baselineRmssd: session.baselineMetrics?.rmssd,
-      baselineSdnn: session.baselineMetrics?.sdnn,
-      baselineCalculatedAt: session.baselineMetrics?.calculatedAt,
-      finalRmssd: session.finalMetrics?.rmssd,
-      finalSdnn: session.finalMetrics?.sdnn,
-      finalCalculatedAt: session.finalMetrics?.calculatedAt,
-      intensityLevel: session.intensityLevel?.name,
-      serverUpdatedAt: session.serverUpdatedAt,
-      syncedAt: session.syncedAt,
-    );
+  factory BiometricSessionModel.fromDomain(BiometricSession session) =>
+      BiometricSessionModel(
+        id: session.id,
+        timerSessionId: session.timerSessionId,
+        startTime: session.startTime,
+        endTime: session.endTime,
+        readingCount: session.readingCount,
+        deviceId: session.deviceId,
+        synced: session.synced,
+        createdAt: session.createdAt,
+        updatedAt: session.updatedAt,
+        avgRmssd: session.averageMetrics?.rmssd,
+        avgSdnn: session.averageMetrics?.sdnn,
+        avgPnn50: session.averageMetrics?.pnn50,
+        avgMeanHr: session.averageMetrics?.meanHr,
+        avgCalculatedAt: session.averageMetrics?.calculatedAt,
+        baselineRmssd: session.baselineMetrics?.rmssd,
+        baselineSdnn: session.baselineMetrics?.sdnn,
+        baselineCalculatedAt: session.baselineMetrics?.calculatedAt,
+        finalRmssd: session.finalMetrics?.rmssd,
+        finalSdnn: session.finalMetrics?.sdnn,
+        finalCalculatedAt: session.finalMetrics?.calculatedAt,
+        intensityLevel: session.intensityLevel?.name,
+        serverUpdatedAt: session.serverUpdatedAt,
+        syncedAt: session.syncedAt,
+      );
 
   /// Convert Hive model to domain entity
   BiometricSession toDomain() => BiometricSession(
-      id: id,
-      timerSessionId: timerSessionId,
-      startTime: startTime,
-      endTime: endTime,
-      readingCount: readingCount,
-      deviceId: deviceId,
-      synced: synced,
-      createdAt: createdAt,
-      updatedAt: updatedAt,
-      serverUpdatedAt: serverUpdatedAt,
-      syncedAt: syncedAt,
-      averageMetrics: avgCalculatedAt != null
-          ? HrvMetrics(
-              rmssd: avgRmssd,
-              sdnn: avgSdnn,
-              pnn50: avgPnn50,
-              meanHr: avgMeanHr,
-              calculatedAt: avgCalculatedAt!,
-            )
-          : null,
-      baselineMetrics: baselineCalculatedAt != null
-          ? HrvMetrics(
-              rmssd: baselineRmssd,
-              sdnn: baselineSdnn,
-              calculatedAt: baselineCalculatedAt!,
-            )
-          : null,
-      finalMetrics: finalCalculatedAt != null
-          ? HrvMetrics(
-              rmssd: finalRmssd,
-              sdnn: finalSdnn,
-              calculatedAt: finalCalculatedAt!,
-            )
-          : null,
-      intensityLevel: intensityLevel != null
-          ? IntensityLevel.values.firstWhere(
-              (e) => e.name == intensityLevel,
-              orElse: () => IntensityLevel.stable,
-            )
-          : null,
-    );
+        id: id,
+        timerSessionId: timerSessionId,
+        startTime: startTime,
+        endTime: endTime,
+        readingCount: readingCount,
+        deviceId: deviceId,
+        synced: synced,
+        createdAt: createdAt,
+        updatedAt: updatedAt,
+        serverUpdatedAt: serverUpdatedAt,
+        syncedAt: syncedAt,
+        averageMetrics: avgCalculatedAt != null
+            ? HrvMetrics(
+                rmssd: avgRmssd,
+                sdnn: avgSdnn,
+                pnn50: avgPnn50,
+                meanHr: avgMeanHr,
+                calculatedAt: avgCalculatedAt!,
+              )
+            : null,
+        baselineMetrics: baselineCalculatedAt != null
+            ? HrvMetrics(
+                rmssd: baselineRmssd,
+                sdnn: baselineSdnn,
+                calculatedAt: baselineCalculatedAt!,
+              )
+            : null,
+        finalMetrics: finalCalculatedAt != null
+            ? HrvMetrics(
+                rmssd: finalRmssd,
+                sdnn: finalSdnn,
+                calculatedAt: finalCalculatedAt!,
+              )
+            : null,
+        intensityLevel: intensityLevel != null
+            ? IntensityLevel.values.firstWhere(
+                (e) => e.name == intensityLevel,
+                orElse: () => IntensityLevel.stable,
+              )
+            : null,
+      );
 
   @override
-  String toString() => 'BiometricSessionModel(id: $id, timer: $timerSessionId, readings: $readingCount)';
+  String toString() =>
+      'BiometricSessionModel(id: $id, timer: $timerSessionId, readings: $readingCount)';
 }
-

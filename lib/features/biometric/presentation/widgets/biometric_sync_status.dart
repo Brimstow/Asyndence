@@ -60,11 +60,11 @@ class BiometricSyncStatus extends ConsumerWidget {
   }
 
   static String _stateLabel(SyncState state) => switch (state) {
-    SyncState.idle => 'Sync Idle',
-    SyncState.syncing => 'Syncing...',
-    SyncState.completed => 'Sync Complete',
-    SyncState.error => 'Sync Error',
-  };
+        SyncState.idle => 'Sync Idle',
+        SyncState.syncing => 'Syncing...',
+        SyncState.completed => 'Sync Complete',
+        SyncState.error => 'Sync Error',
+      };
 
   static String _statusDetail(SyncStatus status) {
     if (status.hasError && status.errorMessage != null) {

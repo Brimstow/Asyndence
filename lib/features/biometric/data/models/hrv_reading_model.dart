@@ -96,53 +96,53 @@ class HrvReadingModel extends HiveObject {
 
   /// Convert domain entity to Hive model
   factory HrvReadingModel.fromDomain(HrvReading reading) => HrvReadingModel(
-      id: reading.id,
-      timestamp: reading.timestamp,
-      rmssd: reading.metrics.rmssd,
-      sdnn: reading.metrics.sdnn,
-      pnn50: reading.metrics.pnn50,
-      meanHr: reading.metrics.meanHr,
-      lfPower: reading.metrics.lfPower,
-      hfPower: reading.metrics.hfPower,
-      lfHfRatio: reading.metrics.lfHfRatio,
-      totalPower: reading.metrics.totalPower,
-      rrCount: reading.metrics.rrCount,
-      calculatedAt: reading.metrics.calculatedAt,
-      sessionId: reading.sessionId,
-      deviceId: reading.deviceId,
-      synced: reading.synced,
-      createdAt: reading.createdAt,
-      updatedAt: reading.updatedAt,
-      dataSource: reading.dataSource.name,
-      serverUpdatedAt: reading.serverUpdatedAt,
-      syncedAt: reading.syncedAt,
-    );
+        id: reading.id,
+        timestamp: reading.timestamp,
+        rmssd: reading.metrics.rmssd,
+        sdnn: reading.metrics.sdnn,
+        pnn50: reading.metrics.pnn50,
+        meanHr: reading.metrics.meanHr,
+        lfPower: reading.metrics.lfPower,
+        hfPower: reading.metrics.hfPower,
+        lfHfRatio: reading.metrics.lfHfRatio,
+        totalPower: reading.metrics.totalPower,
+        rrCount: reading.metrics.rrCount,
+        calculatedAt: reading.metrics.calculatedAt,
+        sessionId: reading.sessionId,
+        deviceId: reading.deviceId,
+        synced: reading.synced,
+        createdAt: reading.createdAt,
+        updatedAt: reading.updatedAt,
+        dataSource: reading.dataSource.name,
+        serverUpdatedAt: reading.serverUpdatedAt,
+        syncedAt: reading.syncedAt,
+      );
 
   /// Convert Hive model to domain entity
   HrvReading toDomain() => HrvReading(
-      id: id,
-      timestamp: timestamp,
-      metrics: HrvMetrics(
-        rmssd: rmssd,
-        sdnn: sdnn,
-        pnn50: pnn50,
-        meanHr: meanHr,
-        lfPower: lfPower,
-        hfPower: hfPower,
-        lfHfRatio: lfHfRatio,
-        totalPower: totalPower,
-        rrCount: rrCount,
-        calculatedAt: calculatedAt,
-      ),
-      sessionId: sessionId,
-      deviceId: deviceId,
-      dataSource: _parseDataSource(dataSource, deviceId),
-      synced: synced,
-      createdAt: createdAt,
-      updatedAt: updatedAt,
-      serverUpdatedAt: serverUpdatedAt,
-      syncedAt: syncedAt,
-    );
+        id: id,
+        timestamp: timestamp,
+        metrics: HrvMetrics(
+          rmssd: rmssd,
+          sdnn: sdnn,
+          pnn50: pnn50,
+          meanHr: meanHr,
+          lfPower: lfPower,
+          hfPower: hfPower,
+          lfHfRatio: lfHfRatio,
+          totalPower: totalPower,
+          rrCount: rrCount,
+          calculatedAt: calculatedAt,
+        ),
+        sessionId: sessionId,
+        deviceId: deviceId,
+        dataSource: _parseDataSource(dataSource, deviceId),
+        synced: synced,
+        createdAt: createdAt,
+        updatedAt: updatedAt,
+        serverUpdatedAt: serverUpdatedAt,
+        syncedAt: syncedAt,
+      );
 
   BiometricDataSourceType _parseDataSource(String source, String? deviceId) {
     for (final value in BiometricDataSourceType.values) {
@@ -157,5 +157,6 @@ class HrvReadingModel extends HiveObject {
   }
 
   @override
-  String toString() => 'HrvReadingModel(id: $id, timestamp: $timestamp, rmssd: $rmssd, synced: $synced)';
+  String toString() =>
+      'HrvReadingModel(id: $id, timestamp: $timestamp, rmssd: $rmssd, synced: $synced)';
 }

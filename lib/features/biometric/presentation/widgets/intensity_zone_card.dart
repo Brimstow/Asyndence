@@ -64,9 +64,9 @@ class IntensityZoneCard extends StatelessWidget {
   }
 
   static IconData _iconForLevel(IntensityLevel level) => switch (level) {
-    IntensityLevel.crashed => Icons.warning_rounded,
-    IntensityLevel.declining => Icons.trending_down_rounded,
-    IntensityLevel.stable => Icons.horizontal_rule_rounded,
-    IntensityLevel.rising => Icons.trending_up_rounded,
-  };
+        IntensityLevel.crashed => Icons.warning_rounded,
+        IntensityLevel.declining => Icons.trending_down_rounded,
+        IntensityLevel.stable => Icons.horizontal_rule_rounded,
+        IntensityLevel.rising => Icons.trending_up_rounded,
+      };
 }

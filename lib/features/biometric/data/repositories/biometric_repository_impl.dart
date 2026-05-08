@@ -46,11 +46,11 @@ class BiometricRepositoryImpl implements BiometricRepository {
     required HealthPlatformService healthService,
     MockBiometricDatasource? mockDatasource,
     Outbox? outbox,
-  }) : _localDatasource = localDatasource,
-       _bleScanner = bleScanner,
-       _healthService = healthService,
-       _mockDatasource = mockDatasource,
-       _outbox = outbox;
+  })  : _localDatasource = localDatasource,
+        _bleScanner = bleScanner,
+        _healthService = healthService,
+        _mockDatasource = mockDatasource,
+        _outbox = outbox;
 
   /// Initialize the repository and local storage.
   Future<Either<Failure, void>> initialize() async {
@@ -331,7 +331,8 @@ class BiometricRepositoryImpl implements BiometricRepository {
   }
 
   @override
-  Future<Either<Failure, BiometricSession?>> getCurrentSession() async => Right(_currentSession);
+  Future<Either<Failure, BiometricSession?>> getCurrentSession() async =>
+      Right(_currentSession);
 
   // ============================================================================
   // Local Storage
@@ -496,7 +497,7 @@ class BiometricRepositoryImpl implements BiometricRepository {
 
   @override
   Future<Either<Failure, List<BiometricSession>>>
-  getPendingSyncSessions() async {
+      getPendingSyncSessions() async {
     try {
       final sessions = await _localDatasource.getUnsyncedSessions();
       return Right(sessions);
@@ -602,4 +603,3 @@ class BiometricRepositoryImpl implements BiometricRepository {
     await _connectionStatusController.close();
   }
 }
-

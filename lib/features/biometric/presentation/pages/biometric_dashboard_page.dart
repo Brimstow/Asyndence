@@ -98,22 +98,22 @@ class _BleStatusBanner extends ConsumerWidget {
 
     final (icon, message, color) = switch (bleResult) {
       BleInitResult.unsupported => (
-        Icons.bluetooth_disabled,
-        'Bluetooth not supported on this device',
-        Colors.red,
-      ),
+          Icons.bluetooth_disabled,
+          'Bluetooth not supported on this device',
+          Colors.red,
+        ),
       BleInitResult.adapterOff => (
-        Icons.bluetooth_disabled,
-        'Bluetooth is turned off',
-        Colors.orange,
-      ),
+          Icons.bluetooth_disabled,
+          'Bluetooth is turned off',
+          Colors.orange,
+        ),
       BleInitResult.ready => (
-        Icons.bluetooth_connected,
-        deviceName != null
-            ? 'Connected to $deviceName'
-            : connectionStatus.label,
-        Colors.green,
-      ),
+          Icons.bluetooth_connected,
+          deviceName != null
+              ? 'Connected to $deviceName'
+              : connectionStatus.label,
+          Colors.green,
+        ),
     };
 
     return Container(
@@ -188,12 +188,12 @@ class _SectionLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Text(
-    text,
-    style: TextStyle(
-      fontSize: 12,
-      fontWeight: FontWeight.w600,
-      color: Colors.grey.shade500,
-      letterSpacing: 2,
-    ),
-  );
+        text,
+        style: TextStyle(
+          fontSize: 12,
+          fontWeight: FontWeight.w600,
+          color: Colors.grey.shade500,
+          letterSpacing: 2,
+        ),
+      );
 }

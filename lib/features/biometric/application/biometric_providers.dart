@@ -49,7 +49,8 @@ Future<LocalBiometricDatasource> localBiometricDatasource(
 @Riverpod(keepAlive: true)
 MockBiometricDatasource mockBiometricDatasource(
   MockBiometricDatasourceRef ref,
-) => MockBiometricDatasource();
+) =>
+    MockBiometricDatasource();
 
 // ============================================================================
 // Repository Provider
