@@ -17,8 +17,9 @@ void main() {
 
   group('saveTokens', () {
     test('saves access token', () async {
-      when(() => mockStorage.write(key: any(named: 'key'), value: any(named: 'value')))
-          .thenAnswer((_) async {});
+      when(() => mockStorage.write(
+          key: any(named: 'key'),
+          value: any(named: 'value'))).thenAnswer((_) async {});
 
       await tokenStorage.saveTokens(accessToken: 'access_123');
 
@@ -29,8 +30,9 @@ void main() {
     });
 
     test('saves both tokens when refresh provided', () async {
-      when(() => mockStorage.write(key: any(named: 'key'), value: any(named: 'value')))
-          .thenAnswer((_) async {});
+      when(() => mockStorage.write(
+          key: any(named: 'key'),
+          value: any(named: 'value'))).thenAnswer((_) async {});
 
       await tokenStorage.saveTokens(
         accessToken: 'access_123',

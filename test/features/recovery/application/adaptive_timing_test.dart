@@ -130,8 +130,7 @@ void main() {
         hrvTrend: -0.2,
         sessionDurationMinutes: 90,
       );
-      expect(
-          computeAdaptiveMultiplier(short), computeAdaptiveMultiplier(long));
+      expect(computeAdaptiveMultiplier(short), computeAdaptiveMultiplier(long));
     });
   });
 }

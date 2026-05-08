@@ -107,8 +107,7 @@ void main() {
     });
 
     test('sync() skips if already syncing', () async {
-      when(() => mockClient.upsert(any(), any()))
-          .thenAnswer((_) async {
+      when(() => mockClient.upsert(any(), any())).thenAnswer((_) async {
         await Future<void>.delayed(const Duration(milliseconds: 50));
         return const Right(null);
       });
@@ -202,8 +201,8 @@ void main() {
             any(),
             queryParams: any(named: 'queryParams'),
           )).thenAnswer((_) async => const Left(
-                NetworkFailure(serverMessage: 'No connection'),
-              ));
+            NetworkFailure(serverMessage: 'No connection'),
+          ));
 
       final count = await engine.pull();
       expect(count, 0);

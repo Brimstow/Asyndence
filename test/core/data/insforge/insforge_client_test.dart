@@ -83,9 +83,8 @@ void main() {
         fromJson: (json) => json,
       );
 
-      final captured =
-          verify(() => mockHttp.send(captureAny())).captured.last
-              as http.BaseRequest;
+      final captured = verify(() => mockHttp.send(captureAny())).captured.last
+          as http.BaseRequest;
       expect(captured.headers['Authorization'], 'Bearer test_token');
       expect(captured.headers['apikey'], 'ik_test_key');
       expect(captured.headers['Content-Type'], 'application/json');
@@ -102,9 +101,8 @@ void main() {
         fromJson: (json) => json,
       );
 
-      final captured =
-          verify(() => mockHttp.send(captureAny())).captured.last
-              as http.BaseRequest;
+      final captured = verify(() => mockHttp.send(captureAny())).captured.last
+          as http.BaseRequest;
       expect(captured.url.queryParameters['limit'], '10');
       expect(captured.url.queryParameters['offset'], '0');
     });
@@ -124,9 +122,8 @@ void main() {
 
       expect(result.isRight(), isTrue);
 
-      final captured =
-          verify(() => mockHttp.send(captureAny())).captured.last
-              as http.Request;
+      final captured = verify(() => mockHttp.send(captureAny())).captured.last
+          as http.Request;
       final sentBody = jsonDecode(captured.body) as Map<String, dynamic>;
       expect(sentBody['name'], 'item1');
     });
@@ -144,9 +141,8 @@ void main() {
         fromJson: (json) => json,
       );
 
-      final captured =
-          verify(() => mockHttp.send(captureAny())).captured.last
-              as http.BaseRequest;
+      final captured = verify(() => mockHttp.send(captureAny())).captured.last
+          as http.BaseRequest;
       expect(captured.url.path, '/api/database/records/timer_sessions');
       expect(captured.headers['Prefer'], 'resolution=merge-duplicates');
       expect(captured.method, 'POST');
@@ -244,8 +240,8 @@ void main() {
       result.fold(
         (failure) {
           expect(failure, isA<NetworkFailure>());
-          expect((failure as NetworkFailure).serverMessage,
-              contains('timed out'));
+          expect(
+              (failure as NetworkFailure).serverMessage, contains('timed out'));
         },
         (_) => fail('Expected Left'),
       );
@@ -347,9 +343,8 @@ void main() {
         fromJson: (json) => json,
       );
 
-      final captured =
-          verify(() => mockHttp.send(captureAny())).captured.last
-              as http.BaseRequest;
+      final captured = verify(() => mockHttp.send(captureAny())).captured.last
+          as http.BaseRequest;
       expect(captured.headers.containsKey('Authorization'), isFalse);
       expect(captured.headers['apikey'], 'ik_test_key');
     });

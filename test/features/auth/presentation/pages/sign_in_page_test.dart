@@ -113,15 +113,17 @@ void main() {
       await tester.tap(find.widgetWithText(FilledButton, 'Sign In'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Password must be at least 6 characters'), findsOneWidget);
+      expect(
+          find.text('Password must be at least 6 characters'), findsOneWidget);
     });
 
     testWidgets('shows error message on sign-in failure', (tester) async {
       when(() => mockRepo.signIn(
-            email: any(named: 'email'),
-            password: any(named: 'password'),
-          )).thenAnswer((_) async =>
-          const Left(AuthFailure(reason: AuthFailureReason.invalidCredentials)));
+                email: any(named: 'email'),
+                password: any(named: 'password'),
+              ))
+          .thenAnswer((_) async => const Left(
+              AuthFailure(reason: AuthFailureReason.invalidCredentials)));
 
       await tester.pumpWidget(buildPage());
       await tester.pumpAndSettle();

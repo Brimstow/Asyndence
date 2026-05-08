@@ -33,10 +33,10 @@ void main() {
       );
     });
 
-    test('paused -> "PULSE — MM:SS Focus (Paused)"', () {
+    test('paused -> "PULSE — MM:SS Paused"', () {
       expect(
         formatWindowTitle(stateWith(TimerStatus.paused, remaining: 3000)),
-        'PULSE \u2014 50:00 Focus (Paused)',
+        'PULSE \u2014 50:00 Paused',
       );
     });
 
@@ -58,6 +58,20 @@ void main() {
       expect(
         formatWindowTitle(stateWith(TimerStatus.focusing, remaining: 61)),
         'PULSE \u2014 01:01 Focus',
+      );
+    });
+
+    test('windDown -> "PULSE — MM:SS Wind Down"', () {
+      expect(
+        formatWindowTitle(stateWith(TimerStatus.windDown, remaining: 90)),
+        'PULSE \u2014 01:30 Wind Down',
+      );
+    });
+
+    test('rampUp -> "PULSE — MM:SS Ramp Up"', () {
+      expect(
+        formatWindowTitle(stateWith(TimerStatus.rampUp, remaining: 45)),
+        'PULSE \u2014 00:45 Ramp Up',
       );
     });
   });

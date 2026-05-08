@@ -49,7 +49,8 @@ void main() {
       expect(find.byIcon(Icons.arrow_back_rounded), findsOneWidget);
     });
 
-    testWidgets('shows BLE unsupported banner when unsupported', (tester) async {
+    testWidgets('shows BLE unsupported banner when unsupported',
+        (tester) async {
       await tester.pumpWidget(buildPage(
         bleResult: BleInitResult.unsupported,
       ));

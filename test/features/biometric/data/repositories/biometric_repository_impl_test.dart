@@ -406,7 +406,8 @@ void main() {
         );
       });
 
-      test('getAllSessions returns all sessions from local datasource', () async {
+      test('getAllSessions returns all sessions from local datasource',
+          () async {
         // Arrange
         final now = DateTime.now();
         final sessions = [
@@ -543,10 +544,8 @@ void main() {
     });
 
     test('syncPendingData returns Right(0) when nothing to sync', () async {
-      when(() => mockLocal.getUnsyncedSessions())
-          .thenAnswer((_) async => []);
-      when(() => mockLocal.getUnsyncedReadings())
-          .thenAnswer((_) async => []);
+      when(() => mockLocal.getUnsyncedSessions()).thenAnswer((_) async => []);
+      when(() => mockLocal.getUnsyncedReadings()).thenAnswer((_) async => []);
 
       final result = await repoWithOutbox.syncPendingData();
 
@@ -570,10 +569,10 @@ void main() {
 
       expect(result.isLeft(), isTrue);
       result.fold(
-        (failure) => expect(failure.userMessage, contains('Failed to queue sync')),
+        (failure) =>
+            expect(failure.userMessage, contains('Failed to queue sync')),
         (_) => fail('Should return failure'),
       );
     });
   });
 }
-

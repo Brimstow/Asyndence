@@ -80,11 +80,12 @@ void main() {
 
     test('returns AuthFailure(invalidCredentials) on 401', () async {
       when(() => mockClient.post<Map<String, dynamic>>(
-            any(),
-            body: any(named: 'body'),
-            fromJson: any(named: 'fromJson'),
-          )).thenAnswer((_) async =>
-              const Left(NetworkFailure(statusCode: 401, serverMessage: 'bad')));
+                any(),
+                body: any(named: 'body'),
+                fromJson: any(named: 'fromJson'),
+              ))
+          .thenAnswer((_) async => const Left(
+              NetworkFailure(statusCode: 401, serverMessage: 'bad')));
 
       final result = await repository.signIn(
         email: 'test@example.com',
@@ -104,13 +105,15 @@ void main() {
       );
     });
 
-    test('returns AuthFailure(emailNotVerified) on 403 with verify message', () async {
+    test('returns AuthFailure(emailNotVerified) on 403 with verify message',
+        () async {
       when(() => mockClient.post<Map<String, dynamic>>(
-            any(),
-            body: any(named: 'body'),
-            fromJson: any(named: 'fromJson'),
-          )).thenAnswer((_) async => const Left(
-              NetworkFailure(statusCode: 403, serverMessage: 'Email not verified')));
+                any(),
+                body: any(named: 'body'),
+                fromJson: any(named: 'fromJson'),
+              ))
+          .thenAnswer((_) async => const Left(NetworkFailure(
+              statusCode: 403, serverMessage: 'Email not verified')));
 
       final result = await repository.signIn(
         email: 'test@example.com',
@@ -134,10 +137,11 @@ void main() {
   group('signUp', () {
     test('returns AuthFailure(accountExists) on 409', () async {
       when(() => mockClient.post<Map<String, dynamic>>(
-            any(),
-            body: any(named: 'body'),
-            fromJson: any(named: 'fromJson'),
-          )).thenAnswer((_) async => const Left(
+                any(),
+                body: any(named: 'body'),
+                fromJson: any(named: 'fromJson'),
+              ))
+          .thenAnswer((_) async => const Left(
               NetworkFailure(statusCode: 409, serverMessage: 'exists')));
 
       final result = await repository.signUp(
@@ -161,10 +165,11 @@ void main() {
 
     test('returns AuthFailure(weakPassword) on validation failure', () async {
       when(() => mockClient.post<Map<String, dynamic>>(
-            any(),
-            body: any(named: 'body'),
-            fromJson: any(named: 'fromJson'),
-          )).thenAnswer((_) async =>
+                any(),
+                body: any(named: 'body'),
+                fromJson: any(named: 'fromJson'),
+              ))
+          .thenAnswer((_) async =>
               const Left(ValidationFailure('password', 'too short')));
 
       final result = await repository.signUp(
@@ -230,8 +235,7 @@ void main() {
     test('clears tokens and cached user', () async {
       when(() => mockClient.delete(any()))
           .thenAnswer((_) async => const Right(null));
-      when(() => mockTokenStorage.clearTokens())
-          .thenAnswer((_) async {});
+      when(() => mockTokenStorage.clearTokens()).thenAnswer((_) async {});
 
       final result = await repository.signOut();
 
@@ -243,8 +247,7 @@ void main() {
 
   group('restoreSession', () {
     test('returns null when no tokens stored', () async {
-      when(() => mockTokenStorage.hasTokens())
-          .thenAnswer((_) async => false);
+      when(() => mockTokenStorage.hasTokens()).thenAnswer((_) async => false);
 
       final result = await repository.restoreSession();
 
@@ -256,15 +259,14 @@ void main() {
     });
 
     test('returns null (not error) when session validation fails', () async {
-      when(() => mockTokenStorage.hasTokens())
-          .thenAnswer((_) async => true);
+      when(() => mockTokenStorage.hasTokens()).thenAnswer((_) async => true);
       when(() => mockClient.get<Map<String, dynamic>>(
-            any(),
-            fromJson: any(named: 'fromJson'),
-          )).thenAnswer((_) async =>
+                any(),
+                fromJson: any(named: 'fromJson'),
+              ))
+          .thenAnswer((_) async =>
               const Left(AuthFailure(reason: AuthFailureReason.tokenExpired)));
-      when(() => mockTokenStorage.clearTokens())
-          .thenAnswer((_) async {});
+      when(() => mockTokenStorage.clearTokens()).thenAnswer((_) async {});
 
       final result = await repository.restoreSession();
 

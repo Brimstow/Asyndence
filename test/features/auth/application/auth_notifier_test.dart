@@ -67,8 +67,7 @@ void main() {
 
     test('returns null on restore failure (graceful)', () async {
       when(() => mockRepo.restoreSession()).thenAnswer(
-        (_) async =>
-            const Left(NetworkFailure(serverMessage: 'no network')),
+        (_) async => const Left(NetworkFailure(serverMessage: 'no network')),
       );
 
       final failContainer = ProviderContainer(
@@ -142,8 +141,7 @@ void main() {
       );
 
       expect(result.isRight(), isTrue);
-      expect(container.read(authNotifierProvider).valueOrNull?.id,
-          'user-123');
+      expect(container.read(authNotifierProvider).valueOrNull?.id, 'user-123');
     });
   });
 
@@ -199,12 +197,9 @@ void main() {
       );
 
       // Sign out
-      when(() => mockRepo.signOut())
-          .thenAnswer((_) async => const Right(null));
+      when(() => mockRepo.signOut()).thenAnswer((_) async => const Right(null));
 
-      await signedInContainer
-          .read(authNotifierProvider.notifier)
-          .signOut();
+      await signedInContainer.read(authNotifierProvider.notifier).signOut();
 
       expect(
         signedInContainer.read(authNotifierProvider).valueOrNull,

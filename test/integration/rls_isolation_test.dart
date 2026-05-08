@@ -59,7 +59,10 @@ void main() {
         body: {
           'id': sessionIdA,
           'user_id': userA.userId,
-          'start_time': DateTime.now().subtract(const Duration(hours: 1)).toUtc().toIso8601String(),
+          'start_time': DateTime.now()
+              .subtract(const Duration(hours: 1))
+              .toUtc()
+              .toIso8601String(),
           'end_time': DateTime.now().toUtc().toIso8601String(),
           'focus_duration_seconds': 1500,
           'break_duration_seconds': 300,
@@ -111,7 +114,10 @@ void main() {
         body: {
           'id': sessionIdB,
           'user_id': userB.userId,
-          'start_time': DateTime.now().subtract(const Duration(minutes: 30)).toUtc().toIso8601String(),
+          'start_time': DateTime.now()
+              .subtract(const Duration(minutes: 30))
+              .toUtc()
+              .toIso8601String(),
           'end_time': DateTime.now().toUtc().toIso8601String(),
           'focus_duration_seconds': 900,
           'break_duration_seconds': 180,

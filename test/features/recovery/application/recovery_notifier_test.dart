@@ -80,8 +80,7 @@ void main() {
           avgRmssd: 10.0, hrvTrend: 0.0, sessionDurationMinutes: 25);
       final high = BiometricSnapshot(
           avgRmssd: 200.0, hrvTrend: 0.0, sessionDurationMinutes: 25);
-      expect(computeAdaptiveMultiplier(low),
-          computeAdaptiveMultiplier(high));
+      expect(computeAdaptiveMultiplier(low), computeAdaptiveMultiplier(high));
     });
   });
 }

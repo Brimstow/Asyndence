@@ -117,28 +117,103 @@ void main() {
     });
   });
 
+  group('wimHofMethod', () {
+    test('default has 63 phases and 3 rounds', () {
+      final pattern = wimHofMethod();
+      // 30 breaths × 2 phases + retention + recovery inhale + recovery hold
+      expect(pattern.phases.length, 63);
+      expect(pattern.defaultCycles, 3);
+    });
+
+    test('first 60 phases are alternating inhale/exhale', () {
+      final pattern = wimHofMethod();
+      for (var i = 0; i < 60; i++) {
+        final expected =
+            i.isEven ? BreathingPhaseType.inhale : BreathingPhaseType.exhale;
+        expect(pattern.phases[i].type, expected,
+            reason: 'Phase $i should be ${expected.name}');
+        expect(pattern.phases[i].isOpenEnded, isFalse);
+      }
+    });
+
+    test('phase 60 is open-ended holdEmpty retention', () {
+      final pattern = wimHofMethod();
+      final retention = pattern.phases[60];
+      expect(retention.type, BreathingPhaseType.holdEmpty);
+      expect(retention.isOpenEnded, isTrue);
+      expect(retention.durationSeconds, 0);
+      expect(retention.isSkippable, isFalse);
+    });
+
+    test('phase 61 is recovery inhale', () {
+      final pattern = wimHofMethod();
+      final recovery = pattern.phases[61];
+      expect(recovery.type, BreathingPhaseType.inhale);
+      expect(recovery.durationSeconds, 3);
+      expect(recovery.isOpenEnded, isFalse);
+    });
+
+    test('phase 62 is recovery holdFull', () {
+      final pattern = wimHofMethod();
+      final hold = pattern.phases[62];
+      expect(hold.type, BreathingPhaseType.holdFull);
+      expect(hold.durationSeconds, 15);
+      expect(hold.isOpenEnded, isFalse);
+    });
+
+    test('custom breathsPerRound adjusts phase count', () {
+      final pattern = wimHofMethod(breathsPerRound: 10);
+      // 10 breaths × 2 + 3 = 23 phases
+      expect(pattern.phases.length, 23);
+    });
+
+    test('custom parameters are respected', () {
+      final pattern = wimHofMethod(
+        inhaleSec: 3,
+        exhaleSec: 3,
+        recoveryHoldSec: 20,
+        rounds: 4,
+      );
+      expect(pattern.phases[0].durationSeconds, 3); // inhale
+      expect(pattern.phases[1].durationSeconds, 3); // exhale
+      expect(pattern.phases.last.durationSeconds, 20); // recovery hold
+      expect(pattern.defaultCycles, 4);
+    });
+
+    test('type is wimHofMethod', () {
+      expect(wimHofMethod().type, BreathingPatternType.wimHofMethod);
+    });
+
+    test('has attribution', () {
+      expect(wimHofMethod().attribution, isNotNull);
+      expect(wimHofMethod().attribution, isNotEmpty);
+    });
+  });
+
   group('all patterns', () {
     test('every pattern has a non-empty name', () {
       for (final factory in [
         boxBreathing,
         breathing478,
         resonanceBreathing,
-        nasalReduced
+        nasalReduced,
+        wimHofMethod,
       ]) {
         expect(factory().name, isNotEmpty);
       }
     });
 
-    test('every pattern has at least one non-zero-duration phase', () {
+    test('every pattern has at least one active phase', () {
       for (final factory in [
         boxBreathing,
         breathing478,
         resonanceBreathing,
-        nasalReduced
+        nasalReduced,
+        wimHofMethod,
       ]) {
         final pattern = factory();
         expect(
-          pattern.phases.any((p) => p.durationSeconds > 0),
+          pattern.phases.any((p) => p.durationSeconds > 0 || p.isOpenEnded),
           isTrue,
           reason: '${pattern.name} has no active phases',
         );

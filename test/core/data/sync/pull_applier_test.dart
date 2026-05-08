@@ -134,7 +134,9 @@ void main() {
 
     test('skips unknown table names without error', () async {
       // Should not throw
-      await applier('unknown_table', [{'id': 'x'}]);
+      await applier('unknown_table', [
+        {'id': 'x'}
+      ]);
 
       verifyNever(() => mockTimerDatasource.saveSession(any()));
       verifyNever(() => mockBiometricDatasource.saveSession(any()));

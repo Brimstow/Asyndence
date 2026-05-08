@@ -89,12 +89,12 @@ void main() {
   });
 
   group('availableBreathingPatterns', () {
-    test('returns 4 patterns', () {
+    test('returns 5 patterns in debug mode (includes WHM)', () {
       final container = ProviderContainer();
       addTearDown(container.dispose);
 
       final patterns = container.read(availableBreathingPatternsProvider);
-      expect(patterns.length, 4);
+      expect(patterns.length, 5);
     });
 
     test('contains all standard pattern types', () {
