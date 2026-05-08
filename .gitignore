@@ -1,3 +1,9 @@
+# Piper TTS engine binaries (60+ MB, download separately)
+/piper/
+*.onnx
+piper_windows_amd64.zip
+piper_test.wav
+
 # Windows reserved device names (prevent jj/git sync breakage)
 nul
 NUL
