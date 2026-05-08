@@ -74,7 +74,7 @@ BreathingState _startExercise(BreathingState state) {
   return state.copyWith(
     status: _statusForPhaseType(phase.type),
     currentPhaseIndex: firstIndex,
-    phaseRemainingSeconds: phase.durationSeconds,
+    phaseRemainingSeconds: phase.isOpenEnded ? 0 : phase.durationSeconds,
     currentCycle: 1,
     totalElapsedSeconds: 0,
   );
@@ -83,6 +83,14 @@ BreathingState _startExercise(BreathingState state) {
 /// Handles a one-second tick: decrements remaining, advances phase at zero.
 BreathingState _handleTick(BreathingState state) {
   final newElapsed = state.totalElapsedSeconds + 1;
+
+  // Open-ended phase: count up, never auto-advance.
+  if (state.currentPhase.isOpenEnded) {
+    return state.copyWith(
+      phaseRemainingSeconds: state.phaseRemainingSeconds + 1,
+      totalElapsedSeconds: newElapsed,
+    );
+  }
 
   if (state.phaseRemainingSeconds <= 1) {
     // Phase complete — advance.
@@ -129,7 +137,7 @@ BreathingState _advanceToNextPhase(BreathingState state) {
       status: _statusForPhaseType(phase.type),
       currentCycle: nextCycle,
       currentPhaseIndex: nextIndex,
-      phaseRemainingSeconds: phase.durationSeconds,
+      phaseRemainingSeconds: phase.isOpenEnded ? 0 : phase.durationSeconds,
     );
   }
 
@@ -137,7 +145,7 @@ BreathingState _advanceToNextPhase(BreathingState state) {
   return state.copyWith(
     status: _statusForPhaseType(phase.type),
     currentPhaseIndex: nextIndex,
-    phaseRemainingSeconds: phase.durationSeconds,
+    phaseRemainingSeconds: phase.isOpenEnded ? 0 : phase.durationSeconds,
   );
 }
 
@@ -153,11 +161,11 @@ BreathingState _stopExercise(BreathingState state) => state.copyWith(
 /// Returns null if no active phase is found after the current index.
 int? _findNextActivePhase(List<BreathingPhase> phases, int currentIndex) {
   for (var i = currentIndex + 1; i < phases.length; i++) {
-    if (phases[i].durationSeconds > 0) return i;
+    if (phases[i].durationSeconds > 0 || phases[i].isOpenEnded) return i;
   }
   // Wrap to beginning for the next cycle.
   for (var i = 0; i <= currentIndex && i < phases.length; i++) {
-    if (phases[i].durationSeconds > 0) return i;
+    if (phases[i].durationSeconds > 0 || phases[i].isOpenEnded) return i;
   }
   return null;
 }
