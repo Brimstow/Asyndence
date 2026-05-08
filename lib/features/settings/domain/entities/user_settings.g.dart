@@ -18,6 +18,11 @@ _$UserSettingsImpl _$$UserSettingsImplFromJson(Map<String, dynamic> json) =>
       windDownSeconds: (json['windDownSeconds'] as num?)?.toInt() ?? 120,
       rampUpSeconds: (json['rampUpSeconds'] as num?)?.toInt() ?? 60,
       preferredBreathingPattern: json['preferredBreathingPattern'] as String?,
+      enablePersonalPatterns: json['enablePersonalPatterns'] as bool? ?? false,
+      ttsProvider: json['ttsProvider'] as String? ?? 'piper',
+      breakMode: json['breakMode'] as String? ?? 'structured',
+      structuredBreakMinutes:
+          (json['structuredBreakMinutes'] as num?)?.toInt() ?? 20,
       id: json['id'] as String?,
       updatedAt: json['updatedAt'] == null
           ? null
@@ -38,6 +43,10 @@ Map<String, dynamic> _$$UserSettingsImplToJson(_$UserSettingsImpl instance) =>
       'windDownSeconds': instance.windDownSeconds,
       'rampUpSeconds': instance.rampUpSeconds,
       'preferredBreathingPattern': instance.preferredBreathingPattern,
+      'enablePersonalPatterns': instance.enablePersonalPatterns,
+      'ttsProvider': instance.ttsProvider,
+      'breakMode': instance.breakMode,
+      'structuredBreakMinutes': instance.structuredBreakMinutes,
       'id': instance.id,
       'updatedAt': instance.updatedAt?.toIso8601String(),
       'deviceId': instance.deviceId,

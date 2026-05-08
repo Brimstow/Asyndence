@@ -38,11 +38,16 @@ abstract class BreathingState with _$BreathingState {
   BreathingPhase get currentPhase => pattern.phases[currentPhaseIndex];
 
   /// Progress through the current phase (0.0 = just started, 1.0 = done).
+  /// Open-ended phases always return 0.0 (no finite progress).
   double get phaseProgress {
+    if (currentPhase.isOpenEnded) return 0.0;
     final total = currentPhase.durationSeconds;
     if (total == 0) return 1.0;
     return 1.0 - (phaseRemainingSeconds / total);
   }
+
+  /// Whether the current phase is open-ended (no fixed duration).
+  bool get isOpenEndedPhase => currentPhase.isOpenEnded;
 
   /// Whether the exercise is in an active (non-idle, non-paused, non-completed)
   /// state where the ticker should be running.

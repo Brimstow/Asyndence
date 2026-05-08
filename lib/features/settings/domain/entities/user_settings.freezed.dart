@@ -22,7 +22,13 @@ return _UserSettings.fromJson(json);
 mixin _$UserSettings {
 
  int get focusMinutes => throw _privateConstructorUsedError; int get breakMinutes => throw _privateConstructorUsedError;// Breathing & audio settings
- bool get audioEnabled => throw _privateConstructorUsedError; bool get visualCuesEnabled => throw _privateConstructorUsedError; double get audioVolume => throw _privateConstructorUsedError; int get windDownSeconds => throw _privateConstructorUsedError; int get rampUpSeconds => throw _privateConstructorUsedError; String? get preferredBreathingPattern => throw _privateConstructorUsedError;// Sync fields — nullable so existing code using const UserSettings() works.
+ bool get audioEnabled => throw _privateConstructorUsedError; bool get visualCuesEnabled => throw _privateConstructorUsedError; double get audioVolume => throw _privateConstructorUsedError; int get windDownSeconds => throw _privateConstructorUsedError; int get rampUpSeconds => throw _privateConstructorUsedError; String? get preferredBreathingPattern => throw _privateConstructorUsedError;// Personal-use patterns (e.g. WHM) — hidden by default.
+ bool get enablePersonalPatterns => throw _privateConstructorUsedError;// TTS engine selection (debug builds only).
+ String get ttsProvider => throw _privateConstructorUsedError;// Break mode: 'structured' (wind-down → breathing → ramp-up) or 'free'.
+ String get breakMode => throw _privateConstructorUsedError;// Target duration for structured breathing (the breathing IS the break).
+// Cycles are calculated: ceil(targetSeconds / cycleDurationSeconds).
+// The breathing always completes its last full cycle.
+ int get structuredBreakMinutes => throw _privateConstructorUsedError;// Sync fields — nullable so existing code using const UserSettings() works.
  String? get id => throw _privateConstructorUsedError; DateTime? get updatedAt => throw _privateConstructorUsedError; String? get deviceId => throw _privateConstructorUsedError; DateTime? get serverUpdatedAt => throw _privateConstructorUsedError;
 
 
@@ -44,7 +50,7 @@ abstract class $UserSettingsCopyWith<$Res>  {
   factory $UserSettingsCopyWith(UserSettings value, $Res Function(UserSettings) then) = _$UserSettingsCopyWithImpl<$Res, UserSettings>;
 @useResult
 $Res call({
- int focusMinutes, int breakMinutes, bool audioEnabled, bool visualCuesEnabled, double audioVolume, int windDownSeconds, int rampUpSeconds, String? preferredBreathingPattern, String? id, DateTime? updatedAt, String? deviceId, DateTime? serverUpdatedAt
+ int focusMinutes, int breakMinutes, bool audioEnabled, bool visualCuesEnabled, double audioVolume, int windDownSeconds, int rampUpSeconds, String? preferredBreathingPattern, bool enablePersonalPatterns, String ttsProvider, String breakMode, int structuredBreakMinutes, String? id, DateTime? updatedAt, String? deviceId, DateTime? serverUpdatedAt
 });
 
 
@@ -62,7 +68,7 @@ class _$UserSettingsCopyWithImpl<$Res,$Val extends UserSettings> implements $Use
 
 /// Create a copy of UserSettings
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? focusMinutes = null,Object? breakMinutes = null,Object? audioEnabled = null,Object? visualCuesEnabled = null,Object? audioVolume = null,Object? windDownSeconds = null,Object? rampUpSeconds = null,Object? preferredBreathingPattern = freezed,Object? id = freezed,Object? updatedAt = freezed,Object? deviceId = freezed,Object? serverUpdatedAt = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? focusMinutes = null,Object? breakMinutes = null,Object? audioEnabled = null,Object? visualCuesEnabled = null,Object? audioVolume = null,Object? windDownSeconds = null,Object? rampUpSeconds = null,Object? preferredBreathingPattern = freezed,Object? enablePersonalPatterns = null,Object? ttsProvider = null,Object? breakMode = null,Object? structuredBreakMinutes = null,Object? id = freezed,Object? updatedAt = freezed,Object? deviceId = freezed,Object? serverUpdatedAt = freezed,}) {
   return _then(_value.copyWith(
 focusMinutes: null == focusMinutes ? _value.focusMinutes : focusMinutes // ignore: cast_nullable_to_non_nullable
 as int,breakMinutes: null == breakMinutes ? _value.breakMinutes : breakMinutes // ignore: cast_nullable_to_non_nullable
@@ -72,7 +78,11 @@ as bool,audioVolume: null == audioVolume ? _value.audioVolume : audioVolume // i
 as double,windDownSeconds: null == windDownSeconds ? _value.windDownSeconds : windDownSeconds // ignore: cast_nullable_to_non_nullable
 as int,rampUpSeconds: null == rampUpSeconds ? _value.rampUpSeconds : rampUpSeconds // ignore: cast_nullable_to_non_nullable
 as int,preferredBreathingPattern: freezed == preferredBreathingPattern ? _value.preferredBreathingPattern : preferredBreathingPattern // ignore: cast_nullable_to_non_nullable
-as String?,id: freezed == id ? _value.id : id // ignore: cast_nullable_to_non_nullable
+as String?,enablePersonalPatterns: null == enablePersonalPatterns ? _value.enablePersonalPatterns : enablePersonalPatterns // ignore: cast_nullable_to_non_nullable
+as bool,ttsProvider: null == ttsProvider ? _value.ttsProvider : ttsProvider // ignore: cast_nullable_to_non_nullable
+as String,breakMode: null == breakMode ? _value.breakMode : breakMode // ignore: cast_nullable_to_non_nullable
+as String,structuredBreakMinutes: null == structuredBreakMinutes ? _value.structuredBreakMinutes : structuredBreakMinutes // ignore: cast_nullable_to_non_nullable
+as int,id: freezed == id ? _value.id : id // ignore: cast_nullable_to_non_nullable
 as String?,updatedAt: freezed == updatedAt ? _value.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,deviceId: freezed == deviceId ? _value.deviceId : deviceId // ignore: cast_nullable_to_non_nullable
 as String?,serverUpdatedAt: freezed == serverUpdatedAt ? _value.serverUpdatedAt : serverUpdatedAt // ignore: cast_nullable_to_non_nullable
@@ -88,7 +98,7 @@ abstract class _$$UserSettingsImplCopyWith<$Res> implements $UserSettingsCopyWit
   factory _$$UserSettingsImplCopyWith(_$UserSettingsImpl value, $Res Function(_$UserSettingsImpl) then) = __$$UserSettingsImplCopyWithImpl<$Res>;
 @override @useResult
 $Res call({
- int focusMinutes, int breakMinutes, bool audioEnabled, bool visualCuesEnabled, double audioVolume, int windDownSeconds, int rampUpSeconds, String? preferredBreathingPattern, String? id, DateTime? updatedAt, String? deviceId, DateTime? serverUpdatedAt
+ int focusMinutes, int breakMinutes, bool audioEnabled, bool visualCuesEnabled, double audioVolume, int windDownSeconds, int rampUpSeconds, String? preferredBreathingPattern, bool enablePersonalPatterns, String ttsProvider, String breakMode, int structuredBreakMinutes, String? id, DateTime? updatedAt, String? deviceId, DateTime? serverUpdatedAt
 });
 
 
@@ -103,7 +113,7 @@ class __$$UserSettingsImplCopyWithImpl<$Res> extends _$UserSettingsCopyWithImpl<
 
 /// Create a copy of UserSettings
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? focusMinutes = null,Object? breakMinutes = null,Object? audioEnabled = null,Object? visualCuesEnabled = null,Object? audioVolume = null,Object? windDownSeconds = null,Object? rampUpSeconds = null,Object? preferredBreathingPattern = freezed,Object? id = freezed,Object? updatedAt = freezed,Object? deviceId = freezed,Object? serverUpdatedAt = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? focusMinutes = null,Object? breakMinutes = null,Object? audioEnabled = null,Object? visualCuesEnabled = null,Object? audioVolume = null,Object? windDownSeconds = null,Object? rampUpSeconds = null,Object? preferredBreathingPattern = freezed,Object? enablePersonalPatterns = null,Object? ttsProvider = null,Object? breakMode = null,Object? structuredBreakMinutes = null,Object? id = freezed,Object? updatedAt = freezed,Object? deviceId = freezed,Object? serverUpdatedAt = freezed,}) {
   return _then(_$UserSettingsImpl(
 focusMinutes: null == focusMinutes ? _value.focusMinutes : focusMinutes // ignore: cast_nullable_to_non_nullable
 as int,breakMinutes: null == breakMinutes ? _value.breakMinutes : breakMinutes // ignore: cast_nullable_to_non_nullable
@@ -113,7 +123,11 @@ as bool,audioVolume: null == audioVolume ? _value.audioVolume : audioVolume // i
 as double,windDownSeconds: null == windDownSeconds ? _value.windDownSeconds : windDownSeconds // ignore: cast_nullable_to_non_nullable
 as int,rampUpSeconds: null == rampUpSeconds ? _value.rampUpSeconds : rampUpSeconds // ignore: cast_nullable_to_non_nullable
 as int,preferredBreathingPattern: freezed == preferredBreathingPattern ? _value.preferredBreathingPattern : preferredBreathingPattern // ignore: cast_nullable_to_non_nullable
-as String?,id: freezed == id ? _value.id : id // ignore: cast_nullable_to_non_nullable
+as String?,enablePersonalPatterns: null == enablePersonalPatterns ? _value.enablePersonalPatterns : enablePersonalPatterns // ignore: cast_nullable_to_non_nullable
+as bool,ttsProvider: null == ttsProvider ? _value.ttsProvider : ttsProvider // ignore: cast_nullable_to_non_nullable
+as String,breakMode: null == breakMode ? _value.breakMode : breakMode // ignore: cast_nullable_to_non_nullable
+as String,structuredBreakMinutes: null == structuredBreakMinutes ? _value.structuredBreakMinutes : structuredBreakMinutes // ignore: cast_nullable_to_non_nullable
+as int,id: freezed == id ? _value.id : id // ignore: cast_nullable_to_non_nullable
 as String?,updatedAt: freezed == updatedAt ? _value.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,deviceId: freezed == deviceId ? _value.deviceId : deviceId // ignore: cast_nullable_to_non_nullable
 as String?,serverUpdatedAt: freezed == serverUpdatedAt ? _value.serverUpdatedAt : serverUpdatedAt // ignore: cast_nullable_to_non_nullable
@@ -128,7 +142,7 @@ as DateTime?,
 @JsonSerializable()
 
 class _$UserSettingsImpl  implements _UserSettings {
-  const _$UserSettingsImpl({this.focusMinutes = TimerDefaults.focusDurationMinutes, this.breakMinutes = TimerDefaults.breakDurationMinutes, this.audioEnabled = true, this.visualCuesEnabled = true, this.audioVolume = 0.7, this.windDownSeconds = 120, this.rampUpSeconds = 60, this.preferredBreathingPattern, this.id, this.updatedAt, this.deviceId, this.serverUpdatedAt});
+  const _$UserSettingsImpl({this.focusMinutes = TimerDefaults.focusDurationMinutes, this.breakMinutes = TimerDefaults.breakDurationMinutes, this.audioEnabled = true, this.visualCuesEnabled = true, this.audioVolume = 0.7, this.windDownSeconds = 120, this.rampUpSeconds = 60, this.preferredBreathingPattern, this.enablePersonalPatterns = false, this.ttsProvider = 'piper', this.breakMode = 'structured', this.structuredBreakMinutes = 20, this.id, this.updatedAt, this.deviceId, this.serverUpdatedAt});
 
   factory _$UserSettingsImpl.fromJson(Map<String, dynamic> json) => _$$UserSettingsImplFromJson(json);
 
@@ -141,6 +155,16 @@ class _$UserSettingsImpl  implements _UserSettings {
 @override@JsonKey() final  int windDownSeconds;
 @override@JsonKey() final  int rampUpSeconds;
 @override final  String? preferredBreathingPattern;
+// Personal-use patterns (e.g. WHM) — hidden by default.
+@override@JsonKey() final  bool enablePersonalPatterns;
+// TTS engine selection (debug builds only).
+@override@JsonKey() final  String ttsProvider;
+// Break mode: 'structured' (wind-down → breathing → ramp-up) or 'free'.
+@override@JsonKey() final  String breakMode;
+// Target duration for structured breathing (the breathing IS the break).
+// Cycles are calculated: ceil(targetSeconds / cycleDurationSeconds).
+// The breathing always completes its last full cycle.
+@override@JsonKey() final  int structuredBreakMinutes;
 // Sync fields — nullable so existing code using const UserSettings() works.
 @override final  String? id;
 @override final  DateTime? updatedAt;
@@ -149,18 +173,18 @@ class _$UserSettingsImpl  implements _UserSettings {
 
 @override
 String toString() {
-  return 'UserSettings(focusMinutes: $focusMinutes, breakMinutes: $breakMinutes, audioEnabled: $audioEnabled, visualCuesEnabled: $visualCuesEnabled, audioVolume: $audioVolume, windDownSeconds: $windDownSeconds, rampUpSeconds: $rampUpSeconds, preferredBreathingPattern: $preferredBreathingPattern, id: $id, updatedAt: $updatedAt, deviceId: $deviceId, serverUpdatedAt: $serverUpdatedAt)';
+  return 'UserSettings(focusMinutes: $focusMinutes, breakMinutes: $breakMinutes, audioEnabled: $audioEnabled, visualCuesEnabled: $visualCuesEnabled, audioVolume: $audioVolume, windDownSeconds: $windDownSeconds, rampUpSeconds: $rampUpSeconds, preferredBreathingPattern: $preferredBreathingPattern, enablePersonalPatterns: $enablePersonalPatterns, ttsProvider: $ttsProvider, breakMode: $breakMode, structuredBreakMinutes: $structuredBreakMinutes, id: $id, updatedAt: $updatedAt, deviceId: $deviceId, serverUpdatedAt: $serverUpdatedAt)';
 }
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _$UserSettingsImpl&&(identical(other.focusMinutes, focusMinutes) || other.focusMinutes == focusMinutes)&&(identical(other.breakMinutes, breakMinutes) || other.breakMinutes == breakMinutes)&&(identical(other.audioEnabled, audioEnabled) || other.audioEnabled == audioEnabled)&&(identical(other.visualCuesEnabled, visualCuesEnabled) || other.visualCuesEnabled == visualCuesEnabled)&&(identical(other.audioVolume, audioVolume) || other.audioVolume == audioVolume)&&(identical(other.windDownSeconds, windDownSeconds) || other.windDownSeconds == windDownSeconds)&&(identical(other.rampUpSeconds, rampUpSeconds) || other.rampUpSeconds == rampUpSeconds)&&(identical(other.preferredBreathingPattern, preferredBreathingPattern) || other.preferredBreathingPattern == preferredBreathingPattern)&&(identical(other.id, id) || other.id == id)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.deviceId, deviceId) || other.deviceId == deviceId)&&(identical(other.serverUpdatedAt, serverUpdatedAt) || other.serverUpdatedAt == serverUpdatedAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _$UserSettingsImpl&&(identical(other.focusMinutes, focusMinutes) || other.focusMinutes == focusMinutes)&&(identical(other.breakMinutes, breakMinutes) || other.breakMinutes == breakMinutes)&&(identical(other.audioEnabled, audioEnabled) || other.audioEnabled == audioEnabled)&&(identical(other.visualCuesEnabled, visualCuesEnabled) || other.visualCuesEnabled == visualCuesEnabled)&&(identical(other.audioVolume, audioVolume) || other.audioVolume == audioVolume)&&(identical(other.windDownSeconds, windDownSeconds) || other.windDownSeconds == windDownSeconds)&&(identical(other.rampUpSeconds, rampUpSeconds) || other.rampUpSeconds == rampUpSeconds)&&(identical(other.preferredBreathingPattern, preferredBreathingPattern) || other.preferredBreathingPattern == preferredBreathingPattern)&&(identical(other.enablePersonalPatterns, enablePersonalPatterns) || other.enablePersonalPatterns == enablePersonalPatterns)&&(identical(other.ttsProvider, ttsProvider) || other.ttsProvider == ttsProvider)&&(identical(other.breakMode, breakMode) || other.breakMode == breakMode)&&(identical(other.structuredBreakMinutes, structuredBreakMinutes) || other.structuredBreakMinutes == structuredBreakMinutes)&&(identical(other.id, id) || other.id == id)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt)&&(identical(other.deviceId, deviceId) || other.deviceId == deviceId)&&(identical(other.serverUpdatedAt, serverUpdatedAt) || other.serverUpdatedAt == serverUpdatedAt));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,focusMinutes,breakMinutes,audioEnabled,visualCuesEnabled,audioVolume,windDownSeconds,rampUpSeconds,preferredBreathingPattern,id,updatedAt,deviceId,serverUpdatedAt);
+int get hashCode => Object.hash(runtimeType,focusMinutes,breakMinutes,audioEnabled,visualCuesEnabled,audioVolume,windDownSeconds,rampUpSeconds,preferredBreathingPattern,enablePersonalPatterns,ttsProvider,breakMode,structuredBreakMinutes,id,updatedAt,deviceId,serverUpdatedAt);
 
 /// Create a copy of UserSettings
 /// with the given fields replaced by the non-null parameter values.
@@ -183,13 +207,19 @@ Map<String, dynamic> toJson() {
 
 
 abstract class _UserSettings implements UserSettings {
-  const factory _UserSettings({final  int focusMinutes, final  int breakMinutes, final  bool audioEnabled, final  bool visualCuesEnabled, final  double audioVolume, final  int windDownSeconds, final  int rampUpSeconds, final  String? preferredBreathingPattern, final  String? id, final  DateTime? updatedAt, final  String? deviceId, final  DateTime? serverUpdatedAt}) = _$UserSettingsImpl;
+  const factory _UserSettings({final  int focusMinutes, final  int breakMinutes, final  bool audioEnabled, final  bool visualCuesEnabled, final  double audioVolume, final  int windDownSeconds, final  int rampUpSeconds, final  String? preferredBreathingPattern, final  bool enablePersonalPatterns, final  String ttsProvider, final  String breakMode, final  int structuredBreakMinutes, final  String? id, final  DateTime? updatedAt, final  String? deviceId, final  DateTime? serverUpdatedAt}) = _$UserSettingsImpl;
   
 
   factory _UserSettings.fromJson(Map<String, dynamic> json) = _$UserSettingsImpl.fromJson;
 
 @override int get focusMinutes;@override int get breakMinutes;// Breathing & audio settings
-@override bool get audioEnabled;@override bool get visualCuesEnabled;@override double get audioVolume;@override int get windDownSeconds;@override int get rampUpSeconds;@override String? get preferredBreathingPattern;// Sync fields — nullable so existing code using const UserSettings() works.
+@override bool get audioEnabled;@override bool get visualCuesEnabled;@override double get audioVolume;@override int get windDownSeconds;@override int get rampUpSeconds;@override String? get preferredBreathingPattern;// Personal-use patterns (e.g. WHM) — hidden by default.
+@override bool get enablePersonalPatterns;// TTS engine selection (debug builds only).
+@override String get ttsProvider;// Break mode: 'structured' (wind-down → breathing → ramp-up) or 'free'.
+@override String get breakMode;// Target duration for structured breathing (the breathing IS the break).
+// Cycles are calculated: ceil(targetSeconds / cycleDurationSeconds).
+// The breathing always completes its last full cycle.
+@override int get structuredBreakMinutes;// Sync fields — nullable so existing code using const UserSettings() works.
 @override String? get id;@override DateTime? get updatedAt;@override String? get deviceId;@override DateTime? get serverUpdatedAt;
 /// Create a copy of UserSettings
 /// with the given fields replaced by the non-null parameter values.

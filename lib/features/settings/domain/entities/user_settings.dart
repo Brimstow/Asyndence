@@ -23,6 +23,20 @@ abstract class UserSettings with _$UserSettings {
     @Default(60) int rampUpSeconds,
     String? preferredBreathingPattern,
 
+    // Personal-use patterns (e.g. WHM) — hidden by default.
+    @Default(false) bool enablePersonalPatterns,
+
+    // TTS engine selection (debug builds only).
+    @Default('piper') String ttsProvider,
+
+    // Break mode: 'structured' (wind-down → breathing → ramp-up) or 'free'.
+    @Default('structured') String breakMode,
+
+    // Target duration for structured breathing (the breathing IS the break).
+    // Cycles are calculated: ceil(targetSeconds / cycleDurationSeconds).
+    // The breathing always completes its last full cycle.
+    @Default(20) int structuredBreakMinutes,
+
     // Sync fields — nullable so existing code using const UserSettings() works.
     String? id,
     DateTime? updatedAt,

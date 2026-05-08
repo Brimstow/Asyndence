@@ -61,4 +61,3 @@ class BiometricSession with _$BiometricSession {
     return ((final_ - baseline) / baseline) * 100;
   }
 }
-
