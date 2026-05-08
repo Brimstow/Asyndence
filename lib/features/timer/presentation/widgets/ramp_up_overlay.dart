@@ -7,11 +7,10 @@ import 'package:pulse/core/theme/app_typography.dart';
 import 'package:pulse/features/timer/application/timer_notifier.dart';
 import 'package:pulse/features/timer/domain/enums/timer_status.dart';
 
-/// Overlay shown when the break completes, offering a gentle transition
-/// back to focus with an optional intention prompt.
+/// Overlay that renders the "Ready to focus?" card when the timer reaches
+/// [TimerStatus.completed] in free break mode (when rampUpSeconds > 0).
 ///
-/// Self-managing: shows on [TimerStatus.completed], disappears when skipped
-/// or the user starts a new session.
+/// The active ramp-up countdown is shown by [TimerDisplay] in the main Column.
 class RampUpOverlay extends ConsumerWidget {
   const RampUpOverlay({super.key});
 
@@ -20,6 +19,7 @@ class RampUpOverlay extends ConsumerWidget {
     final timerState = ref.watch(timerNotifierProvider);
     final settings = ref.watch(userSettingsProvider);
 
+    // Only show the legacy "Ready to focus?" card on completed in free mode.
     if (settings.rampUpSeconds <= 0) return const SizedBox.shrink();
     if (timerState.status != TimerStatus.completed) {
       return const SizedBox.shrink();

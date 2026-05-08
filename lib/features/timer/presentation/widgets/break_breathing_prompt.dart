@@ -10,6 +10,7 @@ import 'package:pulse/core/providers/entitlement_providers.dart';
 import 'package:pulse/core/theme/app_colors.dart';
 import 'package:pulse/core/theme/app_typography.dart';
 import 'package:pulse/core/providers/recovery_bridge_providers.dart';
+import 'package:pulse/features/settings/application/settings_notifier.dart';
 import 'package:pulse/features/timer/application/timer_notifier.dart';
 import 'package:pulse/features/timer/domain/enums/timer_status.dart';
 
@@ -49,8 +50,15 @@ class _BreakBreathingPromptState extends ConsumerState<BreakBreathingPrompt> {
     final dismissCount = ref.watch(breakPromptDismissCountProvider);
     final recovery = ref.watch(recommendedRecoveryProvider);
     final isAi = ref.watch(isAiRecoveryProvider);
+    final settings = ref.watch(settingsNotifierProvider).valueOrNull;
 
     final isBreak = timerState.status == TimerStatus.breakTime;
+
+    // Gate: structured breaks handle breathing automatically — prompt only in free mode.
+    if (settings?.breakMode != 'free') {
+      _hide();
+      return const SizedBox.shrink();
+    }
 
     // Gate: not pro, 3+ dismissals, or no recovery recommendation
     if (!canAccess || dismissCount >= 3 || recovery == null) {

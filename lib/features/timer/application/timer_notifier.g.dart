@@ -6,7 +6,7 @@ part of 'timer_notifier.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$timerNotifierHash() => r'51e226f53b289d07217ab84b34a2446535f61754';
+String _$timerNotifierHash() => r'bdc1cdb10acf09064ec50dfea3faa452a7731901';
 
 /// Riverpod Notifier that bridges the pure timer reducer to Flutter.
 ///

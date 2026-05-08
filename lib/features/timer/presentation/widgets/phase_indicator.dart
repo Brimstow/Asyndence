@@ -33,9 +33,17 @@ class PhaseIndicator extends StatelessWidget {
   }
 
   (String, Color) get _labelAndColor => switch (status) {
-    TimerStatus.focusing || TimerStatus.paused => ('Focus', AppColors.focusPrimary),
-    TimerStatus.breakTime || TimerStatus.breakPaused => ('Break', AppColors.breakPrimary),
-    TimerStatus.completed => ('Complete', AppColors.breakPrimary),
-    TimerStatus.idle => ('Ready', AppColors.onSurfaceDim),
-  };
+        TimerStatus.focusing || TimerStatus.paused => (
+            'Focus',
+            AppColors.focusPrimary
+          ),
+        TimerStatus.windDown => ('Wind Down', AppColors.breakPrimary),
+        TimerStatus.breakTime || TimerStatus.breakPaused => (
+            'Break',
+            AppColors.breakPrimary
+          ),
+        TimerStatus.rampUp => ('Ramp Up', AppColors.focusPrimary),
+        TimerStatus.completed => ('Complete', AppColors.breakPrimary),
+        TimerStatus.idle => ('Ready', AppColors.onSurfaceDim),
+      };
 }

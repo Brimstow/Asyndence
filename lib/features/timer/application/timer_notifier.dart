@@ -7,13 +7,20 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 
 import 'package:pulse/core/constants/timer_defaults.dart';
+import 'package:pulse/features/breathing/application/breathing_notifier.dart';
+import 'package:pulse/features/breathing/domain/enums/breathing_pattern_type.dart';
+import 'package:pulse/features/breathing/domain/enums/breathing_status.dart';
+import 'package:pulse/features/breathing/domain/logic/breathing_patterns.dart';
 import 'package:pulse/features/timer/application/timer_session_providers.dart';
 import 'package:pulse/features/timer/domain/entities/timer_session.dart';
 import 'package:pulse/features/timer/domain/entities/timer_state.dart';
+import 'package:pulse/features/timer/domain/enums/break_mode.dart';
+import 'package:pulse/features/timer/domain/enums/break_phase.dart';
 import 'package:pulse/features/timer/domain/enums/session_outcome.dart';
 import 'package:pulse/features/timer/domain/enums/timer_event.dart';
 import 'package:pulse/features/timer/domain/enums/timer_status.dart';
 import 'package:pulse/features/timer/domain/logic/timer_reducer.dart';
+import 'package:pulse/features/settings/application/settings_notifier.dart';
 
 part 'timer_notifier.g.dart';
 
@@ -46,12 +53,40 @@ class TimerNotifier extends _$TimerNotifier {
 
   @override
   TimerState build() {
-    final loaded = _loadPersistedState();
-    return loaded ??
-        TimerState.initial(
-          focusMinutes: TimerDefaults.focusDurationMinutes,
-          breakMinutes: TimerDefaults.breakDurationMinutes,
+    // Keep idle state in sync with user settings as they load or change.
+    ref.listen(settingsNotifierProvider, (prev, next) {
+      final settings = next.valueOrNull;
+      if (settings == null) return;
+
+      if (state.status == TimerStatus.idle && state.completedSessions == 0) {
+        final focusSeconds = settings.focusMinutes * 60;
+        final breakSeconds = settings.breakMinutes * 60;
+
+        // Avoid unnecessary updates.
+        if (state.focusDurationSeconds == focusSeconds &&
+            state.breakDurationSeconds == breakSeconds) {
+          return;
+        }
+
+        state = state.copyWith(
+          remainingSeconds: focusSeconds,
+          focusDurationSeconds: focusSeconds,
+          breakDurationSeconds: breakSeconds,
         );
+      }
+    });
+
+    final loaded = _loadPersistedState();
+    if (loaded != null) return loaded;
+
+    // No persisted state — use user settings for initial duration.
+    final settings = ref.read(settingsNotifierProvider).valueOrNull;
+    return TimerState.initial(
+      focusMinutes:
+          settings?.focusMinutes ?? TimerDefaults.focusDurationMinutes,
+      breakMinutes:
+          settings?.breakMinutes ?? TimerDefaults.breakDurationMinutes,
+    );
   }
 
   void start({int? focusMinutes, int? breakMinutes}) {
@@ -59,12 +94,22 @@ class TimerNotifier extends _$TimerNotifier {
 
     if (state.status == TimerStatus.idle ||
         state.status == TimerStatus.completed) {
-      if (focusMinutes != null || breakMinutes != null) {
-        state = TimerState.initial(
-          focusMinutes: focusMinutes ?? TimerDefaults.focusDurationMinutes,
-          breakMinutes: breakMinutes ?? TimerDefaults.breakDurationMinutes,
-        );
-      }
+      // Snapshot settings into the timer state for the session.
+      final settings = ref.read(settingsNotifierProvider).valueOrNull;
+      final breakMode =
+          settings?.breakMode == 'free' ? BreakMode.free : BreakMode.structured;
+
+      state = TimerState.initial(
+        focusMinutes: focusMinutes ??
+            settings?.focusMinutes ??
+            TimerDefaults.focusDurationMinutes,
+        breakMinutes: breakMinutes ??
+            settings?.breakMinutes ??
+            TimerDefaults.breakDurationMinutes,
+        breakMode: breakMode,
+        windDownSeconds: settings?.windDownSeconds ?? 120,
+        rampUpSeconds: settings?.rampUpSeconds ?? 60,
+      );
     }
 
     // Record session: create new if no active session, continue if restarting
@@ -84,6 +129,10 @@ class TimerNotifier extends _$TimerNotifier {
 
   void skip() => _dispatch(TimerEvent.skip);
 
+  /// Called by the break-phase bridge when a structured breathing
+  /// exercise completes. Advances the timer to the ramp-up phase.
+  void phaseComplete() => _dispatch(TimerEvent.phaseComplete);
+
   void reset() {
     // Finalize the active session before resetting state.
     if (_currentSessionId != null) {
@@ -102,6 +151,7 @@ class TimerNotifier extends _$TimerNotifier {
     final previousStatus = state.status;
     state = timerReducer(state, event);
     _syncTicker(previousStatus, state.status);
+    _handleSideEffects(previousStatus, state.status, event);
     _maybePersist(event);
 
     // Record cycle completion as a fire-and-forget side-effect.
@@ -120,6 +170,7 @@ class TimerNotifier extends _$TimerNotifier {
       case TimerEvent.pause:
       case TimerEvent.resume:
       case TimerEvent.skip:
+      case TimerEvent.phaseComplete:
         _persistState();
       case TimerEvent.reset:
         _clearPersistedState();
@@ -129,15 +180,123 @@ class TimerNotifier extends _$TimerNotifier {
   }
 
   void _syncTicker(TimerStatus previous, TimerStatus current) {
-    final wasActive =
-        previous == TimerStatus.focusing || previous == TimerStatus.breakTime;
-    final isActive =
-        current == TimerStatus.focusing || current == TimerStatus.breakTime;
+    final wasActive = previous == TimerStatus.focusing ||
+        previous == TimerStatus.breakTime ||
+        previous == TimerStatus.windDown ||
+        previous == TimerStatus.rampUp;
+    final isActive = current == TimerStatus.focusing ||
+        current == TimerStatus.breakTime ||
+        current == TimerStatus.windDown ||
+        current == TimerStatus.rampUp;
 
     if (!wasActive && isActive) {
       _startTicker();
     } else if (wasActive && !isActive) {
       _stopTicker();
+    }
+  }
+
+  /// Side effects that must run after state transitions.
+  ///
+  /// These coordinate with the BreathingNotifier for structured breaks:
+  /// - Auto-start breathing when wind-down completes
+  /// - Pause/resume breathing when the timer pauses/resumes during breathing
+  /// - Stop breathing on reset
+  void _handleSideEffects(
+    TimerStatus previousStatus,
+    TimerStatus currentStatus,
+    TimerEvent event,
+  ) {
+    // Wind-down → breathing: auto-start the breathing exercise.
+    if (previousStatus == TimerStatus.windDown &&
+        currentStatus == TimerStatus.breakTime &&
+        state.breakPhase == BreakPhase.breathing) {
+      _autoStartBreathing();
+    }
+
+    // Skip from wind-down → breathing: also auto-start.
+    if (event == TimerEvent.skip && previousStatus == TimerStatus.windDown) {
+      _autoStartBreathing();
+    }
+
+    // Pause during breathing: also pause the breathing exercise.
+    if (currentStatus == TimerStatus.breakPaused &&
+        state.breakPhase == BreakPhase.breathing) {
+      _pauseBreathing();
+    }
+
+    // Resume from break-paused during breathing: also resume breathing.
+    if (previousStatus == TimerStatus.breakPaused &&
+        currentStatus == TimerStatus.breakTime &&
+        state.breakPhase == BreakPhase.breathing) {
+      _resumeBreathing();
+    }
+
+    // Skip during breathing: stop the breathing exercise.
+    if (event == TimerEvent.skip &&
+        previousStatus == TimerStatus.breakTime &&
+        state.breakPhase != BreakPhase.breathing &&
+        state.status == TimerStatus.rampUp) {
+      _stopBreathing();
+    }
+
+    // Reset: stop any active breathing exercise.
+    if (event == TimerEvent.reset) {
+      _stopBreathing();
+    }
+  }
+
+  /// Auto-start a breathing exercise based on user settings or recovery
+  /// recommendation. Called when wind-down completes in structured break mode.
+  ///
+  /// Cycles are calculated using ceiling division so the breathing always
+  /// completes its last full cycle (may exceed the target duration).
+  void _autoStartBreathing() {
+    final settings = ref.read(settingsNotifierProvider).valueOrNull;
+    if (settings == null) return;
+
+    // Determine the pattern: user preference or default to box breathing.
+    var patternType = BreathingPatternType.fromName(
+      settings.preferredBreathingPattern,
+    );
+
+    // WHM safety guard: don't auto-start without safety acknowledgment.
+    if (patternType == BreathingPatternType.wimHofMethod) {
+      patternType = BreathingPatternType.boxBreathing;
+    }
+
+    final pattern = patternForType(patternType);
+
+    // Calculate cycles from target duration using ceiling division.
+    // The breathing always completes its last full cycle.
+    final targetSeconds = settings.structuredBreakMinutes * 60;
+    final cycleDuration = pattern.cycleDurationSeconds;
+    final cycles = (targetSeconds / cycleDuration).ceil().clamp(1, 999);
+
+    ref.read(breathingNotifierProvider.notifier).startExercise(
+          pattern,
+          cycles: cycles,
+        );
+  }
+
+  void _pauseBreathing() {
+    final breathing = ref.read(breathingNotifierProvider);
+    if (breathing.isActive) {
+      ref.read(breathingNotifierProvider.notifier).pause();
+    }
+  }
+
+  void _resumeBreathing() {
+    final breathing = ref.read(breathingNotifierProvider);
+    if (breathing.status == BreathingStatus.paused) {
+      ref.read(breathingNotifierProvider.notifier).resume();
+    }
+  }
+
+  void _stopBreathing() {
+    final breathing = ref.read(breathingNotifierProvider);
+    if (breathing.isActive || breathing.status == BreathingStatus.paused) {
+      ref.read(breathingNotifierProvider.notifier).stop();
     }
   }
 
@@ -186,11 +345,25 @@ class TimerNotifier extends _$TimerNotifier {
     try {
       // Use a snapshot with paused status so on restore the user must
       // explicitly resume rather than the timer auto-starting.
-      final snapshot = state.status == TimerStatus.focusing
-          ? state.copyWith(status: TimerStatus.paused)
-          : state.status == TimerStatus.breakTime
-              ? state.copyWith(status: TimerStatus.breakPaused)
-              : state;
+      final snapshot = switch (state.status) {
+        TimerStatus.focusing => state.copyWith(
+            status: TimerStatus.paused,
+            statusBeforePause: TimerStatus.focusing,
+          ),
+        TimerStatus.windDown => state.copyWith(
+            status: TimerStatus.paused,
+            statusBeforePause: TimerStatus.windDown,
+          ),
+        TimerStatus.breakTime => state.copyWith(
+            status: TimerStatus.breakPaused,
+            statusBeforePause: TimerStatus.breakTime,
+          ),
+        TimerStatus.rampUp => state.copyWith(
+            status: TimerStatus.paused,
+            statusBeforePause: TimerStatus.rampUp,
+          ),
+        _ => state,
+      };
 
       final json = jsonEncode({
         'status': snapshot.status.name,
@@ -198,6 +371,11 @@ class TimerNotifier extends _$TimerNotifier {
         'focusDurationSeconds': snapshot.focusDurationSeconds,
         'breakDurationSeconds': snapshot.breakDurationSeconds,
         'completedSessions': snapshot.completedSessions,
+        'breakPhase': snapshot.breakPhase?.name,
+        'breakMode': snapshot.breakMode.name,
+        'windDownSeconds': snapshot.windDownSeconds,
+        'rampUpSeconds': snapshot.rampUpSeconds,
+        'statusBeforePause': snapshot.statusBeforePause?.name,
       });
 
       SharedPreferences.getInstance().then((prefs) {
@@ -235,12 +413,46 @@ class TimerNotifier extends _$TimerNotifier {
         orElse: () => TimerStatus.idle,
       );
 
+      // Don't restore idle or completed states — their durations should
+      // always reflect the user's current settings, not stale persisted values.
+      if (status == TimerStatus.idle || status == TimerStatus.completed) {
+        return;
+      }
+
       // Don't restore an actively-running state — treat it as paused.
-      final safeStatus = switch (status) {
-        TimerStatus.focusing => TimerStatus.paused,
-        TimerStatus.breakTime => TimerStatus.breakPaused,
-        _ => status,
+      final (safeStatus, beforePause) = switch (status) {
+        TimerStatus.focusing => (
+            TimerStatus.paused,
+            TimerStatus.focusing,
+          ),
+        TimerStatus.windDown => (
+            TimerStatus.paused,
+            TimerStatus.windDown,
+          ),
+        TimerStatus.breakTime => (
+            TimerStatus.breakPaused,
+            TimerStatus.breakTime,
+          ),
+        TimerStatus.rampUp => (
+            TimerStatus.paused,
+            TimerStatus.rampUp,
+          ),
+        _ => (status, null as TimerStatus?),
       };
+
+      final breakPhaseName = map['breakPhase'] as String?;
+      final breakPhase = breakPhaseName != null
+          ? BreakPhase.values.firstWhere(
+              (p) => p.name == breakPhaseName,
+              orElse: () => BreakPhase.freeBreak,
+            )
+          : null;
+
+      final breakModeName = map['breakMode'] as String? ?? 'structured';
+      final breakMode = BreakMode.values.firstWhere(
+        (m) => m.name == breakModeName,
+        orElse: () => BreakMode.structured,
+      );
 
       final restored = TimerState(
         status: safeStatus,
@@ -248,6 +460,11 @@ class TimerNotifier extends _$TimerNotifier {
         focusDurationSeconds: (map['focusDurationSeconds'] as num).toInt(),
         breakDurationSeconds: (map['breakDurationSeconds'] as num).toInt(),
         completedSessions: (map['completedSessions'] as num).toInt(),
+        breakPhase: breakPhase,
+        breakMode: breakMode,
+        windDownSeconds: (map['windDownSeconds'] as num?)?.toInt() ?? 120,
+        rampUpSeconds: (map['rampUpSeconds'] as num?)?.toInt() ?? 60,
+        statusBeforePause: beforePause,
       );
 
       // Only apply if we're still in the initial idle state (user hasn't acted).

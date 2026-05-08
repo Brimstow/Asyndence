@@ -76,10 +76,14 @@ class TimerDisplay extends StatelessWidget {
   }
 
   Color get _ringColor => switch (status) {
-    TimerStatus.focusing || TimerStatus.paused => AppColors.focusPrimary,
-    TimerStatus.breakTime || TimerStatus.breakPaused => AppColors.breakPrimary,
-    _ => AppColors.onSurfaceDim,
-  };
+        TimerStatus.focusing || TimerStatus.paused => AppColors.focusPrimary,
+        TimerStatus.windDown => AppColors.breakPrimary,
+        TimerStatus.breakTime ||
+        TimerStatus.breakPaused =>
+          AppColors.breakPrimary,
+        TimerStatus.rampUp => AppColors.focusPrimary,
+        _ => AppColors.onSurfaceDim,
+      };
 }
 
 /// Wraps child with a pulsing opacity animation when paused.

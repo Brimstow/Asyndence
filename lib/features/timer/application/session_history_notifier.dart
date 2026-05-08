@@ -40,6 +40,23 @@ class SessionHistoryNotifier extends _$SessionHistoryNotifier {
     );
   }
 
+  /// Delete all sessions from local storage and refresh the list.
+  Future<void> clearAll() async {
+    state = state.copyWith(isLoading: true);
+    final repo = ref.read(timerSessionRepositoryProvider);
+    final result = await repo.deleteAll();
+    result.fold(
+      (failure) => state = state.copyWith(isLoading: false),
+      (_) {
+        ref.invalidate(allTimerSessionsProvider);
+        state = state.copyWith(
+          isLoading: false,
+          sessions: [],
+        );
+      },
+    );
+  }
+
   List<TimerSession> _applyFilter(
     List<TimerSession> sessions,
     DateFilter filter,

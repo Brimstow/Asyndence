@@ -7,7 +7,7 @@ part of 'session_history_notifier.dart';
 // **************************************************************************
 
 String _$sessionHistoryNotifierHash() =>
-    r'3d13ac99961ed701c302452370d0af6b0e9924d4';
+    r'3c8fc914377983e44a15cd3b4db36abf312f74b8';
 
 /// Manages filtered session list for the history page.
 ///
