@@ -99,10 +99,8 @@ class AuthFailure extends Failure {
 
   @override
   String get userMessage => switch (reason) {
-        AuthFailureReason.invalidCredentials =>
-          'Invalid email or password.',
-        AuthFailureReason.emailNotVerified =>
-          'Please verify your email first.',
+        AuthFailureReason.invalidCredentials => 'Invalid email or password.',
+        AuthFailureReason.emailNotVerified => 'Please verify your email first.',
         AuthFailureReason.tokenExpired =>
           'Your session has expired. Please sign in again.',
         AuthFailureReason.accountExists =>
