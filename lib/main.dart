@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_ce/hive.dart';
@@ -9,6 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:window_manager/window_manager.dart';
 
 import 'package:pulse/core/data/entitlement/local_entitlement_service.dart';
+import 'package:pulse/core/domain/entitlement/product_tier.dart';
 import 'package:pulse/core/data/insforge/insforge_client.dart';
 import 'package:pulse/core/data/insforge/insforge_config.dart';
 import 'package:pulse/core/data/insforge/token_storage.dart';
@@ -33,7 +35,9 @@ import 'package:pulse/features/biometric/data/datasources/local_biometric_dataso
 import 'package:pulse/features/biometric/data/encryption/encryption_key_manager.dart';
 import 'package:pulse/features/breathing/application/audio_providers.dart';
 import 'package:pulse/features/breathing/application/voice_providers.dart';
-import 'package:pulse/features/breathing/data/services/just_audio_cue_service.dart';
+import 'package:pulse/features/breathing/data/services/soloud_cue_service.dart';
+import 'package:pulse/features/breathing/data/owner_voice_guidance_service.dart';
+import 'package:pulse/features/breathing/data/piper_voice_guidance_service.dart';
 import 'package:pulse/features/breathing/data/tts_cache.dart';
 import 'package:pulse/features/breathing/data/voice_guidance_service.dart';
 import 'package:pulse/features/recovery/application/recovery_providers.dart';
@@ -70,6 +74,14 @@ void main() async {
   // Initialize datasources and services.
   final prefs = await SharedPreferences.getInstance();
   final entitlementService = LocalEntitlementService(prefs);
+  debugPrint(
+      'main: initial tier=${entitlementService.currentTier}, kDebugMode=$kDebugMode');
+  // In debug builds, always override to Bio tier so all features (including
+  // voice guidance) are available without manual tier override.
+  if (kDebugMode && entitlementService.currentTier != ProductTier.bio) {
+    await entitlementService.setTier(ProductTier.bio);
+    debugPrint('main: tier after override=${entitlementService.currentTier}');
+  }
   final timerSessionDatasource = LocalTimerSessionDatasource();
   await timerSessionDatasource.initialize();
 
@@ -81,7 +93,7 @@ void main() async {
   await biometricDatasource.initialize();
 
   // Initialize audio cue service for breathing exercises.
-  final audioCueService = JustAudioCueService();
+  final audioCueService = SoloudCueService();
   await audioCueService.initialize();
 
   // Initialize InsForge client for backend communication.
@@ -119,12 +131,40 @@ void main() async {
   );
   final ttsCache = TtsCache();
   await ttsCache.initialize();
-  final voiceGuidanceService = VoiceGuidanceService(
-    config: insForgeConfig,
-    tokenStorage: tokenStorage,
-    httpClient: httpClient,
-    cache: ttsCache,
-  );
+
+  // In debug mode, allow switching between Piper (local, free) and
+  // ElevenLabs (cloud, requires paid plan). In production, always use
+  // the InsForge tts-proxy edge function.
+  final VoiceGuidanceService voiceGuidanceService;
+  if (kDebugMode) {
+    final ttsProvider = prefs.getString('ttsProvider') ?? 'piper';
+    if (ttsProvider == 'elevenlabs') {
+      voiceGuidanceService = OwnerVoiceGuidanceService(
+        httpClient: httpClient,
+        cache: ttsCache,
+      );
+      debugPrint('main: using OwnerVoiceGuidanceService (ElevenLabs)');
+    } else {
+      final piperExe =
+          '${Directory.current.path}${Platform.pathSeparator}piper${Platform.pathSeparator}piper${Platform.pathSeparator}piper.exe';
+      final modelPath =
+          '${Directory.current.path}${Platform.pathSeparator}piper${Platform.pathSeparator}en_US-lessac-medium.onnx';
+      voiceGuidanceService = PiperVoiceGuidanceService(
+        piperExePath: piperExe,
+        modelPath: modelPath,
+        cache: ttsCache,
+        lengthScale: 1.1,
+      );
+      debugPrint('main: using PiperVoiceGuidanceService (local TTS)');
+    }
+  } else {
+    voiceGuidanceService = VoiceGuidanceService(
+      config: insForgeConfig,
+      tokenStorage: tokenStorage,
+      httpClient: httpClient,
+      cache: ttsCache,
+    );
+  }
 
   runApp(
     ProviderScope(
