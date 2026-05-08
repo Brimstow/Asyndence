@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:pulse/features/breathing/domain/enums/breathing_status.dart';
 
 /// Abstract interface for playing audio cues during breathing exercises.
@@ -25,6 +27,11 @@ abstract class AudioCueService {
 
   /// Play the wind-down warning cue (approaching break).
   Future<void> playWindDownWarning();
+
+  /// Play raw audio bytes (e.g. TTS MP3 from [VoiceGuidanceService]).
+  ///
+  /// Used for voice guidance playback. Fire-and-forget safe.
+  Future<void> playBytes(Uint8List audioBytes);
 
   /// Set the playback volume (0.0 = mute, 1.0 = full).
   Future<void> setVolume(double volume);
