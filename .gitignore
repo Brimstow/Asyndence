@@ -88,8 +88,5 @@ insforge_functions/
 .trae
 .windsurf
 
-# AI agent instructions (personal workflow, not for public repo)
-AGENTS.md
-
 # Jujutsu VCS
 .jj/
