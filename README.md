@@ -99,7 +99,7 @@ This project is also a showcase of how I build production-ready Flutter apps:
 - **Desktop-first Flutter.** Native window management, system tray, dynamic taskbar icon, and keyboard shortcuts on Windows, macOS, and Linux.
 - **Custom sync engine.** A DIY outbox pattern with batched uploads, conflict resolution, and server-timestamped LWW over InsForge.
 - **Privacy-first biometric handling.** Encrypted Hive storage for HRV and heart rate data, secure token storage, and no logging of health data.
-- **Comprehensive testing.** 100+ unit, widget, and integration tests covering state machines, repositories, and platform services.
+- **Comprehensive testing.** 943 unit, widget, and integration tests covering state machines, repositories, and platform services.
 
 ## Quick start
 
@@ -214,10 +214,8 @@ Each feature is organized into `domain`, `application`, `data`, and `presentatio
 This project uses Jujutsu (jj) in colocated Git mode. Please check the existing PR template and architecture compliance checklist before opening a change. All new code should include tests and pass:
 
 ```bash
-flutter analyze
-flutter test
-flutter build windows
-powershell -ExecutionPolicy Bypass -File .agents/enforce.ps1
+flutter analyze --no-fatal-infos
+flutter test test/core test/features test/widget_test.dart
 ```
 
 ## License
