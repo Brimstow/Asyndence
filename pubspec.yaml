@@ -48,7 +48,7 @@ dependencies:
   crypto: ^3.0.6
 
   # Data visualization
-  fl_chart: ^0.69.0
+  fl_chart: ^1.2.0
 
   # BLE (cross-platform; flutter_blue_plus_winrt auto-resolves on Windows)
   flutter_blue_plus: ^1.32.0
