@@ -10,6 +10,7 @@
 
 <p align="center">
   <a href="https://github.com/Brimstow/Asyndence/actions/workflows/ci.yml"><img src="https://github.com/Brimstow/Asyndence/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://codecov.io/gh/Brimstow/Asyndence"><img src="https://codecov.io/gh/Brimstow/Asyndence/graph/badge.svg" alt="Coverage"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
   <img src="https://img.shields.io/badge/platforms-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-blueviolet" alt="Platforms">
 </p>
