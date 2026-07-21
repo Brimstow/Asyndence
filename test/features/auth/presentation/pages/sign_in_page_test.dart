@@ -5,11 +5,11 @@ import 'package:fpdart/fpdart.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 
-import 'package:pulse/core/domain/failures/failure.dart';
-import 'package:pulse/features/auth/application/auth_providers.dart';
-import 'package:pulse/features/auth/domain/entities/auth_user.dart';
-import 'package:pulse/features/auth/domain/repositories/auth_repository.dart';
-import 'package:pulse/features/auth/presentation/pages/sign_in_page.dart';
+import 'package:asyndence/core/domain/failures/failure.dart';
+import 'package:asyndence/features/auth/application/auth_providers.dart';
+import 'package:asyndence/features/auth/domain/entities/auth_user.dart';
+import 'package:asyndence/features/auth/domain/repositories/auth_repository.dart';
+import 'package:asyndence/features/auth/presentation/pages/sign_in_page.dart';
 
 class MockAuthRepository extends Mock implements AuthRepository {}
 
@@ -65,7 +65,7 @@ void main() {
       await tester.tap(find.text("Don't have an account? Create one"));
       await tester.pumpAndSettle();
 
-      expect(find.text('Create your PULSE account'), findsOneWidget);
+      expect(find.text('Create your Asyndence account'), findsOneWidget);
       expect(find.text('Create Account'), findsWidgets);
       expect(find.widgetWithText(TextFormField, 'Name'), findsOneWidget);
     });
@@ -113,15 +113,17 @@ void main() {
       await tester.tap(find.widgetWithText(FilledButton, 'Sign In'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Password must be at least 6 characters'), findsOneWidget);
+      expect(
+          find.text('Password must be at least 6 characters'), findsOneWidget);
     });
 
     testWidgets('shows error message on sign-in failure', (tester) async {
       when(() => mockRepo.signIn(
-            email: any(named: 'email'),
-            password: any(named: 'password'),
-          )).thenAnswer((_) async =>
-          const Left(AuthFailure(reason: AuthFailureReason.invalidCredentials)));
+                email: any(named: 'email'),
+                password: any(named: 'password'),
+              ))
+          .thenAnswer((_) async => const Left(
+              AuthFailure(reason: AuthFailureReason.invalidCredentials)));
 
       await tester.pumpWidget(buildPage());
       await tester.pumpAndSettle();

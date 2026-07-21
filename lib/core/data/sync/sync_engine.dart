@@ -4,12 +4,12 @@ import 'package:flutter/foundation.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:pulse/core/data/insforge/insforge_client.dart';
-import 'package:pulse/core/data/sync/batch_uploader.dart';
-import 'package:pulse/core/data/sync/conflict_resolver.dart';
-import 'package:pulse/core/data/sync/outbox.dart';
-import 'package:pulse/core/data/sync/sync_status.dart';
-import 'package:pulse/core/domain/failures/failure.dart';
+import 'package:asyndence/core/data/insforge/insforge_client.dart';
+import 'package:asyndence/core/data/sync/batch_uploader.dart';
+import 'package:asyndence/core/data/sync/conflict_resolver.dart';
+import 'package:asyndence/core/data/sync/outbox.dart';
+import 'package:asyndence/core/data/sync/sync_status.dart';
+import 'package:asyndence/core/domain/failures/failure.dart';
 
 /// Tables managed by the sync engine.
 class SyncTable {
@@ -170,7 +170,8 @@ class SyncEngine {
     };
 
     if (lastPull != null) {
-      queryParams['server_updated_at'] = 'gt.${lastPull.toUtc().toIso8601String()}';
+      queryParams['server_updated_at'] =
+          'gt.${lastPull.toUtc().toIso8601String()}';
     }
 
     final Either<Failure, dynamic> result = await _client.get<dynamic>(

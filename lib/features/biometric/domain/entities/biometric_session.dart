@@ -1,6 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:pulse/features/biometric/domain/enums/intensity_level.dart';
-import 'package:pulse/features/biometric/domain/value_objects/hrv_metrics.dart';
+import 'package:asyndence/features/biometric/domain/enums/intensity_level.dart';
+import 'package:asyndence/features/biometric/domain/value_objects/hrv_metrics.dart';
 
 part 'biometric_session.freezed.dart';
 part 'biometric_session.g.dart';
@@ -61,4 +61,3 @@ class BiometricSession with _$BiometricSession {
     return ((final_ - baseline) / baseline) * 100;
   }
 }
-

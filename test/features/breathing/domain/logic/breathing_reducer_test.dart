@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:pulse/features/breathing/domain/entities/breathing_state.dart';
-import 'package:pulse/features/breathing/domain/enums/breathing_event.dart';
-import 'package:pulse/features/breathing/domain/enums/breathing_status.dart';
-import 'package:pulse/features/breathing/domain/logic/breathing_patterns.dart';
-import 'package:pulse/features/breathing/domain/logic/breathing_reducer.dart';
+import 'package:asyndence/features/breathing/domain/entities/breathing_state.dart';
+import 'package:asyndence/features/breathing/domain/enums/breathing_event.dart';
+import 'package:asyndence/features/breathing/domain/enums/breathing_status.dart';
+import 'package:asyndence/features/breathing/domain/logic/breathing_patterns.dart';
+import 'package:asyndence/features/breathing/domain/logic/breathing_reducer.dart';
 
 void main() {
   // Box breathing: inhale(4), holdFull(4), exhale(4), holdEmpty(4)

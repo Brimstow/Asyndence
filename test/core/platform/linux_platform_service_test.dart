@@ -2,7 +2,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:pulse/core/platform/linux_platform_service.dart';
+import 'package:asyndence/core/platform/linux_platform_service.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:pulse/core/platform/ble_init_result.dart';
-import 'package:pulse/core/platform/ble_platform_initializer.dart';
-import 'package:pulse/features/biometric/application/biometric_providers.dart';
-import 'package:pulse/features/biometric/domain/enums/connection_status.dart';
-import 'package:pulse/features/biometric/presentation/pages/biometric_dashboard_page.dart';
+import 'package:asyndence/core/platform/ble_init_result.dart';
+import 'package:asyndence/core/platform/ble_platform_initializer.dart';
+import 'package:asyndence/features/biometric/application/biometric_providers.dart';
+import 'package:asyndence/features/biometric/domain/enums/connection_status.dart';
+import 'package:asyndence/features/biometric/presentation/pages/biometric_dashboard_page.dart';
 
 /// Minimal GoRouter stub so `context.go('/')` doesn't throw.
 class _FakeNavigatorObserver extends NavigatorObserver {}
@@ -49,7 +49,8 @@ void main() {
       expect(find.byIcon(Icons.arrow_back_rounded), findsOneWidget);
     });
 
-    testWidgets('shows BLE unsupported banner when unsupported', (tester) async {
+    testWidgets('shows BLE unsupported banner when unsupported',
+        (tester) async {
       await tester.pumpWidget(buildPage(
         bleResult: BleInitResult.unsupported,
       ));

@@ -1,10 +1,12 @@
+import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import 'package:pulse/features/breathing/application/breathing_notifier.dart';
-import 'package:pulse/features/breathing/domain/entities/breathing_pattern.dart';
-import 'package:pulse/features/breathing/domain/enums/breathing_pattern_type.dart';
-import 'package:pulse/features/breathing/domain/enums/breathing_status.dart';
-import 'package:pulse/features/breathing/domain/logic/breathing_patterns.dart';
+import 'package:asyndence/features/breathing/application/breathing_notifier.dart';
+import 'package:asyndence/features/breathing/domain/entities/breathing_pattern.dart';
+import 'package:asyndence/features/breathing/domain/enums/breathing_pattern_type.dart';
+import 'package:asyndence/features/breathing/domain/enums/breathing_status.dart';
+import 'package:asyndence/features/breathing/domain/logic/breathing_patterns.dart';
+import 'package:asyndence/core/providers/settings_exports.dart';
 
 part 'breathing_providers.g.dart';
 
@@ -28,7 +30,7 @@ class SelectedBreathingPatternType extends _$SelectedBreathingPatternType {
 @riverpod
 BreathingPattern selectedBreathingPattern(SelectedBreathingPatternRef ref) {
   final type = ref.watch(selectedBreathingPatternTypeProvider);
-  return _patternForType(type);
+  return patternForType(type);
 }
 
 /// Whether a breathing exercise is currently active (running, not paused).
@@ -46,22 +48,24 @@ bool isBreathingInProgress(IsBreathingInProgressRef ref) {
 }
 
 /// All available breathing patterns for display in the pattern selector.
+///
+/// Personal-use patterns (e.g. WHM) are included only when
+/// [UserSettings.enablePersonalPatterns] is true or in debug builds.
 @riverpod
 List<BreathingPattern> availableBreathingPatterns(
   AvailableBreathingPatternsRef ref,
-) =>
-    [
-      boxBreathing(),
-      breathing478(),
-      resonanceBreathing(),
-      nasalReduced(),
-    ];
+) {
+  final patterns = [
+    boxBreathing(),
+    breathing478(),
+    resonanceBreathing(),
+    nasalReduced(),
+  ];
 
-/// Maps a [BreathingPatternType] to its concrete [BreathingPattern].
-BreathingPattern _patternForType(BreathingPatternType type) => switch (type) {
-      BreathingPatternType.boxBreathing => boxBreathing(),
-      BreathingPatternType.breathing478 => breathing478(),
-      BreathingPatternType.resonanceBreathing => resonanceBreathing(),
-      BreathingPatternType.nasalReduced => nasalReduced(),
-      BreathingPatternType.custom => boxBreathing(), // fallback for custom
-    };
+  final settings = ref.watch(settingsNotifierProvider).valueOrNull;
+  if (kDebugMode || (settings?.enablePersonalPatterns ?? false)) {
+    patterns.add(wimHofMethod());
+  }
+
+  return patterns;
+}

@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:pulse/core/providers/app_providers.dart';
-import 'package:pulse/core/theme/app_colors.dart';
-import 'package:pulse/features/timer/application/timer_notifier.dart';
-import 'package:pulse/features/timer/domain/enums/timer_status.dart';
+import 'package:asyndence/core/providers/app_providers.dart';
+import 'package:asyndence/core/theme/app_colors.dart';
+import 'package:asyndence/features/timer/application/timer_notifier.dart';
+import 'package:asyndence/features/timer/domain/enums/timer_status.dart';
 
-/// Subtle border glow overlay that activates when the focus session is
-/// approaching its end (within [windDownSeconds] of break time).
+/// Overlay that renders a subtle border glow when the focus timer is
+/// approaching the wind-down window (remaining time ≤ windDownSeconds).
 ///
-/// Self-managing visibility based on timer state and user settings.
+/// This is a passive visual cue during focus — the active wind-down
+/// countdown is shown by [TimerDisplay] in the main Column.
 class WindDownOverlay extends ConsumerWidget {
   const WindDownOverlay({super.key});
 
@@ -27,7 +28,6 @@ class WindDownOverlay extends ConsumerWidget {
     final remaining = timerState.remainingSeconds;
     if (remaining > windDown) return const SizedBox.shrink();
 
-    // Progress from 0 (just entered wind-down) to 1 (break starts).
     final progress = 1.0 - (remaining / windDown);
 
     return IgnorePointer(

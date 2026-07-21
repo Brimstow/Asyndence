@@ -1,6 +1,6 @@
-import 'package:pulse/core/domain/failures/failure.dart';
-import 'package:pulse/core/utils/either.dart';
-import 'package:pulse/features/timer/domain/repositories/timer_repository.dart';
+import 'package:asyndence/core/domain/failures/failure.dart';
+import 'package:asyndence/core/utils/either.dart';
+import 'package:asyndence/features/timer/domain/repositories/timer_repository.dart';
 
 /// In-memory stub for MVP. No real persistence needed for session count yet.
 class InMemoryTimerRepository implements TimerRepository {

@@ -3,10 +3,10 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:fpdart/fpdart.dart';
 
-import 'package:pulse/core/data/insforge/insforge_client.dart';
-import 'package:pulse/core/data/sync/outbox.dart';
-import 'package:pulse/core/data/sync/sync_record.dart';
-import 'package:pulse/core/domain/failures/failure.dart';
+import 'package:asyndence/core/data/insforge/insforge_client.dart';
+import 'package:asyndence/core/data/sync/outbox.dart';
+import 'package:asyndence/core/data/sync/sync_record.dart';
+import 'package:asyndence/core/domain/failures/failure.dart';
 
 /// Result of a batch upload cycle.
 class BatchResult {

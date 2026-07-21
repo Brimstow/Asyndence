@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:pulse/core/platform/platform_providers.dart';
+import 'package:asyndence/core/platform/platform_providers.dart';
 
 /// Wrapper widget that activates platform sync on mount.
 ///

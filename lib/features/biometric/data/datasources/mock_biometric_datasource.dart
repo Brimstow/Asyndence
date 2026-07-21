@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'dart:math';
-import 'package:pulse/features/biometric/domain/entities/hrv_reading.dart';
-import 'package:pulse/features/biometric/domain/enums/biometric_data_source_type.dart';
-import 'package:pulse/features/biometric/domain/value_objects/hrv_metrics.dart';
+import 'package:asyndence/features/biometric/domain/entities/hrv_reading.dart';
+import 'package:asyndence/features/biometric/domain/enums/biometric_data_source_type.dart';
+import 'package:asyndence/features/biometric/domain/value_objects/hrv_metrics.dart';
 
 /// Mock biometric datasource for testing without hardware.
 ///

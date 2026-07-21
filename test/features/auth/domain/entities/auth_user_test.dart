@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:pulse/features/auth/domain/entities/auth_user.dart';
+import 'package:asyndence/features/auth/domain/entities/auth_user.dart';
 
 void main() {
   group('AuthUser', () {

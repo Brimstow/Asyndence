@@ -7,8 +7,8 @@ import 'package:tray_manager/tray_manager.dart';
 import 'package:window_manager/window_manager.dart';
 import 'package:windows_taskbar/windows_taskbar.dart';
 
-import 'package:pulse/core/platform/platform_service.dart';
-import 'package:pulse/core/platform/windows_icon_ffi.dart' as ffi;
+import 'package:asyndence/core/platform/platform_service.dart';
+import 'package:asyndence/core/platform/windows_icon_ffi.dart' as ffi;
 
 /// Windows implementation of [PlatformService].
 ///
@@ -30,7 +30,7 @@ class WindowsPlatformService with TrayListener implements PlatformService {
   @override
   Future<void> initialize() async {
     await _trayManager.setIcon('assets/app_icon.ico');
-    await _trayManager.setToolTip('PULSE');
+    await _trayManager.setToolTip('Asyndence');
     _trayManager.addListener(this);
 
     // Probe whether the taskbar API is available. It can fail if the
@@ -208,7 +208,7 @@ class WindowsPlatformService with TrayListener implements PlatformService {
     if (_tempIcoPath != null) return _tempIcoPath!;
     final tempDir = Directory.systemTemp;
     _tempIcoPath =
-        '${tempDir.path}${Platform.pathSeparator}pulse_dynamic_icon.ico';
+        '${tempDir.path}${Platform.pathSeparator}asyndence_dynamic_icon.ico';
     return _tempIcoPath!;
   }
 }

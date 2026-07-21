@@ -1,5 +1,5 @@
-name: pulse
-description: "PULSE — Ultradian Focus Timer"
+name: asyndence
+description: "Asyndence — Ultradian Focus Timer"
 publish_to: 'none'
 version: 0.1.0+1
 
@@ -42,6 +42,7 @@ dependencies:
   # Audio cues for breathing exercises
   just_audio: ^0.9.40
   just_audio_windows: ^0.2.2
+  flutter_soloud: ^4.0.0
 
   # TTS cache hashing
   crypto: ^3.0.6

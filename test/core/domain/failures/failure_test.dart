@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pulse/core/domain/failures/failure.dart';
+import 'package:asyndence/core/domain/failures/failure.dart';
 
 void main() {
   group('NetworkFailure', () {
@@ -23,14 +23,12 @@ void main() {
 
   group('AuthFailure', () {
     test('userMessage for invalidCredentials', () {
-      const failure =
-          AuthFailure(reason: AuthFailureReason.invalidCredentials);
+      const failure = AuthFailure(reason: AuthFailureReason.invalidCredentials);
       expect(failure.userMessage, contains('Invalid email or password'));
     });
 
     test('userMessage for emailNotVerified', () {
-      const failure =
-          AuthFailure(reason: AuthFailureReason.emailNotVerified);
+      const failure = AuthFailure(reason: AuthFailureReason.emailNotVerified);
       expect(failure.userMessage, contains('verify your email'));
     });
 
@@ -61,8 +59,7 @@ void main() {
     });
 
     test('toString includes reason', () {
-      const failure =
-          AuthFailure(reason: AuthFailureReason.invalidCredentials);
+      const failure = AuthFailure(reason: AuthFailureReason.invalidCredentials);
       expect(failure.toString(), contains('invalidCredentials'));
     });
   });

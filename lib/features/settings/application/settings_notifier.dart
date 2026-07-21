@@ -1,9 +1,10 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:pulse/features/settings/data/shared_prefs_settings_repository.dart';
-import 'package:pulse/features/settings/domain/entities/user_settings.dart';
-import 'package:pulse/features/settings/domain/repositories/settings_repository.dart';
+import 'package:asyndence/core/constants/timer_defaults.dart';
+import 'package:asyndence/features/settings/data/shared_prefs_settings_repository.dart';
+import 'package:asyndence/features/settings/domain/entities/user_settings.dart';
+import 'package:asyndence/features/settings/domain/repositories/settings_repository.dart';
 
 part 'settings_notifier.g.dart';
 
@@ -79,6 +80,48 @@ class SettingsNotifier extends _$SettingsNotifier {
   Future<void> updatePreferredBreathingPattern(String? pattern) async {
     final current = state.valueOrNull ?? const UserSettings();
     final updated = current.copyWith(preferredBreathingPattern: pattern);
+    await _persist(updated);
+  }
+
+  Future<void> updateEnablePersonalPatterns(bool enabled) async {
+    final current = state.valueOrNull ?? const UserSettings();
+    final updated = current.copyWith(enablePersonalPatterns: enabled);
+    await _persist(updated);
+  }
+
+  Future<void> updateTtsProvider(String provider) async {
+    final current = state.valueOrNull ?? const UserSettings();
+    final updated = current.copyWith(ttsProvider: provider);
+    await _persist(updated);
+  }
+
+  Future<void> updateBreakMode(String mode) async {
+    final current = state.valueOrNull ?? const UserSettings();
+    final updated = current.copyWith(breakMode: mode);
+    await _persist(updated);
+  }
+
+  Future<void> updateStructuredBreakMinutes(int minutes) async {
+    final current = state.valueOrNull ?? const UserSettings();
+    final updated = current.copyWith(
+      structuredBreakMinutes:
+          minutes.clamp(1, TimerDefaults.maxDurationMinutes),
+    );
+    await _persist(updated);
+  }
+
+  Future<void> updateBreakCommentaryEnabled(bool enabled) async {
+    final current = state.valueOrNull ?? const UserSettings();
+    final updated = current.copyWith(breakCommentaryEnabled: enabled);
+    await _persist(updated);
+  }
+
+  Future<void> updateBreakCommentaryTone(String tone) async {
+    // Whitelist known tones — never persist a value the scheduler can't parse.
+    final safeTone =
+        const {'clinical', 'coach', 'calm'}.contains(tone) ? tone : 'coach';
+    final current = state.valueOrNull ?? const UserSettings();
+    final updated = current.copyWith(breakCommentaryTone: safeTone);
     await _persist(updated);
   }
 

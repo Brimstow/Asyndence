@@ -19,4 +19,9 @@ enum TimerEvent {
 
   /// Reset to idle, clearing session count.
   reset,
+
+  /// Break sub-phase completed — advance to the next phase.
+  /// Dispatched by the bridge provider when breathing completes,
+  /// or by the reducer when wind-down/ramp-up countdown reaches zero.
+  phaseComplete,
 }

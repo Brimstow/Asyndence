@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Typography scale for PULSE.
+/// Typography scale for Asyndence.
 ///
 /// Timer display is the visual focal point — large, high-contrast.
 abstract final class AppTypography {

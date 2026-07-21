@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:tray_manager/tray_manager.dart';
 import 'package:window_manager/window_manager.dart';
 
-import 'package:pulse/core/platform/platform_service.dart';
+import 'package:asyndence/core/platform/platform_service.dart';
 
 /// macOS implementation of [PlatformService].
 ///
@@ -16,12 +16,12 @@ import 'package:pulse/core/platform/platform_service.dart';
 /// later via NSDockTile but is out of scope for Phase 1.
 class MacosPlatformService with TrayListener implements PlatformService {
   final _trayManager = TrayManager.instance;
-  final _channel = const MethodChannel('com.pulse.platform/dock_icon');
+  final _channel = const MethodChannel('com.asyndence.platform/dock_icon');
 
   @override
   Future<void> initialize() async {
     await _trayManager.setIcon('assets/app_icon.png');
-    await _trayManager.setToolTip('PULSE');
+    await _trayManager.setToolTip('Asyndence');
     _trayManager.addListener(this);
   }
 

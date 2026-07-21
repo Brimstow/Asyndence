@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:pulse/features/biometric/application/biometric_providers.dart';
-import 'package:pulse/features/biometric/presentation/widgets/biometric_session_card.dart';
+import 'package:asyndence/features/biometric/application/biometric_providers.dart';
+import 'package:asyndence/features/biometric/presentation/widgets/biometric_session_card.dart';
 
 /// List of recent biometric sessions.
 ///
@@ -69,22 +69,23 @@ class _EmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.all(24),
-    child: Column(
-      children: [
-        Icon(Icons.monitor_heart_outlined, size: 48, color: Colors.grey.shade400),
-        const SizedBox(height: 12),
-        Text(
-          'No biometric sessions yet',
-          style: TextStyle(color: Colors.grey.shade600),
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          children: [
+            Icon(Icons.monitor_heart_outlined,
+                size: 48, color: Colors.grey.shade400),
+            const SizedBox(height: 12),
+            Text(
+              'No biometric sessions yet',
+              style: TextStyle(color: Colors.grey.shade600),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              'Connect a heart rate monitor and start a timer session.',
+              style: TextStyle(fontSize: 12, color: Colors.grey.shade500),
+              textAlign: TextAlign.center,
+            ),
+          ],
         ),
-        const SizedBox(height: 4),
-        Text(
-          'Connect a heart rate monitor and start a timer session.',
-          style: TextStyle(fontSize: 12, color: Colors.grey.shade500),
-          textAlign: TextAlign.center,
-        ),
-      ],
-    ),
-  );
+      );
 }

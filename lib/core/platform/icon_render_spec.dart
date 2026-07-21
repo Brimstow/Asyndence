@@ -1,6 +1,6 @@
-import 'package:pulse/core/theme/app_colors.dart';
-import 'package:pulse/features/timer/domain/entities/timer_state.dart';
-import 'package:pulse/features/timer/domain/enums/timer_status.dart';
+import 'package:asyndence/core/theme/app_colors.dart';
+import 'package:asyndence/features/timer/domain/entities/timer_state.dart';
+import 'package:asyndence/features/timer/domain/enums/timer_status.dart';
 
 /// Describes what to render in the dynamic taskbar/dock icon.
 ///
@@ -60,19 +60,28 @@ IconRenderSpec? buildIconSpec(TimerState state) {
     case TimerStatus.paused:
       color = AppColors.focusPrimary.toARGB32();
       dimmed = true;
+    case TimerStatus.windDown:
+      color = AppColors.breakPrimary.toARGB32();
+      dimmed = false;
     case TimerStatus.breakTime:
       color = AppColors.breakPrimary.toARGB32();
       dimmed = false;
     case TimerStatus.breakPaused:
       color = AppColors.breakPrimary.toARGB32();
       dimmed = true;
+    case TimerStatus.rampUp:
+      color = AppColors.focusPrimary.toARGB32();
+      dimmed = false;
   }
 
-  final total =
-      (state.status == TimerStatus.breakTime ||
-          state.status == TimerStatus.breakPaused)
-      ? state.breakDurationSeconds
-      : state.focusDurationSeconds;
+  final total = switch (state.status) {
+    TimerStatus.windDown => state.windDownSeconds,
+    TimerStatus.breakTime ||
+    TimerStatus.breakPaused =>
+      state.breakDurationSeconds,
+    TimerStatus.rampUp => state.rampUpSeconds,
+    _ => state.focusDurationSeconds,
+  };
 
   final elapsed = total > 0 ? 1.0 - (state.remainingSeconds / total) : 1.0;
   final progress = elapsed.clamp(0.0, 1.0);

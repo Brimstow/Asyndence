@@ -1,7 +1,7 @@
-import 'package:pulse/features/breathing/domain/entities/breathing_pattern.dart';
-import 'package:pulse/features/breathing/domain/entities/breathing_phase.dart';
-import 'package:pulse/features/breathing/domain/enums/breathing_pattern_type.dart';
-import 'package:pulse/features/breathing/domain/enums/breathing_phase_type.dart';
+import 'package:asyndence/features/breathing/domain/entities/breathing_pattern.dart';
+import 'package:asyndence/features/breathing/domain/entities/breathing_phase.dart';
+import 'package:asyndence/features/breathing/domain/enums/breathing_pattern_type.dart';
+import 'package:asyndence/features/breathing/domain/enums/breathing_phase_type.dart';
 
 /// Box Breathing: 4s inhale, 4s hold, 4s exhale, 4s hold.
 ///
@@ -89,3 +89,63 @@ BreathingPattern nasalReduced({
       description: BreathingPatternType.nasalReduced.shortDescription,
       attribution: BreathingPatternType.nasalReduced.attribution,
     );
+
+/// Wim Hof Method: power breaths → open-ended retention → recovery breath.
+///
+/// Each "cycle" is one complete WHM round.  The phases list contains:
+///   • [breathsPerRound] × 2 phases  (inhale/exhale pairs for power breaths)
+///   • 1 open-ended holdEmpty          (retention — user ends via skipPhase)
+///   • 1 inhale                        (recovery breath in)
+///   • 1 holdFull                      (recovery hold at the top)
+///
+/// Total phases per cycle = breathsPerRound * 2 + 3.
+/// Default: 30 breaths × 3 rounds.
+BreathingPattern wimHofMethod({
+  int breathsPerRound = 30,
+  int inhaleSec = 2,
+  int exhaleSec = 2,
+  int recoveryHoldSec = 15,
+  int rounds = 3,
+}) {
+  final phases = <BreathingPhase>[
+    // Power breaths: inhale/exhale pairs.
+    for (var i = 0; i < breathsPerRound; i++) ...[
+      BreathingPhase(
+          type: BreathingPhaseType.inhale, durationSeconds: inhaleSec),
+      BreathingPhase(
+          type: BreathingPhaseType.exhale, durationSeconds: exhaleSec),
+    ],
+    // Open-ended retention on empty lungs.
+    const BreathingPhase(
+      type: BreathingPhaseType.holdEmpty,
+      durationSeconds: 0,
+      isOpenEnded: true,
+    ),
+    // Recovery breath: deep inhale.
+    const BreathingPhase(type: BreathingPhaseType.inhale, durationSeconds: 3),
+    // Recovery hold at the top.
+    BreathingPhase(
+        type: BreathingPhaseType.holdFull, durationSeconds: recoveryHoldSec),
+  ];
+
+  return BreathingPattern(
+    type: BreathingPatternType.wimHofMethod,
+    name: BreathingPatternType.wimHofMethod.displayName,
+    phases: phases,
+    defaultCycles: rounds,
+    description: BreathingPatternType.wimHofMethod.shortDescription,
+    attribution: BreathingPatternType.wimHofMethod.attribution,
+  );
+}
+
+/// Maps a [BreathingPatternType] to its concrete [BreathingPattern].
+///
+/// Single source of truth — use this instead of duplicating switch expressions.
+BreathingPattern patternForType(BreathingPatternType type) => switch (type) {
+      BreathingPatternType.boxBreathing => boxBreathing(),
+      BreathingPatternType.breathing478 => breathing478(),
+      BreathingPatternType.resonanceBreathing => resonanceBreathing(),
+      BreathingPatternType.nasalReduced => nasalReduced(),
+      BreathingPatternType.wimHofMethod => wimHofMethod(),
+      BreathingPatternType.custom => boxBreathing(), // fallback for custom
+    };

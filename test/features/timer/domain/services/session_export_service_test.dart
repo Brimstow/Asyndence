@@ -2,9 +2,9 @@ import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:pulse/features/timer/domain/entities/timer_session.dart';
-import 'package:pulse/features/timer/domain/enums/session_outcome.dart';
-import 'package:pulse/features/timer/domain/services/session_export_service.dart';
+import 'package:asyndence/features/timer/domain/entities/timer_session.dart';
+import 'package:asyndence/features/timer/domain/enums/session_outcome.dart';
+import 'package:asyndence/features/timer/domain/services/session_export_service.dart';
 
 void main() {
   final now = DateTime.utc(2025, 5, 1, 10, 30);

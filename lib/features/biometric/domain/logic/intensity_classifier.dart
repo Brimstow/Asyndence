@@ -1,5 +1,5 @@
-import 'package:pulse/features/biometric/domain/entities/hrv_reading.dart';
-import 'package:pulse/features/biometric/domain/enums/intensity_level.dart';
+import 'package:asyndence/features/biometric/domain/entities/hrv_reading.dart';
+import 'package:asyndence/features/biometric/domain/enums/intensity_level.dart';
 
 /// Pure function to classify intensity level from HRV trend.
 ///

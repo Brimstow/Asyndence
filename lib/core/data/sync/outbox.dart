@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:hive_ce/hive.dart';
 import 'package:uuid/uuid.dart';
 
-import 'package:pulse/core/data/sync/sync_record.dart';
+import 'package:asyndence/core/data/sync/sync_record.dart';
 
 /// Persistent queue for records pending upload to the server.
 ///
@@ -33,9 +33,7 @@ class Outbox {
 
   /// Get all pending records (not yet uploaded), ordered by creation time.
   List<SyncRecord> getPending() {
-    final records = _box.values
-        .where((r) => r.isPending)
-        .toList()
+    final records = _box.values.where((r) => r.isPending).toList()
       ..sort((a, b) => a.createdAt.compareTo(b.createdAt));
     return records;
   }
@@ -43,13 +41,10 @@ class Outbox {
   /// Get failed records that are eligible for retry.
   List<SyncRecord> getRetryable() {
     final now = DateTime.now();
-    return _box.values
-        .where((r) => r.isFailed && r.shouldRetry)
-        .where((r) {
-          if (r.lastAttempt == null) return true;
-          return now.difference(r.lastAttempt!) >= r.backoffDuration;
-        })
-        .toList()
+    return _box.values.where((r) => r.isFailed && r.shouldRetry).where((r) {
+      if (r.lastAttempt == null) return true;
+      return now.difference(r.lastAttempt!) >= r.backoffDuration;
+    }).toList()
       ..sort((a, b) => a.createdAt.compareTo(b.createdAt));
   }
 
@@ -91,8 +86,7 @@ class Outbox {
   }
 
   /// Total count of records not yet uploaded.
-  int get pendingCount =>
-      _box.values.where((r) => !r.isUploaded).length;
+  int get pendingCount => _box.values.where((r) => !r.isUploaded).length;
 
   /// Total count of all records in the outbox.
   int get totalCount => _box.length;

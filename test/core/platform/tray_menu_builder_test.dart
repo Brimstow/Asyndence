@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:pulse/core/platform/platform_service.dart';
-import 'package:pulse/core/platform/tray_menu_builder.dart';
-import 'package:pulse/features/timer/domain/enums/timer_status.dart';
+import 'package:asyndence/core/platform/platform_service.dart';
+import 'package:asyndence/core/platform/tray_menu_builder.dart';
+import 'package:asyndence/features/timer/domain/enums/timer_status.dart';
 
 void main() {
   void noop() {}

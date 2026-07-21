@@ -3,18 +3,18 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_blue_plus/flutter_blue_plus.dart';
 
-import 'package:pulse/core/utils/either.dart';
-import 'package:pulse/core/data/sync/outbox.dart';
-import 'package:pulse/core/domain/failures/failure.dart';
-import 'package:pulse/features/biometric/data/datasources/ble_device_scanner.dart';
-import 'package:pulse/features/biometric/data/datasources/ble_heart_rate_service.dart';
-import 'package:pulse/features/biometric/data/datasources/health_platform_service.dart';
-import 'package:pulse/features/biometric/data/datasources/local_biometric_datasource.dart';
-import 'package:pulse/features/biometric/data/datasources/mock_biometric_datasource.dart';
-import 'package:pulse/features/biometric/domain/entities/biometric_session.dart';
-import 'package:pulse/features/biometric/domain/entities/hrv_reading.dart';
-import 'package:pulse/features/biometric/domain/enums/connection_status.dart';
-import 'package:pulse/features/biometric/domain/repositories/biometric_repository.dart';
+import 'package:asyndence/core/utils/either.dart';
+import 'package:asyndence/core/data/sync/outbox.dart';
+import 'package:asyndence/core/domain/failures/failure.dart';
+import 'package:asyndence/features/biometric/data/datasources/ble_device_scanner.dart';
+import 'package:asyndence/features/biometric/data/datasources/ble_heart_rate_service.dart';
+import 'package:asyndence/features/biometric/data/datasources/health_platform_service.dart';
+import 'package:asyndence/features/biometric/data/datasources/local_biometric_datasource.dart';
+import 'package:asyndence/features/biometric/data/datasources/mock_biometric_datasource.dart';
+import 'package:asyndence/features/biometric/domain/entities/biometric_session.dart';
+import 'package:asyndence/features/biometric/domain/entities/hrv_reading.dart';
+import 'package:asyndence/features/biometric/domain/enums/connection_status.dart';
+import 'package:asyndence/features/biometric/domain/repositories/biometric_repository.dart';
 
 /// Implementation of BiometricRepository with multi-source data support.
 ///
@@ -46,11 +46,11 @@ class BiometricRepositoryImpl implements BiometricRepository {
     required HealthPlatformService healthService,
     MockBiometricDatasource? mockDatasource,
     Outbox? outbox,
-  }) : _localDatasource = localDatasource,
-       _bleScanner = bleScanner,
-       _healthService = healthService,
-       _mockDatasource = mockDatasource,
-       _outbox = outbox;
+  })  : _localDatasource = localDatasource,
+        _bleScanner = bleScanner,
+        _healthService = healthService,
+        _mockDatasource = mockDatasource,
+        _outbox = outbox;
 
   /// Initialize the repository and local storage.
   Future<Either<Failure, void>> initialize() async {
@@ -331,7 +331,8 @@ class BiometricRepositoryImpl implements BiometricRepository {
   }
 
   @override
-  Future<Either<Failure, BiometricSession?>> getCurrentSession() async => Right(_currentSession);
+  Future<Either<Failure, BiometricSession?>> getCurrentSession() async =>
+      Right(_currentSession);
 
   // ============================================================================
   // Local Storage
@@ -496,7 +497,7 @@ class BiometricRepositoryImpl implements BiometricRepository {
 
   @override
   Future<Either<Failure, List<BiometricSession>>>
-  getPendingSyncSessions() async {
+      getPendingSyncSessions() async {
     try {
       final sessions = await _localDatasource.getUnsyncedSessions();
       return Right(sessions);
@@ -602,4 +603,3 @@ class BiometricRepositoryImpl implements BiometricRepository {
     await _connectionStatusController.close();
   }
 }
-

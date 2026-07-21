@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:health/health.dart';
-import 'package:pulse/features/biometric/data/datasources/health_platform_service.dart';
+import 'package:asyndence/features/biometric/data/datasources/health_platform_service.dart';
 
 // Mock classes
 class MockHealth extends Mock implements Health {}

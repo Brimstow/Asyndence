@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:pulse/core/data/sync/sync_providers.dart';
-import 'package:pulse/core/data/sync/sync_status.dart';
-import 'package:pulse/core/providers/auth_exports.dart';
+import 'package:asyndence/core/data/sync/sync_providers.dart';
+import 'package:asyndence/core/data/sync/sync_status.dart';
+import 'package:asyndence/core/providers/auth_exports.dart';
 
 /// Compact sync status indicator for the biometric dashboard.
 ///
@@ -60,11 +60,11 @@ class BiometricSyncStatus extends ConsumerWidget {
   }
 
   static String _stateLabel(SyncState state) => switch (state) {
-    SyncState.idle => 'Sync Idle',
-    SyncState.syncing => 'Syncing...',
-    SyncState.completed => 'Sync Complete',
-    SyncState.error => 'Sync Error',
-  };
+        SyncState.idle => 'Sync Idle',
+        SyncState.syncing => 'Syncing...',
+        SyncState.completed => 'Sync Complete',
+        SyncState.error => 'Sync Error',
+      };
 
   static String _statusDetail(SyncStatus status) {
     if (status.hasError && status.errorMessage != null) {

@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:pulse/features/recovery/application/recovery_notifier.dart';
-import 'package:pulse/features/recovery/domain/entities/biometric_snapshot.dart';
+import 'package:asyndence/features/recovery/application/recovery_notifier.dart';
+import 'package:asyndence/features/recovery/domain/entities/biometric_snapshot.dart';
 
 void main() {
   group('computeAdaptiveMultiplier', () {
@@ -80,8 +80,7 @@ void main() {
           avgRmssd: 10.0, hrvTrend: 0.0, sessionDurationMinutes: 25);
       final high = BiometricSnapshot(
           avgRmssd: 200.0, hrvTrend: 0.0, sessionDurationMinutes: 25);
-      expect(computeAdaptiveMultiplier(low),
-          computeAdaptiveMultiplier(high));
+      expect(computeAdaptiveMultiplier(low), computeAdaptiveMultiplier(high));
     });
   });
 }

@@ -3,11 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
 
-import 'package:pulse/core/domain/failures/failure.dart';
-import 'package:pulse/features/auth/application/auth_notifier.dart';
-import 'package:pulse/features/auth/application/auth_providers.dart';
-import 'package:pulse/features/auth/domain/entities/auth_user.dart';
-import 'package:pulse/features/auth/domain/repositories/auth_repository.dart';
+import 'package:asyndence/core/domain/failures/failure.dart';
+import 'package:asyndence/features/auth/application/auth_notifier.dart';
+import 'package:asyndence/features/auth/application/auth_providers.dart';
+import 'package:asyndence/features/auth/domain/entities/auth_user.dart';
+import 'package:asyndence/features/auth/domain/repositories/auth_repository.dart';
 
 class MockAuthRepository extends Mock implements AuthRepository {}
 
@@ -67,8 +67,7 @@ void main() {
 
     test('returns null on restore failure (graceful)', () async {
       when(() => mockRepo.restoreSession()).thenAnswer(
-        (_) async =>
-            const Left(NetworkFailure(serverMessage: 'no network')),
+        (_) async => const Left(NetworkFailure(serverMessage: 'no network')),
       );
 
       final failContainer = ProviderContainer(
@@ -142,8 +141,7 @@ void main() {
       );
 
       expect(result.isRight(), isTrue);
-      expect(container.read(authNotifierProvider).valueOrNull?.id,
-          'user-123');
+      expect(container.read(authNotifierProvider).valueOrNull?.id, 'user-123');
     });
   });
 
@@ -199,12 +197,9 @@ void main() {
       );
 
       // Sign out
-      when(() => mockRepo.signOut())
-          .thenAnswer((_) async => const Right(null));
+      when(() => mockRepo.signOut()).thenAnswer((_) async => const Right(null));
 
-      await signedInContainer
-          .read(authNotifierProvider.notifier)
-          .signOut();
+      await signedInContainer.read(authNotifierProvider.notifier).signOut();
 
       expect(
         signedInContainer.read(authNotifierProvider).valueOrNull,

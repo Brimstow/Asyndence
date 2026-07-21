@@ -1,15 +1,15 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:pulse/core/data/sync/outbox.dart';
-import 'package:pulse/features/biometric/data/datasources/ble_device_scanner.dart';
-import 'package:pulse/features/biometric/data/datasources/health_platform_service.dart';
-import 'package:pulse/features/biometric/data/datasources/local_biometric_datasource.dart';
-import 'package:pulse/features/biometric/data/datasources/mock_biometric_datasource.dart';
-import 'package:pulse/features/biometric/data/repositories/biometric_repository_impl.dart';
-import 'package:pulse/features/biometric/domain/entities/biometric_session.dart';
-import 'package:pulse/features/biometric/domain/entities/hrv_reading.dart';
-import 'package:pulse/features/biometric/domain/enums/connection_status.dart';
-import 'package:pulse/features/biometric/domain/value_objects/hrv_metrics.dart';
+import 'package:asyndence/core/data/sync/outbox.dart';
+import 'package:asyndence/features/biometric/data/datasources/ble_device_scanner.dart';
+import 'package:asyndence/features/biometric/data/datasources/health_platform_service.dart';
+import 'package:asyndence/features/biometric/data/datasources/local_biometric_datasource.dart';
+import 'package:asyndence/features/biometric/data/datasources/mock_biometric_datasource.dart';
+import 'package:asyndence/features/biometric/data/repositories/biometric_repository_impl.dart';
+import 'package:asyndence/features/biometric/domain/entities/biometric_session.dart';
+import 'package:asyndence/features/biometric/domain/entities/hrv_reading.dart';
+import 'package:asyndence/features/biometric/domain/enums/connection_status.dart';
+import 'package:asyndence/features/biometric/domain/value_objects/hrv_metrics.dart';
 
 // Mock classes
 class MockLocalBiometricDatasource extends Mock
@@ -406,7 +406,8 @@ void main() {
         );
       });
 
-      test('getAllSessions returns all sessions from local datasource', () async {
+      test('getAllSessions returns all sessions from local datasource',
+          () async {
         // Arrange
         final now = DateTime.now();
         final sessions = [
@@ -543,10 +544,8 @@ void main() {
     });
 
     test('syncPendingData returns Right(0) when nothing to sync', () async {
-      when(() => mockLocal.getUnsyncedSessions())
-          .thenAnswer((_) async => []);
-      when(() => mockLocal.getUnsyncedReadings())
-          .thenAnswer((_) async => []);
+      when(() => mockLocal.getUnsyncedSessions()).thenAnswer((_) async => []);
+      when(() => mockLocal.getUnsyncedReadings()).thenAnswer((_) async => []);
 
       final result = await repoWithOutbox.syncPendingData();
 
@@ -570,10 +569,10 @@ void main() {
 
       expect(result.isLeft(), isTrue);
       result.fold(
-        (failure) => expect(failure.userMessage, contains('Failed to queue sync')),
+        (failure) =>
+            expect(failure.userMessage, contains('Failed to queue sync')),
         (_) => fail('Should return failure'),
       );
     });
   });
 }
-

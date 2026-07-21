@@ -1,8 +1,8 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import 'package:pulse/features/timer/application/timer_session_providers.dart';
-import 'package:pulse/features/timer/domain/enums/session_outcome.dart';
-import 'package:pulse/features/timer/domain/logic/streak_calculator.dart';
+import 'package:asyndence/features/timer/application/timer_session_providers.dart';
+import 'package:asyndence/features/timer/domain/enums/session_outcome.dart';
+import 'package:asyndence/features/timer/domain/logic/streak_calculator.dart';
 
 part 'session_stats_providers.g.dart';
 

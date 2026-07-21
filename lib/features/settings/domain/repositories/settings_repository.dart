@@ -1,6 +1,6 @@
-import 'package:pulse/core/domain/failures/failure.dart';
-import 'package:pulse/core/utils/either.dart';
-import 'package:pulse/features/settings/domain/entities/user_settings.dart';
+import 'package:asyndence/core/domain/failures/failure.dart';
+import 'package:asyndence/core/utils/either.dart';
+import 'package:asyndence/features/settings/domain/entities/user_settings.dart';
 
 /// Contract for persisting user settings.
 abstract interface class SettingsRepository {

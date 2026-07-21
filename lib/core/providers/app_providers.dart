@@ -1,7 +1,7 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import 'package:pulse/features/settings/application/settings_notifier.dart';
-import 'package:pulse/features/settings/domain/entities/user_settings.dart';
+import 'package:asyndence/features/settings/application/settings_notifier.dart';
+import 'package:asyndence/features/settings/domain/entities/user_settings.dart';
 
 part 'app_providers.g.dart';
 

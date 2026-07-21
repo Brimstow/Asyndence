@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:pulse/features/settings/domain/entities/user_settings.dart';
+import 'package:asyndence/features/settings/domain/entities/user_settings.dart';
 
 void main() {
   group('UserSettings', () {

@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:url_launcher/url_launcher.dart';
 
-import 'package:pulse/core/data/insforge/insforge_config.dart';
+import 'package:asyndence/core/data/insforge/insforge_config.dart';
 
 /// Result of a successful OAuth callback.
 class OAuthTokens {
@@ -45,7 +45,8 @@ class DesktopOAuthHandler {
         '?redirectTo=${Uri.encodeComponent(callbackUrl)}',
       );
 
-      final launched = await launchUrl(oauthUrl, mode: LaunchMode.externalApplication);
+      final launched =
+          await launchUrl(oauthUrl, mode: LaunchMode.externalApplication);
       if (!launched) {
         throw Exception('Failed to open browser for authentication');
       }
@@ -113,7 +114,7 @@ class DesktopOAuthHandler {
 <body style="font-family: system-ui; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background: #1a1a2e; color: #e0e0e0;">
   <div style="text-align: center;">
     <h1>Authentication Successful</h1>
-    <p>You can close this tab and return to PULSE.</p>
+    <p>You can close this tab and return to Asyndence.</p>
   </div>
 </body>
 </html>
@@ -154,7 +155,7 @@ class DesktopOAuthHandler {
   <div style="text-align: center;">
     <h1>Authentication Failed</h1>
     <p>$message</p>
-    <p>Please close this tab and try again in PULSE.</p>
+    <p>Please close this tab and try again in Asyndence.</p>
   </div>
 </body>
 </html>

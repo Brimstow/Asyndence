@@ -1,6 +1,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import 'package:pulse/features/breathing/data/services/audio_cue_service.dart';
+import 'package:asyndence/features/breathing/data/services/audio_cue_service.dart';
 
 part 'audio_providers.g.dart';
 

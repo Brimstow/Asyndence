@@ -1,9 +1,9 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import 'package:pulse/features/recovery/application/recovery_notifier.dart';
-import 'package:pulse/features/recovery/domain/entities/recovery_protocol.dart';
-import 'package:pulse/features/recovery/domain/logic/recovery_selector.dart';
-import 'package:pulse/features/timer/application/timer_session_providers.dart';
+import 'package:asyndence/features/recovery/application/recovery_notifier.dart';
+import 'package:asyndence/features/recovery/domain/entities/recovery_protocol.dart';
+import 'package:asyndence/features/recovery/domain/logic/recovery_selector.dart';
+import 'package:asyndence/features/timer/application/timer_session_providers.dart';
 
 part 'recovery_bridge_providers.g.dart';
 

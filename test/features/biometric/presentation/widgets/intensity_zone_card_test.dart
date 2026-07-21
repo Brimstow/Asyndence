@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:pulse/features/biometric/domain/enums/intensity_level.dart';
-import 'package:pulse/features/biometric/presentation/widgets/intensity_zone_card.dart';
+import 'package:asyndence/features/biometric/domain/enums/intensity_level.dart';
+import 'package:asyndence/features/biometric/presentation/widgets/intensity_zone_card.dart';
 
 void main() {
   group('IntensityZoneCard', () {

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'package:pulse/features/biometric/domain/enums/intensity_level.dart';
+import 'package:asyndence/features/biometric/domain/enums/intensity_level.dart';
 
 /// Card displaying the current HRV intensity zone.
 ///
@@ -20,7 +20,7 @@ class IntensityZoneCard extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: color.withOpacity(0.4)),
+          border: Border.all(color: color.withValues(alpha: 0.4)),
         ),
         child: Row(
           children: [
@@ -28,7 +28,7 @@ class IntensityZoneCard extends StatelessWidget {
               width: 48,
               height: 48,
               decoration: BoxDecoration(
-                color: color.withOpacity(0.15),
+                color: color.withValues(alpha: 0.15),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Icon(_iconForLevel(level), color: color, size: 28),
@@ -64,9 +64,9 @@ class IntensityZoneCard extends StatelessWidget {
   }
 
   static IconData _iconForLevel(IntensityLevel level) => switch (level) {
-    IntensityLevel.crashed => Icons.warning_rounded,
-    IntensityLevel.declining => Icons.trending_down_rounded,
-    IntensityLevel.stable => Icons.horizontal_rule_rounded,
-    IntensityLevel.rising => Icons.trending_up_rounded,
-  };
+        IntensityLevel.crashed => Icons.warning_rounded,
+        IntensityLevel.declining => Icons.trending_down_rounded,
+        IntensityLevel.stable => Icons.horizontal_rule_rounded,
+        IntensityLevel.rising => Icons.trending_up_rounded,
+      };
 }

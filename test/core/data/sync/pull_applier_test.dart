@@ -1,14 +1,14 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
-import 'package:pulse/core/data/sync/pull_applier.dart';
-import 'package:pulse/features/biometric/data/datasources/local_biometric_datasource.dart';
-import 'package:pulse/features/biometric/domain/entities/biometric_session.dart';
-import 'package:pulse/features/biometric/domain/entities/hrv_reading.dart';
-import 'package:pulse/features/timer/data/datasources/local_timer_session_datasource.dart';
-import 'package:pulse/features/biometric/domain/value_objects/hrv_metrics.dart';
-import 'package:pulse/features/timer/domain/entities/timer_session.dart';
-import 'package:pulse/features/timer/domain/enums/session_outcome.dart';
+import 'package:asyndence/core/data/sync/pull_applier.dart';
+import 'package:asyndence/features/biometric/data/datasources/local_biometric_datasource.dart';
+import 'package:asyndence/features/biometric/domain/entities/biometric_session.dart';
+import 'package:asyndence/features/biometric/domain/entities/hrv_reading.dart';
+import 'package:asyndence/features/timer/data/datasources/local_timer_session_datasource.dart';
+import 'package:asyndence/features/biometric/domain/value_objects/hrv_metrics.dart';
+import 'package:asyndence/features/timer/domain/entities/timer_session.dart';
+import 'package:asyndence/features/timer/domain/enums/session_outcome.dart';
 
 class MockLocalTimerSessionDatasource extends Mock
     implements LocalTimerSessionDatasource {}
@@ -134,7 +134,9 @@ void main() {
 
     test('skips unknown table names without error', () async {
       // Should not throw
-      await applier('unknown_table', [{'id': 'x'}]);
+      await applier('unknown_table', [
+        {'id': 'x'}
+      ]);
 
       verifyNever(() => mockTimerDatasource.saveSession(any()));
       verifyNever(() => mockBiometricDatasource.saveSession(any()));

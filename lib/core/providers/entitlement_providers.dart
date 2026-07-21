@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:pulse/core/data/entitlement/local_entitlement_service.dart';
-import 'package:pulse/core/domain/entitlement/entitlement_service.dart';
-import 'package:pulse/core/domain/entitlement/feature_flag.dart';
-import 'package:pulse/core/domain/entitlement/product_tier.dart';
+import 'package:asyndence/core/data/entitlement/local_entitlement_service.dart';
+import 'package:asyndence/core/domain/entitlement/entitlement_service.dart';
+import 'package:asyndence/core/domain/entitlement/feature_flag.dart';
+import 'package:asyndence/core/domain/entitlement/product_tier.dart';
 
 /// The active entitlement service instance.
 ///

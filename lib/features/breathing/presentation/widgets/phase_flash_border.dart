@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'package:pulse/core/theme/app_colors.dart';
-import 'package:pulse/features/breathing/domain/enums/breathing_status.dart';
+import 'package:asyndence/core/theme/app_colors.dart';
+import 'package:asyndence/features/breathing/domain/enums/breathing_status.dart';
 
 /// Subtle border glow that flashes on phase transitions.
 ///
@@ -30,23 +30,21 @@ class PhaseFlashBorder extends StatelessWidget {
       tween: Tween(begin: 0.8, end: 0.0),
       duration: const Duration(milliseconds: 600),
       curve: Curves.easeOut,
-      builder: (context, value, child) {
-        return Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            boxShadow: value > 0.01
-                ? [
-                    BoxShadow(
-                      color: color.withValues(alpha: value * 0.4),
-                      blurRadius: 20 * value,
-                      spreadRadius: 5 * value,
-                    ),
-                  ]
-                : null,
-          ),
-          child: child,
-        );
-      },
+      builder: (context, value, child) => Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: value > 0.01
+              ? [
+                  BoxShadow(
+                    color: color.withValues(alpha: value * 0.4),
+                    blurRadius: 20 * value,
+                    spreadRadius: 5 * value,
+                  ),
+                ]
+              : null,
+        ),
+        child: child,
+      ),
       child: child,
     );
   }

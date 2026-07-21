@@ -5,9 +5,9 @@ import 'dart:io';
 import 'package:fpdart/fpdart.dart';
 import 'package:http/http.dart' as http;
 
-import 'package:pulse/core/domain/failures/failure.dart';
-import 'package:pulse/core/data/insforge/insforge_config.dart';
-import 'package:pulse/core/data/insforge/token_storage.dart';
+import 'package:asyndence/core/domain/failures/failure.dart';
+import 'package:asyndence/core/data/insforge/insforge_config.dart';
+import 'package:asyndence/core/data/insforge/token_storage.dart';
 
 /// A thin, generic REST client for the InsForge backend.
 ///
@@ -160,18 +160,18 @@ class InsForgeClient {
     final serverMessage = _extractErrorMessage(response);
 
     return switch (statusCode) {
-      400 => Left(NetworkFailure(
-          statusCode: 400, serverMessage: serverMessage)),
-      401 => const Left(
-          AuthFailure(reason: AuthFailureReason.tokenExpired)),
+      400 =>
+        Left(NetworkFailure(statusCode: 400, serverMessage: serverMessage)),
+      401 => const Left(AuthFailure(reason: AuthFailureReason.tokenExpired)),
       403 => Left(AuthFailure(
           reason: AuthFailureReason.unknown, detail: serverMessage)),
-      409 => Left(NetworkFailure(
-          statusCode: 409, serverMessage: serverMessage)),
-      422 => Left(ValidationFailure('request', serverMessage ?? 'Invalid data')),
+      409 =>
+        Left(NetworkFailure(statusCode: 409, serverMessage: serverMessage)),
+      422 =>
+        Left(ValidationFailure('request', serverMessage ?? 'Invalid data')),
       429 => const Left(NetworkFailure(statusCode: 429)),
-      _ => Left(NetworkFailure(
-          statusCode: statusCode, serverMessage: serverMessage)),
+      _ => Left(
+          NetworkFailure(statusCode: statusCode, serverMessage: serverMessage)),
     };
   }
 

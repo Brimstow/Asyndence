@@ -148,7 +148,7 @@ Write-Host "`n[6/6] Building session summary..." -ForegroundColor Yellow
 $timestamp = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
 
 $summaryLines = @()
-$summaryLines += "# PULSE Development Session — Phase $Phase"
+$summaryLines += "# PULSE Development Session - Phase $Phase"
 $summaryLines += ""
 $summaryLines += "## Metadata"
 $summaryLines += "- **Date:** $timestamp"

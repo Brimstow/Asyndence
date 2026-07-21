@@ -1,8 +1,14 @@
+// `StreamAudioSource`/`StreamAudioResponse` are flagged experimental upstream
+// (just_audio). They are stable in practice and used only by the dormant
+// just_audio cue path on desktop (SoLoud is the active cue path). Suppress
+// until upstream promotes them out of @experimental.
+// ignore_for_file: experimental_member_use
+
 import 'package:flutter/foundation.dart';
 import 'package:just_audio/just_audio.dart';
 
-import 'package:pulse/features/breathing/data/services/audio_cue_service.dart';
-import 'package:pulse/features/breathing/domain/enums/breathing_status.dart';
+import 'package:asyndence/features/breathing/data/services/audio_cue_service.dart';
+import 'package:asyndence/features/breathing/domain/enums/breathing_status.dart';
 
 /// [AudioCueService] implementation backed by `just_audio`.
 ///
@@ -10,6 +16,7 @@ import 'package:pulse/features/breathing/domain/enums/breathing_status.dart';
 /// low-latency playback. All methods are fire-and-forget safe.
 class JustAudioCueService implements AudioCueService {
   final Map<String, AudioPlayer> _players = {};
+  AudioPlayer? _bytesPlayer;
   double _volume = 0.7;
   bool _initialized = false;
 
@@ -62,6 +69,20 @@ class JustAudioCueService implements AudioCueService {
   Future<void> playWindDownWarning() => _play('wind_down');
 
   @override
+  Future<void> playBytes(Uint8List audioBytes) async {
+    try {
+      _bytesPlayer ??= AudioPlayer();
+      await _bytesPlayer!.setAudioSource(
+        BytesAudioSource(audioBytes, contentType: 'audio/mpeg'),
+      );
+      await _bytesPlayer!.setVolume(_volume);
+      await _bytesPlayer!.play();
+    } catch (e) {
+      debugPrint('JustAudioCueService: failed to play bytes: $e');
+    }
+  }
+
+  @override
   Future<void> setVolume(double volume) async {
     _volume = volume.clamp(0.0, 1.0);
     for (final player in _players.values) {
@@ -83,6 +104,12 @@ class JustAudioCueService implements AudioCueService {
       }
     }
     _players.clear();
+    try {
+      await _bytesPlayer?.dispose();
+    } catch (e) {
+      debugPrint('JustAudioCueService: failed to dispose bytes player: $e');
+    }
+    _bytesPlayer = null;
     _initialized = false;
   }
 
@@ -109,4 +136,28 @@ class JustAudioCueService implements AudioCueService {
         BreathingStatus.completed => 'complete',
         _ => null,
       };
+}
+
+/// Custom [StreamAudioSource] for playing raw audio bytes via just_audio.
+///
+/// Used by [JustAudioCueService.playBytes] for TTS voice guidance playback.
+class BytesAudioSource extends StreamAudioSource {
+  BytesAudioSource(this._bytes, {String contentType = 'audio/mpeg'})
+      : _contentType = contentType;
+
+  final Uint8List _bytes;
+  final String _contentType;
+
+  @override
+  Future<StreamAudioResponse> request([int? start, int? end]) async {
+    final s = start ?? 0;
+    final e = end ?? _bytes.length;
+    return StreamAudioResponse(
+      sourceLength: _bytes.length,
+      contentLength: e - s,
+      offset: s,
+      stream: Stream.value(_bytes.sublist(s, e)),
+      contentType: _contentType,
+    );
+  }
 }

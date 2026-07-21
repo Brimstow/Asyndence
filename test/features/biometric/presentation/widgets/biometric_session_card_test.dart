@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:pulse/features/biometric/domain/entities/biometric_session.dart';
-import 'package:pulse/features/biometric/domain/enums/intensity_level.dart';
-import 'package:pulse/features/biometric/domain/value_objects/hrv_metrics.dart';
-import 'package:pulse/features/biometric/presentation/widgets/biometric_session_card.dart';
+import 'package:asyndence/features/biometric/domain/entities/biometric_session.dart';
+import 'package:asyndence/features/biometric/domain/enums/intensity_level.dart';
+import 'package:asyndence/features/biometric/domain/value_objects/hrv_metrics.dart';
+import 'package:asyndence/features/biometric/presentation/widgets/biometric_session_card.dart';
 
 void main() {
   BiometricSession makeSession({

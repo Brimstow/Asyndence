@@ -1,7 +1,7 @@
 import 'package:hive_ce/hive.dart';
 
-import 'package:pulse/features/timer/data/models/timer_session_model.dart';
-import 'package:pulse/features/timer/domain/entities/timer_session.dart';
+import 'package:asyndence/features/timer/data/models/timer_session_model.dart';
+import 'package:asyndence/features/timer/domain/entities/timer_session.dart';
 
 /// Local datasource for timer sessions using Hive storage.
 ///

@@ -1,17 +1,17 @@
 import 'package:flutter_blue_plus/flutter_blue_plus.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import 'package:pulse/core/data/sync/sync_providers.dart';
-import 'package:pulse/features/biometric/application/error_notifier.dart';
-import 'package:pulse/features/biometric/data/datasources/ble_device_scanner.dart';
-import 'package:pulse/features/biometric/data/datasources/health_platform_service.dart';
-import 'package:pulse/features/biometric/data/datasources/local_biometric_datasource.dart';
-import 'package:pulse/features/biometric/data/datasources/mock_biometric_datasource.dart';
-import 'package:pulse/features/biometric/data/encryption/encryption_key_manager.dart';
-import 'package:pulse/features/biometric/data/repositories/biometric_repository_impl.dart';
-import 'package:pulse/features/biometric/domain/entities/hrv_reading.dart';
-import 'package:pulse/features/biometric/domain/enums/connection_status.dart';
-import 'package:pulse/features/biometric/domain/repositories/biometric_repository.dart';
+import 'package:asyndence/core/data/sync/sync_providers.dart';
+import 'package:asyndence/features/biometric/application/error_notifier.dart';
+import 'package:asyndence/features/biometric/data/datasources/ble_device_scanner.dart';
+import 'package:asyndence/features/biometric/data/datasources/health_platform_service.dart';
+import 'package:asyndence/features/biometric/data/datasources/local_biometric_datasource.dart';
+import 'package:asyndence/features/biometric/data/datasources/mock_biometric_datasource.dart';
+import 'package:asyndence/features/biometric/data/encryption/encryption_key_manager.dart';
+import 'package:asyndence/features/biometric/data/repositories/biometric_repository_impl.dart';
+import 'package:asyndence/features/biometric/domain/entities/hrv_reading.dart';
+import 'package:asyndence/features/biometric/domain/enums/connection_status.dart';
+import 'package:asyndence/features/biometric/domain/repositories/biometric_repository.dart';
 
 part 'biometric_providers.g.dart';
 
@@ -49,7 +49,8 @@ Future<LocalBiometricDatasource> localBiometricDatasource(
 @Riverpod(keepAlive: true)
 MockBiometricDatasource mockBiometricDatasource(
   MockBiometricDatasourceRef ref,
-) => MockBiometricDatasource();
+) =>
+    MockBiometricDatasource();
 
 // ============================================================================
 // Repository Provider

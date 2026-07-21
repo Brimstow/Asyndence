@@ -2,10 +2,10 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-import 'package:pulse/core/theme/app_colors.dart';
-import 'package:pulse/core/theme/app_typography.dart';
-import 'package:pulse/core/utils/time_format.dart';
-import 'package:pulse/features/timer/domain/enums/timer_status.dart';
+import 'package:asyndence/core/theme/app_colors.dart';
+import 'package:asyndence/core/theme/app_typography.dart';
+import 'package:asyndence/core/utils/time_format.dart';
+import 'package:asyndence/features/timer/domain/enums/timer_status.dart';
 
 /// Circular progress ring with MM:SS countdown at center.
 ///
@@ -76,10 +76,14 @@ class TimerDisplay extends StatelessWidget {
   }
 
   Color get _ringColor => switch (status) {
-    TimerStatus.focusing || TimerStatus.paused => AppColors.focusPrimary,
-    TimerStatus.breakTime || TimerStatus.breakPaused => AppColors.breakPrimary,
-    _ => AppColors.onSurfaceDim,
-  };
+        TimerStatus.focusing || TimerStatus.paused => AppColors.focusPrimary,
+        TimerStatus.windDown => AppColors.breakPrimary,
+        TimerStatus.breakTime ||
+        TimerStatus.breakPaused =>
+          AppColors.breakPrimary,
+        TimerStatus.rampUp => AppColors.focusPrimary,
+        _ => AppColors.onSurfaceDim,
+      };
 }
 
 /// Wraps child with a pulsing opacity animation when paused.

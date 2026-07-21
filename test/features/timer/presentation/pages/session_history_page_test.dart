@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:pulse/features/timer/application/timer_session_providers.dart';
-import 'package:pulse/features/timer/domain/entities/timer_session.dart';
-import 'package:pulse/features/timer/domain/enums/session_outcome.dart';
-import 'package:pulse/features/timer/presentation/pages/session_history_page.dart';
-import 'package:pulse/features/timer/presentation/widgets/session_card.dart';
+import 'package:asyndence/features/timer/application/timer_session_providers.dart';
+import 'package:asyndence/features/timer/domain/entities/timer_session.dart';
+import 'package:asyndence/features/timer/domain/enums/session_outcome.dart';
+import 'package:asyndence/features/timer/presentation/pages/session_history_page.dart';
+import 'package:asyndence/features/timer/presentation/widgets/session_card.dart';
 
 void main() {
   final now = DateTime.now();

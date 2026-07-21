@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:pulse/core/data/sync/sync_providers.dart';
-import 'package:pulse/core/data/sync/sync_status.dart';
-import 'package:pulse/core/providers/auth_exports.dart';
-import 'package:pulse/features/biometric/presentation/widgets/biometric_sync_status.dart';
+import 'package:asyndence/core/data/sync/sync_providers.dart';
+import 'package:asyndence/core/data/sync/sync_status.dart';
+import 'package:asyndence/core/providers/auth_exports.dart';
+import 'package:asyndence/features/biometric/presentation/widgets/biometric_sync_status.dart';
 
 void main() {
   Widget buildWidget({

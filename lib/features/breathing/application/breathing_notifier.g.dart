@@ -6,7 +6,7 @@ part of 'breathing_notifier.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$breathingNotifierHash() => r'9ec2098929c668ab5bc2cee53001be19761ea94b';
+String _$breathingNotifierHash() => r'4fdd4e41733707db7088c1cf18f0789f5c9d64fd';
 
 /// Riverpod Notifier that bridges the pure breathing reducer to Flutter.
 ///
@@ -14,7 +14,7 @@ String _$breathingNotifierHash() => r'9ec2098929c668ab5bc2cee53001be19761ea94b';
 /// 1. Manage the periodic ticker using a wall-clock anchor to prevent drift
 /// 2. Delegate all state-machine transitions to [breathingReducer]
 /// 3. Expose clean methods for the presentation layer
-/// 4. Detect phase transitions for audio/visual cue side effects
+/// 4. Fire audio cue and voice guidance side effects on phase transitions
 ///
 /// The notifier does NOT contain business logic — it's plumbing only.
 ///

@@ -1,5 +1,7 @@
-import 'package:pulse/features/breathing/data/services/audio_cue_service.dart';
-import 'package:pulse/features/breathing/domain/enums/breathing_status.dart';
+import 'dart:typed_data';
+
+import 'package:asyndence/features/breathing/data/services/audio_cue_service.dart';
+import 'package:asyndence/features/breathing/domain/enums/breathing_status.dart';
 
 /// No-op [AudioCueService] for tests and environments without audio.
 class NoopAudioCueService implements AudioCueService {
@@ -20,6 +22,9 @@ class NoopAudioCueService implements AudioCueService {
 
   @override
   Future<void> playWindDownWarning() async {}
+
+  @override
+  Future<void> playBytes(Uint8List audioBytes) async {}
 
   @override
   Future<void> setVolume(double volume) async {}

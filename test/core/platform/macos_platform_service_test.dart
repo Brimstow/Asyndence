@@ -1,7 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:pulse/core/platform/macos_platform_service.dart';
+import 'package:asyndence/core/platform/macos_platform_service.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -15,7 +15,7 @@ void main() {
 
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(
-          const MethodChannel('com.pulse.platform/dock_icon'),
+          const MethodChannel('com.asyndence.platform/dock_icon'),
           (call) async {
             log.add(call);
             return null;
@@ -26,7 +26,7 @@ void main() {
   tearDown(() {
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(
-          const MethodChannel('com.pulse.platform/dock_icon'),
+          const MethodChannel('com.asyndence.platform/dock_icon'),
           null,
         );
   });
@@ -45,7 +45,7 @@ void main() {
     test('handles PlatformException gracefully', () async {
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMethodCallHandler(
-            const MethodChannel('com.pulse.platform/dock_icon'),
+            const MethodChannel('com.asyndence.platform/dock_icon'),
             (call) async {
               throw PlatformException(code: 'ERROR', message: 'test');
             },
@@ -71,7 +71,7 @@ void main() {
     test('handles PlatformException gracefully', () async {
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMethodCallHandler(
-            const MethodChannel('com.pulse.platform/dock_icon'),
+            const MethodChannel('com.asyndence.platform/dock_icon'),
             (call) async {
               throw PlatformException(code: 'ERROR', message: 'test');
             },

@@ -5,12 +5,12 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:mocktail/mocktail.dart';
 
-import 'package:pulse/core/data/insforge/insforge_config.dart';
-import 'package:pulse/core/data/insforge/token_storage.dart';
-import 'package:pulse/core/domain/failures/failure.dart';
-import 'package:pulse/features/recovery/data/insforge_ai_recovery_service.dart';
-import 'package:pulse/features/recovery/domain/entities/biometric_snapshot.dart';
-import 'package:pulse/features/recovery/domain/enums/recovery_type.dart';
+import 'package:asyndence/core/data/insforge/insforge_config.dart';
+import 'package:asyndence/core/data/insforge/token_storage.dart';
+import 'package:asyndence/core/domain/failures/failure.dart';
+import 'package:asyndence/features/recovery/data/insforge_ai_recovery_service.dart';
+import 'package:asyndence/features/recovery/domain/entities/biometric_snapshot.dart';
+import 'package:asyndence/features/recovery/domain/enums/recovery_type.dart';
 
 class MockTokenStorage extends Mock implements TokenStorage {}
 
@@ -173,8 +173,7 @@ void main() {
 
     test('returns NetworkFailure on 500', () async {
       final client = MockClient(
-        (_) async =>
-            http.Response('{"error":"Internal server error"}', 500),
+        (_) async => http.Response('{"error":"Internal server error"}', 500),
       );
 
       final service = createService(client);
@@ -267,13 +266,14 @@ void main() {
 
     test('extracts error field from JSON error body', () async {
       final client = MockClient(
-        (_) async => http.Response(
-            '{"error":"Rate limit exceeded"}', 429),
+        (_) async => http.Response('{"error":"Rate limit exceeded"}', 429),
       );
 
       final service = createService(client);
       final result = await service.getPersonalizedRecovery(
-        snapshot: snapshot, hour: 10, sessionCount: 0,
+        snapshot: snapshot,
+        hour: 10,
+        sessionCount: 0,
       );
 
       expect(result.isLeft(), true);
@@ -291,13 +291,14 @@ void main() {
 
     test('extracts message field when error field is absent', () async {
       final client = MockClient(
-        (_) async => http.Response(
-            '{"message":"Service unavailable"}', 503),
+        (_) async => http.Response('{"message":"Service unavailable"}', 503),
       );
 
       final service = createService(client);
       final result = await service.getPersonalizedRecovery(
-        snapshot: snapshot, hour: 10, sessionCount: 0,
+        snapshot: snapshot,
+        hour: 10,
+        sessionCount: 0,
       );
 
       expect(result.isLeft(), true);
@@ -320,7 +321,9 @@ void main() {
 
       final service = createService(client);
       final result = await service.getPersonalizedRecovery(
-        snapshot: snapshot, hour: 10, sessionCount: 0,
+        snapshot: snapshot,
+        hour: 10,
+        sessionCount: 0,
       );
 
       expect(result.isLeft(), true);
@@ -343,7 +346,9 @@ void main() {
 
       final service = createService(client);
       final result = await service.getPersonalizedRecovery(
-        snapshot: snapshot, hour: 10, sessionCount: 0,
+        snapshot: snapshot,
+        hour: 10,
+        sessionCount: 0,
       );
 
       expect(result.isLeft(), true);
@@ -363,7 +368,9 @@ void main() {
 
       final service = createService(client);
       final result = await service.getPersonalizedRecovery(
-        snapshot: snapshot, hour: 10, sessionCount: 0,
+        snapshot: snapshot,
+        hour: 10,
+        sessionCount: 0,
       );
 
       expect(result.isLeft(), true);

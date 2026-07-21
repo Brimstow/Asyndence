@@ -155,11 +155,21 @@ fi
 
 # ---------------------------------------------------------------------------
 # Gate 5: Test coverage (parse lcov.info directly)
+#
+# Mirrors prod_files: ignores generated files (.g.dart, .freezed.dart) and
+# anything under a test directory so the threshold matches Gate 1's view of
+# production code.
 # ---------------------------------------------------------------------------
 gate 5 "Test coverage"
 
 if [ -f coverage/lcov.info ]; then
   read -r lf lh < <(awk '
+    /^SF:/ {
+      file = substr($0, 4)
+      skip = (file ~ /\.g\.dart$/) || (file ~ /\.freezed\.dart$/) || (file ~ /[\/\\]test[\/\\]/)
+      next
+    }
+    skip { next }
     /^LF:/ { sub(/^LF:/, "", $0); lf += $0 + 0 }
     /^LH:/ { sub(/^LH:/, "", $0); lh += $0 + 0 }
     END   { printf "%d %d\n", lf, lh }

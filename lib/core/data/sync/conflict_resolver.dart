@@ -1,4 +1,4 @@
-import 'package:pulse/features/settings/domain/entities/user_settings.dart';
+import 'package:asyndence/features/settings/domain/entities/user_settings.dart';
 
 /// Conflict resolution strategies for bidirectional sync.
 ///

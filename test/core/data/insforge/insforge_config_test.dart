@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pulse/core/data/insforge/insforge_config.dart';
+import 'package:asyndence/core/data/insforge/insforge_config.dart';
 
 void main() {
   group('InsForgeConfig', () {

@@ -1,6 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-import 'package:pulse/features/timer/domain/enums/session_outcome.dart';
+import 'package:asyndence/features/timer/domain/enums/session_outcome.dart';
 
 part 'timer_session.freezed.dart';
 part 'timer_session.g.dart';

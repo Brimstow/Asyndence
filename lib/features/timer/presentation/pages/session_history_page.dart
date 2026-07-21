@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:pulse/core/theme/app_colors.dart';
-import 'package:pulse/core/theme/app_typography.dart';
-import 'package:pulse/features/timer/application/session_history_notifier.dart';
-import 'package:pulse/features/timer/presentation/widgets/export_button.dart';
-import 'package:pulse/features/timer/presentation/widgets/session_card.dart';
+import 'package:asyndence/core/theme/app_colors.dart';
+import 'package:asyndence/core/theme/app_typography.dart';
+import 'package:asyndence/features/timer/application/session_history_notifier.dart';
+import 'package:asyndence/features/timer/presentation/widgets/export_button.dart';
+import 'package:asyndence/features/timer/presentation/widgets/session_card.dart';
 
 /// Session history list page (Pro-gated via TierGate in router).
 class SessionHistoryPage extends ConsumerWidget {
@@ -73,6 +73,20 @@ class SessionHistoryPage extends ConsumerWidget {
                         SessionCard(session: sessions[index]),
                   ),
           ),
+
+          // Clear history action
+          if (sessions.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: TextButton.icon(
+                onPressed: () => _showClearHistoryDialog(context, ref),
+                icon: const Icon(Icons.delete_outline, size: 18),
+                label: const Text('Clear History'),
+                style: TextButton.styleFrom(
+                  foregroundColor: AppColors.error,
+                ),
+              ),
+            ),
         ],
       ),
     );
@@ -83,4 +97,30 @@ class SessionHistoryPage extends ConsumerWidget {
         DateFilter.thisWeek => 'This week',
         DateFilter.thisMonth => 'This month',
       };
+
+  void _showClearHistoryDialog(BuildContext context, WidgetRef ref) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Clear History'),
+        content: const Text(
+          'This will permanently delete all session records from local storage. This action cannot be undone.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () {
+              Navigator.of(context).pop();
+              ref.read(sessionHistoryNotifierProvider.notifier).clearAll();
+            },
+            style: TextButton.styleFrom(foregroundColor: AppColors.error),
+            child: const Text('Clear'),
+          ),
+        ],
+      ),
+    );
+  }
 }

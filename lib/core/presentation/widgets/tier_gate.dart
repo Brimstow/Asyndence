@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:pulse/core/domain/entitlement/feature_flag.dart';
-import 'package:pulse/core/domain/entitlement/product_tier.dart';
-import 'package:pulse/core/providers/entitlement_providers.dart';
-import 'package:pulse/core/theme/app_colors.dart';
+import 'package:asyndence/core/domain/entitlement/feature_flag.dart';
+import 'package:asyndence/core/domain/entitlement/product_tier.dart';
+import 'package:asyndence/core/providers/entitlement_providers.dart';
+import 'package:asyndence/core/theme/app_colors.dart';
 
 /// Gating widget that conditionally renders [child] or an upgrade prompt.
 ///

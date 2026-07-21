@@ -1,8 +1,8 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import 'package:pulse/features/timer/application/timer_session_providers.dart';
-import 'package:pulse/features/timer/domain/entities/timer_session.dart';
+import 'package:asyndence/features/timer/application/timer_session_providers.dart';
+import 'package:asyndence/features/timer/domain/entities/timer_session.dart';
 
 part 'session_history_notifier.freezed.dart';
 part 'session_history_notifier.g.dart';
@@ -37,6 +37,23 @@ class SessionHistoryNotifier extends _$SessionHistoryNotifier {
     state = state.copyWith(
       filter: filter,
       sessions: _applyFilter(allSessions, filter),
+    );
+  }
+
+  /// Delete all sessions from local storage and refresh the list.
+  Future<void> clearAll() async {
+    state = state.copyWith(isLoading: true);
+    final repo = ref.read(timerSessionRepositoryProvider);
+    final result = await repo.deleteAll();
+    result.fold(
+      (failure) => state = state.copyWith(isLoading: false),
+      (_) {
+        ref.invalidate(allTimerSessionsProvider);
+        state = state.copyWith(
+          isLoading: false,
+          sessions: [],
+        );
+      },
     );
   }
 

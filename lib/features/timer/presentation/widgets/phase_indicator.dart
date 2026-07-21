@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import 'package:pulse/core/theme/app_colors.dart';
-import 'package:pulse/core/theme/app_typography.dart';
-import 'package:pulse/features/timer/domain/enums/timer_status.dart';
+import 'package:asyndence/core/theme/app_colors.dart';
+import 'package:asyndence/core/theme/app_typography.dart';
+import 'package:asyndence/features/timer/domain/enums/timer_status.dart';
 
 /// Shows the current phase label (Focus / Break / Ready) with phase color.
 ///
@@ -33,9 +33,17 @@ class PhaseIndicator extends StatelessWidget {
   }
 
   (String, Color) get _labelAndColor => switch (status) {
-    TimerStatus.focusing || TimerStatus.paused => ('Focus', AppColors.focusPrimary),
-    TimerStatus.breakTime || TimerStatus.breakPaused => ('Break', AppColors.breakPrimary),
-    TimerStatus.completed => ('Complete', AppColors.breakPrimary),
-    TimerStatus.idle => ('Ready', AppColors.onSurfaceDim),
-  };
+        TimerStatus.focusing || TimerStatus.paused => (
+            'Focus',
+            AppColors.focusPrimary
+          ),
+        TimerStatus.windDown => ('Wind Down', AppColors.breakPrimary),
+        TimerStatus.breakTime || TimerStatus.breakPaused => (
+            'Break',
+            AppColors.breakPrimary
+          ),
+        TimerStatus.rampUp => ('Ramp Up', AppColors.focusPrimary),
+        TimerStatus.completed => ('Complete', AppColors.breakPrimary),
+        TimerStatus.idle => ('Ready', AppColors.onSurfaceDim),
+      };
 }

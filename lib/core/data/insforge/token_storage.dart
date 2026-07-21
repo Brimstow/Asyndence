@@ -15,8 +15,8 @@ class TokenStorage {
 
   final FlutterSecureStorage _storage;
 
-  static const _accessTokenKey = 'pulse_access_token';
-  static const _refreshTokenKey = 'pulse_refresh_token';
+  static const _accessTokenKey = 'asyndence_access_token';
+  static const _refreshTokenKey = 'asyndence_refresh_token';
 
   /// Persist both tokens after successful authentication.
   Future<void> saveTokens({
@@ -30,12 +30,10 @@ class TokenStorage {
   }
 
   /// Read the current access token, or `null` if not stored.
-  Future<String?> getAccessToken() =>
-      _storage.read(key: _accessTokenKey);
+  Future<String?> getAccessToken() => _storage.read(key: _accessTokenKey);
 
   /// Read the current refresh token, or `null` if not stored.
-  Future<String?> getRefreshToken() =>
-      _storage.read(key: _refreshTokenKey);
+  Future<String?> getRefreshToken() => _storage.read(key: _refreshTokenKey);
 
   /// Remove all stored tokens (sign-out).
   Future<void> clearTokens() async {

@@ -1,7 +1,7 @@
 import 'package:hive_ce/hive.dart';
 
-import 'package:pulse/features/timer/domain/entities/timer_session.dart';
-import 'package:pulse/features/timer/domain/enums/session_outcome.dart';
+import 'package:asyndence/features/timer/domain/entities/timer_session.dart';
+import 'package:asyndence/features/timer/domain/enums/session_outcome.dart';
 
 part 'timer_session_model.g.dart';
 

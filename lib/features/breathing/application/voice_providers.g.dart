@@ -7,12 +7,29 @@ part of 'voice_providers.dart';
 // **************************************************************************
 
 String _$voiceGuidanceServiceHash() =>
-    r'9aabb1886dd099d306c1843a10a08dcf9dbe5ee1';
+    r'391c995ab6249d4a1806f4d2d410b87648ae7d34';
 
-/// Provides the [VoiceGuidanceService] instance.
+/// Builds the active [VoiceGuidanceService] based on the user-selected
+/// `ttsProvider` field of `UserSettings`.
 ///
-/// Returns null when TTS is not configured (e.g. no auth, no ElevenLabs key).
-/// Must be overridden in ProviderScope (main.dart) when service is initialized.
+/// Rebuilds automatically when the user changes the TTS provider in
+/// settings — the provider does `ref.watch(userSettingsProvider.select(...))`,
+/// so any change to the `ttsProvider` field invalidates this provider and
+/// the next `ref.read` returns the new service instance.
+///
+/// In **production** builds, always returns the proxy-routed
+/// [VoiceGuidanceService] (default backend = ElevenLabs on the proxy).
+///
+/// In **debug** builds, switches between five backends per the
+/// settings selection:
+///   - `piper`           local subprocess (default)
+///   - `elevenlabs`      direct ElevenLabs cloud (debug only — key in binary)
+///   - `cartesia`        direct Cartesia Sonic-3.5 cloud (debug only)
+///   - `cartesia-proxy`  Cartesia routed through the InsForge tts-proxy
+///   - `kokoro`          on-device ONNX (stub — see kokoro spec)
+///
+/// Runtime dependencies (`ttsCacheProvider`, `ttsHttpClientProvider`,
+/// `piperPathsProvider`) MUST be overridden in `main.dart`.
 ///
 /// Copied from [voiceGuidanceService].
 @ProviderFor(voiceGuidanceService)

@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Pulse</string>
+	<string>Asyndence</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -15,7 +15,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>pulse</string>
+	<string>Asyndence</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -67,13 +67,13 @@
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
 	<key>NSBluetoothAlwaysUsageDescription</key>
-	<string>PULSE needs Bluetooth access to connect to heart rate monitors and collect biometric data during your focus sessions.</string>
+	<string>Asyndence needs Bluetooth access to connect to heart rate monitors and collect biometric data during your focus sessions.</string>
 	<key>NSBluetoothPeripheralUsageDescription</key>
-	<string>PULSE needs Bluetooth access to connect to heart rate monitors and collect biometric data during your focus sessions.</string>
+	<string>Asyndence needs Bluetooth access to connect to heart rate monitors and collect biometric data during your focus sessions.</string>
 	<key>NSHealthShareUsageDescription</key>
-	<string>PULSE needs access to your heart rate data from HealthKit to track your biometric response during focus sessions.</string>
+	<string>Asyndence needs access to your heart rate data from HealthKit to track your biometric response during focus sessions.</string>
 	<key>NSHealthUpdateUsageDescription</key>
-	<string>PULSE needs permission to save heart rate data to HealthKit for your records.</string>
+	<string>Asyndence needs permission to save heart rate data to HealthKit for your records.</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>bluetooth-central</string>

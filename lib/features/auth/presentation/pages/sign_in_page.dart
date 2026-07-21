@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:pulse/core/theme/app_colors.dart';
-import 'package:pulse/core/theme/app_typography.dart';
-import 'package:pulse/features/auth/application/auth_notifier.dart';
+import 'package:asyndence/core/theme/app_colors.dart';
+import 'package:asyndence/core/theme/app_typography.dart';
+import 'package:asyndence/features/auth/application/auth_notifier.dart';
 
 /// Sign-in / sign-up page.
 ///
@@ -114,7 +114,7 @@ class _SignInPageState extends ConsumerState<SignInPage> {
                   children: [
                     Text(
                       _isSignUp
-                          ? 'Create your PULSE account'
+                          ? 'Create your Asyndence account'
                           : 'Sign in to sync your data',
                       style: AppTypography.headline,
                       textAlign: TextAlign.center,
@@ -134,14 +134,16 @@ class _SignInPageState extends ConsumerState<SignInPage> {
                     const SizedBox(height: 24),
 
                     // Divider
-                    Row(
+                    const Row(
                       children: [
-                        const Expanded(child: Divider(color: AppColors.surfaceVariant)),
+                        Expanded(
+                            child: Divider(color: AppColors.surfaceVariant)),
                         Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          padding: EdgeInsets.symmetric(horizontal: 16),
                           child: Text('or', style: AppTypography.caption),
                         ),
-                        const Expanded(child: Divider(color: AppColors.surfaceVariant)),
+                        Expanded(
+                            child: Divider(color: AppColors.surfaceVariant)),
                       ],
                     ),
                     const SizedBox(height: 24),
@@ -156,7 +158,8 @@ class _SignInPageState extends ConsumerState<SignInPage> {
                         ),
                         textInputAction: TextInputAction.next,
                         validator: (value) {
-                          if (_isSignUp && (value == null || value.trim().isEmpty)) {
+                          if (_isSignUp &&
+                              (value == null || value.trim().isEmpty)) {
                             return 'Name is required';
                           }
                           return null;
@@ -214,7 +217,8 @@ class _SignInPageState extends ConsumerState<SignInPage> {
                         padding: const EdgeInsets.only(bottom: 16),
                         child: Text(
                           _errorMessage!,
-                          style: AppTypography.body.copyWith(color: AppColors.error),
+                          style: AppTypography.body
+                              .copyWith(color: AppColors.error),
                           textAlign: TextAlign.center,
                         ),
                       ),

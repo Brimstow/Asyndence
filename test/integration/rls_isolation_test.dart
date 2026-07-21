@@ -28,8 +28,8 @@ void main() {
 
   // Unique emails per run to avoid 409 conflicts.
   final stamp = DateTime.now().millisecondsSinceEpoch;
-  final emailA = 'rls_test_a_$stamp@pulse-test.local';
-  final emailB = 'rls_test_b_$stamp@pulse-test.local';
+  final emailA = 'rls_test_a_$stamp@asyndence-test.local';
+  final emailB = 'rls_test_b_$stamp@asyndence-test.local';
   const password = 'TestPass123!';
 
   setUpAll(() async {
@@ -59,7 +59,10 @@ void main() {
         body: {
           'id': sessionIdA,
           'user_id': userA.userId,
-          'start_time': DateTime.now().subtract(const Duration(hours: 1)).toUtc().toIso8601String(),
+          'start_time': DateTime.now()
+              .subtract(const Duration(hours: 1))
+              .toUtc()
+              .toIso8601String(),
           'end_time': DateTime.now().toUtc().toIso8601String(),
           'focus_duration_seconds': 1500,
           'break_duration_seconds': 300,
@@ -111,7 +114,10 @@ void main() {
         body: {
           'id': sessionIdB,
           'user_id': userB.userId,
-          'start_time': DateTime.now().subtract(const Duration(minutes: 30)).toUtc().toIso8601String(),
+          'start_time': DateTime.now()
+              .subtract(const Duration(minutes: 30))
+              .toUtc()
+              .toIso8601String(),
           'end_time': DateTime.now().toUtc().toIso8601String(),
           'focus_duration_seconds': 900,
           'break_duration_seconds': 180,

@@ -1,11 +1,11 @@
 import 'package:flutter/foundation.dart';
 
-import 'package:pulse/core/data/sync/sync_engine.dart';
-import 'package:pulse/features/biometric/data/datasources/local_biometric_datasource.dart';
-import 'package:pulse/features/biometric/domain/entities/biometric_session.dart';
-import 'package:pulse/features/biometric/domain/entities/hrv_reading.dart';
-import 'package:pulse/features/timer/data/datasources/local_timer_session_datasource.dart';
-import 'package:pulse/features/timer/domain/entities/timer_session.dart';
+import 'package:asyndence/core/data/sync/sync_engine.dart';
+import 'package:asyndence/features/biometric/data/datasources/local_biometric_datasource.dart';
+import 'package:asyndence/features/biometric/domain/entities/biometric_session.dart';
+import 'package:asyndence/features/biometric/domain/entities/hrv_reading.dart';
+import 'package:asyndence/features/timer/data/datasources/local_timer_session_datasource.dart';
+import 'package:asyndence/features/timer/domain/entities/timer_session.dart';
 
 /// Creates a [PullApplier] callback that routes pulled records from the
 /// server to the appropriate local datasource.

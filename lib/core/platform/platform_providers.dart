@@ -3,16 +3,16 @@ import 'dart:io';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:window_manager/window_manager.dart';
 
-import 'package:pulse/core/platform/dynamic_icon_renderer.dart';
-import 'package:pulse/core/platform/icon_render_spec.dart';
-import 'package:pulse/core/platform/noop_platform_service.dart';
-import 'package:pulse/core/platform/platform_service.dart';
-import 'package:pulse/core/platform/timer_title_formatter.dart';
-import 'package:pulse/core/platform/tray_menu_builder.dart';
-import 'package:pulse/features/timer/application/timer_notifier.dart';
-import 'package:pulse/features/timer/domain/entities/timer_state.dart';
-import 'package:pulse/features/timer/domain/enums/timer_status.dart';
-import 'package:pulse/routing/app_router.dart';
+import 'package:asyndence/core/platform/dynamic_icon_renderer.dart';
+import 'package:asyndence/core/platform/icon_render_spec.dart';
+import 'package:asyndence/core/platform/noop_platform_service.dart';
+import 'package:asyndence/core/platform/platform_service.dart';
+import 'package:asyndence/core/platform/timer_title_formatter.dart';
+import 'package:asyndence/core/platform/tray_menu_builder.dart';
+import 'package:asyndence/features/timer/application/timer_notifier.dart';
+import 'package:asyndence/features/timer/domain/entities/timer_state.dart';
+import 'package:asyndence/features/timer/domain/enums/timer_status.dart';
+import 'package:asyndence/routing/app_router.dart';
 
 /// Platform service singleton.
 ///
@@ -75,6 +75,7 @@ void _syncTaskbarProgress(PlatformService service, TimerState state) {
         progress: progress,
         isPaused: state.status == TimerStatus.paused,
       );
+    case TimerStatus.windDown:
     case TimerStatus.breakTime:
     case TimerStatus.breakPaused:
       final total = state.breakDurationSeconds;
@@ -82,6 +83,13 @@ void _syncTaskbarProgress(PlatformService service, TimerState state) {
       service.updateTaskbarProgress(
         progress: progress,
         isPaused: state.status == TimerStatus.breakPaused,
+      );
+    case TimerStatus.rampUp:
+      final total = state.rampUpSeconds;
+      final progress = total > 0 ? state.remainingSeconds / total : 0.0;
+      service.updateTaskbarProgress(
+        progress: progress,
+        isPaused: false,
       );
   }
 }

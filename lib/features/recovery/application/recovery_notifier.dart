@@ -1,14 +1,14 @@
 import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import 'package:pulse/core/domain/entitlement/feature_flag.dart';
-import 'package:pulse/core/providers/biometric_bridge_providers.dart';
-import 'package:pulse/core/providers/entitlement_providers.dart';
-import 'package:pulse/core/providers/recovery_bridge_providers.dart';
-import 'package:pulse/features/recovery/domain/entities/biometric_snapshot.dart';
-import 'package:pulse/features/recovery/domain/entities/recovery_protocol.dart';
-import 'package:pulse/features/recovery/domain/logic/recovery_selector.dart';
-import 'package:pulse/features/recovery/application/recovery_providers.dart';
+import 'package:asyndence/core/domain/entitlement/feature_flag.dart';
+import 'package:asyndence/core/providers/biometric_bridge_providers.dart';
+import 'package:asyndence/core/providers/entitlement_providers.dart';
+import 'package:asyndence/core/providers/recovery_bridge_providers.dart';
+import 'package:asyndence/features/recovery/domain/entities/biometric_snapshot.dart';
+import 'package:asyndence/features/recovery/domain/entities/recovery_protocol.dart';
+import 'package:asyndence/features/recovery/domain/logic/recovery_selector.dart';
+import 'package:asyndence/features/recovery/application/recovery_providers.dart';
 
 part 'recovery_notifier.g.dart';
 
@@ -32,8 +32,7 @@ class RecoveryNotifier extends _$RecoveryNotifier {
   }
 
   Future<void> _computeRecovery() async {
-    final canUseAi =
-        ref.read(canAccessProvider(FeatureFlag.aiRecovery));
+    final canUseAi = ref.read(canAccessProvider(FeatureFlag.aiRecovery));
     final snapshot = ref.read(currentBiometricSnapshotProvider);
     final todayCount = ref.read(todaySessionCountProvider);
     final now = DateTime.now();
