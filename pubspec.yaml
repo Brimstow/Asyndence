@@ -51,7 +51,7 @@ dependencies:
   fl_chart: ^1.2.0
 
   # BLE (cross-platform; flutter_blue_plus_winrt auto-resolves on Windows)
-  flutter_blue_plus: ^1.32.0
+  flutter_blue_plus: ^2.2.1
 
   # Mobile-only — guarded at import site, no-op on desktop
   # Import ONLY behind Platform.isAndroid || Platform.isIOS checks
