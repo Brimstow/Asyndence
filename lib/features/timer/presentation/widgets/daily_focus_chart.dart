@@ -1,9 +1,9 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 
-import 'package:pulse/core/theme/app_colors.dart';
-import 'package:pulse/core/theme/app_typography.dart';
-import 'package:pulse/features/timer/application/session_stats_providers.dart';
+import 'package:asyndence/core/theme/app_colors.dart';
+import 'package:asyndence/core/theme/app_typography.dart';
+import 'package:asyndence/features/timer/application/session_stats_providers.dart';
 
 /// Bar chart showing daily focus minutes for the last 14 days.
 class DailyFocusChart extends StatelessWidget {

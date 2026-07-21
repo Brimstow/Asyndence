@@ -2,7 +2,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
-import 'package:pulse/core/platform/icon_render_spec.dart';
+import 'package:asyndence/core/platform/icon_render_spec.dart';
 
 /// Icon dimensions in pixels. 32x32 is the standard Windows taskbar icon size.
 const int kIconSize = 32;

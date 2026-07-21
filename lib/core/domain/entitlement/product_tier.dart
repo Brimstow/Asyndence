@@ -1,4 +1,4 @@
-/// Product tiers for PULSE monetization.
+/// Product tiers for Asyndence monetization.
 ///
 /// Hierarchy: bio includes pro includes free.
 /// Checking [includes] ensures higher tiers unlock lower-tier features.

@@ -1,0 +1,14 @@
+# PR-tier test runner config.
+#
+# Per .agents/ci-cd.md: integration tests run in the staging pipeline,
+# not on the PR-quality gate. They depend on a live InsForge backend
+# (e.g. test/integration/rls_isolation_test.dart hits a deployed instance
+# and is subject to remote auth policy changes).
+#
+# PR-tier callers should run:
+#   flutter test --coverage --exclude-tags integration
+#
+# Staging callers run integration tests with:
+#   flutter test --tags integration
+tags:
+  integration:

@@ -5,12 +5,12 @@ import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:pulse/features/timer/application/timer_notifier.dart';
-import 'package:pulse/features/timer/application/timer_session_providers.dart';
-import 'package:pulse/features/timer/domain/entities/timer_session.dart';
-import 'package:pulse/features/timer/domain/enums/session_outcome.dart';
-import 'package:pulse/features/timer/domain/enums/timer_status.dart';
-import 'package:pulse/features/timer/domain/repositories/timer_session_repository.dart';
+import 'package:asyndence/features/timer/application/timer_notifier.dart';
+import 'package:asyndence/features/timer/application/timer_session_providers.dart';
+import 'package:asyndence/features/timer/domain/entities/timer_session.dart';
+import 'package:asyndence/features/timer/domain/enums/session_outcome.dart';
+import 'package:asyndence/features/timer/domain/enums/timer_status.dart';
+import 'package:asyndence/features/timer/domain/repositories/timer_session_repository.dart';
 
 class MockTimerSessionRepository extends Mock
     implements TimerSessionRepository {}

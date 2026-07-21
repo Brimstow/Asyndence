@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:pulse/features/timer/domain/entities/timer_session.dart';
-import 'package:pulse/features/timer/domain/enums/session_outcome.dart';
-import 'package:pulse/features/timer/presentation/widgets/session_card.dart';
+import 'package:asyndence/features/timer/domain/entities/timer_session.dart';
+import 'package:asyndence/features/timer/domain/enums/session_outcome.dart';
+import 'package:asyndence/features/timer/presentation/widgets/session_card.dart';
 
 void main() {
   final now = DateTime(2025, 5, 1, 14, 30);

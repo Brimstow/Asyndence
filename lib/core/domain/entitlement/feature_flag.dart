@@ -1,4 +1,4 @@
-import 'package:pulse/core/domain/entitlement/product_tier.dart';
+import 'package:asyndence/core/domain/entitlement/product_tier.dart';
 
 /// All gated features mapped to the minimum tier required.
 enum FeatureFlag {

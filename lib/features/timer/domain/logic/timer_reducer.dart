@@ -1,8 +1,9 @@
-import 'package:pulse/features/timer/domain/entities/timer_state.dart';
-import 'package:pulse/features/timer/domain/enums/break_mode.dart';
-import 'package:pulse/features/timer/domain/enums/break_phase.dart';
-import 'package:pulse/features/timer/domain/enums/timer_event.dart';
-import 'package:pulse/features/timer/domain/enums/timer_status.dart';
+import 'package:asyndence/core/constants/timer_defaults.dart';
+import 'package:asyndence/features/timer/domain/entities/timer_state.dart';
+import 'package:asyndence/features/timer/domain/enums/break_mode.dart';
+import 'package:asyndence/features/timer/domain/enums/break_phase.dart';
+import 'package:asyndence/features/timer/domain/enums/timer_event.dart';
+import 'package:asyndence/features/timer/domain/enums/timer_status.dart';
 
 /// Pure state machine: (TimerState, TimerEvent) -> TimerState.
 ///
@@ -198,11 +199,13 @@ TimerState _transitionToFocus(TimerState state) => state.copyWith(
       completedSessions: state.completedSessions + 1,
     );
 
-/// Nuclear reset: back to idle, sessions zeroed.
+/// Nuclear reset: back to idle, sessions zeroed, phase durations restored.
 TimerState _resetToIdle(TimerState state) => state.copyWith(
       status: TimerStatus.idle,
       remainingSeconds: state.focusDurationSeconds,
       completedSessions: 0,
       breakPhase: null,
       statusBeforePause: null,
+      windDownSeconds: TimerDefaults.windDownSeconds,
+      rampUpSeconds: TimerDefaults.rampUpSeconds,
     );

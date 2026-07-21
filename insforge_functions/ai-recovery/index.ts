@@ -28,7 +28,7 @@ interface RecoveryResponse {
   adaptiveBreakMultiplier: number; // 1.0 = no change, 1.5 = extend 50%, 0.75 = shorten
 }
 
-const SYSTEM_PROMPT = `You are a recovery science advisor for an ultradian focus timer app called PULSE. Your job is to analyze a user's biometric data and session context to recommend the optimal recovery protocol for their break period.
+const SYSTEM_PROMPT = `You are a recovery science advisor for an ultradian focus timer app called Asyndence. Your job is to analyze a user's biometric data and session context to recommend the optimal recovery protocol for their break period.
 
 You must respond with ONLY a valid JSON object (no markdown, no explanation) matching this exact schema:
 {

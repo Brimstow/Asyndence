@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:pulse/core/domain/enums/breathing_pattern_type.dart';
-import 'package:pulse/features/recovery/domain/entities/biometric_snapshot.dart';
-import 'package:pulse/features/recovery/domain/entities/recovery_protocol.dart';
-import 'package:pulse/features/recovery/domain/enums/recovery_type.dart';
+import 'package:asyndence/core/domain/enums/breathing_pattern_type.dart';
+import 'package:asyndence/features/recovery/domain/entities/biometric_snapshot.dart';
+import 'package:asyndence/features/recovery/domain/entities/recovery_protocol.dart';
+import 'package:asyndence/features/recovery/domain/enums/recovery_type.dart';
 
 void main() {
   group('RecoveryProtocol', () {

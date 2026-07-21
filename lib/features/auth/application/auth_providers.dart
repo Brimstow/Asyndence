@@ -1,13 +1,13 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import 'package:pulse/core/data/insforge/desktop_oauth_handler.dart';
-import 'package:pulse/core/data/insforge/insforge_client.dart';
-import 'package:pulse/core/data/insforge/insforge_config.dart';
-import 'package:pulse/core/data/insforge/token_storage.dart';
-import 'package:pulse/features/auth/application/auth_notifier.dart';
-import 'package:pulse/features/auth/data/insforge_auth_repository.dart';
-import 'package:pulse/features/auth/domain/entities/auth_user.dart';
-import 'package:pulse/features/auth/domain/repositories/auth_repository.dart';
+import 'package:asyndence/core/data/insforge/desktop_oauth_handler.dart';
+import 'package:asyndence/core/data/insforge/insforge_client.dart';
+import 'package:asyndence/core/data/insforge/insforge_config.dart';
+import 'package:asyndence/core/data/insforge/token_storage.dart';
+import 'package:asyndence/features/auth/application/auth_notifier.dart';
+import 'package:asyndence/features/auth/data/insforge_auth_repository.dart';
+import 'package:asyndence/features/auth/domain/entities/auth_user.dart';
+import 'package:asyndence/features/auth/domain/repositories/auth_repository.dart';
 
 part 'auth_providers.g.dart';
 

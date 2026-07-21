@@ -1,5 +1,5 @@
 -- ============================================================
--- PULSE: Ultradian Focus Timer — Initial Schema
+-- Asyndence: Ultradian Focus Timer — Initial Schema
 -- Migration: 20260503192235_create-pulse-tables
 -- ============================================================
 

@@ -1,6 +1,6 @@
-import 'package:pulse/features/breathing/domain/entities/breathing_pattern.dart';
-import 'package:pulse/features/breathing/domain/entities/breathing_state.dart';
-import 'package:pulse/features/breathing/domain/enums/breathing_pattern_type.dart';
+import 'package:asyndence/features/breathing/domain/entities/breathing_pattern.dart';
+import 'package:asyndence/features/breathing/domain/entities/breathing_state.dart';
+import 'package:asyndence/features/breathing/domain/enums/breathing_pattern_type.dart';
 
 /// Macro-phases within a single WHM round.
 enum WhmRoundPhase { powerBreathing, retention, recoveryInhale, recoveryHold }

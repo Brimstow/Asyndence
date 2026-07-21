@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fl_chart/fl_chart.dart';
-import 'package:pulse/features/biometric/domain/entities/hrv_reading.dart';
-import 'package:pulse/features/biometric/domain/value_objects/hrv_metrics.dart';
-import 'package:pulse/features/biometric/presentation/widgets/hrv_chart.dart';
+import 'package:asyndence/features/biometric/domain/entities/hrv_reading.dart';
+import 'package:asyndence/features/biometric/domain/value_objects/hrv_metrics.dart';
+import 'package:asyndence/features/biometric/presentation/widgets/hrv_chart.dart';
 
 void main() {
   group('HrvChart', () {

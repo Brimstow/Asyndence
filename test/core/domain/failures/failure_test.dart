@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pulse/core/domain/failures/failure.dart';
+import 'package:asyndence/core/domain/failures/failure.dart';
 
 void main() {
   group('NetworkFailure', () {

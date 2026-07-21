@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import 'package:pulse/core/theme/app_colors.dart';
-import 'package:pulse/core/theme/app_typography.dart';
-import 'package:pulse/features/timer/domain/entities/timer_session.dart';
-import 'package:pulse/features/timer/domain/enums/session_outcome.dart';
+import 'package:asyndence/core/theme/app_colors.dart';
+import 'package:asyndence/core/theme/app_typography.dart';
+import 'package:asyndence/features/timer/domain/entities/timer_session.dart';
+import 'package:asyndence/features/timer/domain/enums/session_outcome.dart';
 
 /// Displays a single timer session as a card.
 ///

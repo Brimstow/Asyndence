@@ -1,7 +1,7 @@
 import 'package:hive_ce/hive.dart';
-import 'package:pulse/features/biometric/domain/entities/biometric_session.dart';
-import 'package:pulse/features/biometric/domain/enums/intensity_level.dart';
-import 'package:pulse/features/biometric/domain/value_objects/hrv_metrics.dart';
+import 'package:asyndence/features/biometric/domain/entities/biometric_session.dart';
+import 'package:asyndence/features/biometric/domain/enums/intensity_level.dart';
+import 'package:asyndence/features/biometric/domain/value_objects/hrv_metrics.dart';
 
 part 'biometric_session_model.g.dart';
 

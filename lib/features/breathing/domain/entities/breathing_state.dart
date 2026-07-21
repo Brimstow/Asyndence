@@ -1,8 +1,8 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-import 'package:pulse/features/breathing/domain/entities/breathing_pattern.dart';
-import 'package:pulse/features/breathing/domain/entities/breathing_phase.dart';
-import 'package:pulse/features/breathing/domain/enums/breathing_status.dart';
+import 'package:asyndence/features/breathing/domain/entities/breathing_pattern.dart';
+import 'package:asyndence/features/breathing/domain/entities/breathing_phase.dart';
+import 'package:asyndence/features/breathing/domain/enums/breathing_status.dart';
 
 part 'breathing_state.freezed.dart';
 

@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:pulse/core/theme/app_colors.dart';
-import 'package:pulse/core/theme/app_typography.dart';
-import 'package:pulse/features/breathing/application/breathing_notifier.dart';
-import 'package:pulse/features/breathing/presentation/widgets/breathing_circle.dart';
-import 'package:pulse/features/timer/application/timer_notifier.dart';
-import 'package:pulse/features/timer/domain/enums/break_phase.dart';
-import 'package:pulse/features/timer/domain/enums/timer_status.dart';
+import 'package:asyndence/core/providers/breathing_exports.dart';
+import 'package:asyndence/core/theme/app_colors.dart';
+import 'package:asyndence/core/theme/app_typography.dart';
+import 'package:asyndence/features/timer/application/timer_notifier.dart';
+import 'package:asyndence/features/timer/domain/enums/break_phase.dart';
+import 'package:asyndence/features/timer/domain/enums/timer_status.dart';
 
 /// Overlay that shows the breathing circle inline on the timer page
 /// during the structured breathing phase of a break.

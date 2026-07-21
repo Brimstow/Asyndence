@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import 'package:pulse/core/constants/timer_defaults.dart';
-import 'package:pulse/core/theme/app_colors.dart';
-import 'package:pulse/core/theme/app_typography.dart';
+import 'package:asyndence/core/constants/timer_defaults.dart';
+import 'package:asyndence/core/theme/app_colors.dart';
+import 'package:asyndence/core/theme/app_typography.dart';
 
 /// Slider-based duration picker constrained to [TimerDefaults] bounds.
 ///

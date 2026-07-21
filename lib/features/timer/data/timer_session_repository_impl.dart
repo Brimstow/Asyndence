@@ -1,11 +1,11 @@
 import 'package:flutter/foundation.dart';
 import 'package:fpdart/fpdart.dart';
 
-import 'package:pulse/core/data/sync/outbox.dart';
-import 'package:pulse/core/domain/failures/failure.dart';
-import 'package:pulse/features/timer/data/datasources/local_timer_session_datasource.dart';
-import 'package:pulse/features/timer/domain/entities/timer_session.dart';
-import 'package:pulse/features/timer/domain/repositories/timer_session_repository.dart';
+import 'package:asyndence/core/data/sync/outbox.dart';
+import 'package:asyndence/core/domain/failures/failure.dart';
+import 'package:asyndence/features/timer/data/datasources/local_timer_session_datasource.dart';
+import 'package:asyndence/features/timer/domain/entities/timer_session.dart';
+import 'package:asyndence/features/timer/domain/repositories/timer_session_repository.dart';
 
 /// Hive-backed implementation of [TimerSessionRepository].
 ///

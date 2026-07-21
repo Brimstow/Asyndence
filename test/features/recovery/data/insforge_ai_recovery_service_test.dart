@@ -5,12 +5,12 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:mocktail/mocktail.dart';
 
-import 'package:pulse/core/data/insforge/insforge_config.dart';
-import 'package:pulse/core/data/insforge/token_storage.dart';
-import 'package:pulse/core/domain/failures/failure.dart';
-import 'package:pulse/features/recovery/data/insforge_ai_recovery_service.dart';
-import 'package:pulse/features/recovery/domain/entities/biometric_snapshot.dart';
-import 'package:pulse/features/recovery/domain/enums/recovery_type.dart';
+import 'package:asyndence/core/data/insforge/insforge_config.dart';
+import 'package:asyndence/core/data/insforge/token_storage.dart';
+import 'package:asyndence/core/domain/failures/failure.dart';
+import 'package:asyndence/features/recovery/data/insforge_ai_recovery_service.dart';
+import 'package:asyndence/features/recovery/domain/entities/biometric_snapshot.dart';
+import 'package:asyndence/features/recovery/domain/enums/recovery_type.dart';
 
 class MockTokenStorage extends Mock implements TokenStorage {}
 

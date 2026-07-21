@@ -1,13 +1,13 @@
 import 'dart:async';
 
-import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:pulse/core/data/sync/outbox.dart';
-import 'package:pulse/core/data/sync/sync_engine.dart';
-import 'package:pulse/core/data/sync/sync_status.dart';
-import 'package:pulse/core/providers/auth_exports.dart';
+import 'package:asyndence/core/data/sync/outbox.dart';
+import 'package:asyndence/core/data/sync/sync_engine.dart';
+import 'package:asyndence/core/data/sync/sync_status.dart';
+import 'package:asyndence/core/providers/auth_exports.dart';
+import 'package:asyndence/core/providers/connectivity_provider.dart';
 
 /// The outbox instance — must be overridden in ProviderScope (main.dart).
 final outboxProvider = Provider<Outbox>(
@@ -58,7 +58,7 @@ class SyncManager {
 
   final Ref ref;
   Timer? _periodicTimer;
-  StreamSubscription<List<ConnectivityResult>>? _connectivitySub;
+  ProviderSubscription<AsyncValue<bool>>? _connectivitySub;
   bool _started = false;
 
   /// Start the sync manager (called once after auth + engine init).
@@ -75,13 +75,20 @@ class SyncManager {
       (_) => _triggerSync(),
     );
 
-    // Sync on connectivity change
-    _connectivitySub = Connectivity().onConnectivityChanged.listen((results) {
-      final hasConnection = results.any((r) => r != ConnectivityResult.none);
-      if (hasConnection) {
-        _triggerSync();
-      }
-    });
+    // Sync when connectivity transitions to online. Uses the shared
+    // `connectivityStreamProvider` so voice + sync observe the same
+    // "is online" signal (DRY — one source of truth, see
+    // `docs/specs/voice-offline-strategy.md` § 4.2).
+    _connectivitySub = ref.listen<AsyncValue<bool>>(
+      connectivityStreamProvider,
+      (previous, next) {
+        final wasOnline = previous?.valueOrNull ?? false;
+        final isOnline = next.valueOrNull ?? false;
+        if (!wasOnline && isOnline) {
+          _triggerSync();
+        }
+      },
+    );
   }
 
   /// Trigger a sync cycle if authenticated.
@@ -108,7 +115,7 @@ class SyncManager {
 
   void dispose() {
     _periodicTimer?.cancel();
-    _connectivitySub?.cancel();
+    _connectivitySub?.close();
     _started = false;
   }
 }

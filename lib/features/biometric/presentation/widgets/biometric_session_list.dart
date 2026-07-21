@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:pulse/features/biometric/application/biometric_providers.dart';
-import 'package:pulse/features/biometric/presentation/widgets/biometric_session_card.dart';
+import 'package:asyndence/features/biometric/application/biometric_providers.dart';
+import 'package:asyndence/features/biometric/presentation/widgets/biometric_session_card.dart';
 
 /// List of recent biometric sessions.
 ///

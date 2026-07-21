@@ -1,6 +1,6 @@
-import 'package:pulse/core/domain/failures/failure.dart';
-import 'package:pulse/core/utils/either.dart';
-import 'package:pulse/features/timer/domain/entities/timer_session.dart';
+import 'package:asyndence/core/domain/failures/failure.dart';
+import 'package:asyndence/core/utils/either.dart';
+import 'package:asyndence/features/timer/domain/entities/timer_session.dart';
 
 /// Contract for persisting timer session records.
 ///

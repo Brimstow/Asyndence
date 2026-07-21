@@ -1,5 +1,5 @@
-import 'package:pulse/core/platform/platform_service.dart';
-import 'package:pulse/features/timer/domain/enums/timer_status.dart';
+import 'package:asyndence/core/platform/platform_service.dart';
+import 'package:asyndence/features/timer/domain/enums/timer_status.dart';
 
 /// Builds context-sensitive tray menu items based on current timer status.
 ///

@@ -1,6 +1,6 @@
-import 'package:pulse/core/theme/app_colors.dart';
-import 'package:pulse/features/timer/domain/entities/timer_state.dart';
-import 'package:pulse/features/timer/domain/enums/timer_status.dart';
+import 'package:asyndence/core/theme/app_colors.dart';
+import 'package:asyndence/features/timer/domain/entities/timer_state.dart';
+import 'package:asyndence/features/timer/domain/enums/timer_status.dart';
 
 /// Describes what to render in the dynamic taskbar/dock icon.
 ///

@@ -1,4 +1,5 @@
-// Generates audio cue WAV files for PULSE breathing exercises.
+// ignore_for_file: avoid_print
+// Generates audio cue WAV files for Asyndence breathing exercises.
 // Run: dart run tools/generate_audio_cues.dart
 import 'dart:io';
 import 'dart:math';
@@ -71,8 +72,6 @@ void _generateTone({
   const sampleRate = 22050;
   final numSamples = (sampleRate * durationMs / 1000).round();
   final samples = <int>[];
-
-  final random = Random(42); // deterministic for consistency
 
   for (var i = 0; i < numSamples; i++) {
     final t = i / sampleRate;

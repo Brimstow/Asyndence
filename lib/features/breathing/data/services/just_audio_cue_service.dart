@@ -1,8 +1,14 @@
+// `StreamAudioSource`/`StreamAudioResponse` are flagged experimental upstream
+// (just_audio). They are stable in practice and used only by the dormant
+// just_audio cue path on desktop (SoLoud is the active cue path). Suppress
+// until upstream promotes them out of @experimental.
+// ignore_for_file: experimental_member_use
+
 import 'package:flutter/foundation.dart';
 import 'package:just_audio/just_audio.dart';
 
-import 'package:pulse/features/breathing/data/services/audio_cue_service.dart';
-import 'package:pulse/features/breathing/domain/enums/breathing_status.dart';
+import 'package:asyndence/features/breathing/data/services/audio_cue_service.dart';
+import 'package:asyndence/features/breathing/domain/enums/breathing_status.dart';
 
 /// [AudioCueService] implementation backed by `just_audio`.
 ///

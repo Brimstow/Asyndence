@@ -12,7 +12,14 @@ abstract class BleAdapter {
   Stream<BluetoothAdapterState> get adapterState;
 
   /// Set the library log level.
-  void setLogLevel(LogLevel level);
+  ///
+  /// Returns a `Future<void>` because the underlying
+  /// `FlutterBluePlus.setLogLevel` is async — it awaits a platform
+  /// channel call internally. Treating it as sync allows thrown
+  /// `UnsupportedError`s on platforms without a BLE implementation
+  /// (Windows, Linux, Web) to escape any synchronous try/catch as an
+  /// unhandled async error. Always `await` this call inside a try block.
+  Future<void> setLogLevel(LogLevel level);
 }
 
 /// Production implementation delegating to [FlutterBluePlus] statics.
@@ -25,5 +32,6 @@ class FlutterBluePlusBleAdapter implements BleAdapter {
       FlutterBluePlus.adapterState;
 
   @override
-  void setLogLevel(LogLevel level) => FlutterBluePlus.setLogLevel(level);
+  Future<void> setLogLevel(LogLevel level) =>
+      FlutterBluePlus.setLogLevel(level);
 }

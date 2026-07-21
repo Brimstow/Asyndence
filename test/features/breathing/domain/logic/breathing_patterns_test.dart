@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:pulse/features/breathing/domain/enums/breathing_pattern_type.dart';
-import 'package:pulse/features/breathing/domain/enums/breathing_phase_type.dart';
-import 'package:pulse/features/breathing/domain/logic/breathing_patterns.dart';
+import 'package:asyndence/features/breathing/domain/enums/breathing_pattern_type.dart';
+import 'package:asyndence/features/breathing/domain/enums/breathing_phase_type.dart';
+import 'package:asyndence/features/breathing/domain/logic/breathing_patterns.dart';
 
 void main() {
   group('boxBreathing', () {

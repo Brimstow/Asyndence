@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:hive_ce/hive.dart';
 import 'package:uuid/uuid.dart';
 
-import 'package:pulse/core/data/sync/sync_record.dart';
+import 'package:asyndence/core/data/sync/sync_record.dart';
 
 /// Persistent queue for records pending upload to the server.
 ///

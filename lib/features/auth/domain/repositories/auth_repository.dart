@@ -1,7 +1,7 @@
 import 'package:fpdart/fpdart.dart';
 
-import 'package:pulse/core/domain/failures/failure.dart';
-import 'package:pulse/features/auth/domain/entities/auth_user.dart';
+import 'package:asyndence/core/domain/failures/failure.dart';
+import 'package:asyndence/features/auth/domain/entities/auth_user.dart';
 
 /// Contract for authentication operations.
 ///

@@ -127,3 +127,48 @@ class SyncFailure extends Failure {
   @override
   String toString() => 'SyncFailure($message, table: $tableName)';
 }
+
+/// Failure to load a bundled audio asset (missing, decode error, etc.).
+class AssetLoadFailure extends Failure {
+  const AssetLoadFailure({required this.assetPath, this.detail});
+
+  final String assetPath;
+  final String? detail;
+
+  @override
+  String get userMessage =>
+      'A sound file could not be loaded. The session will continue without it.';
+
+  @override
+  String toString() => 'AssetLoadFailure($assetPath, detail: $detail)';
+}
+
+/// Failure to play / pause / resume an audio handle on a live engine.
+class AudioPlaybackFailure extends Failure {
+  const AudioPlaybackFailure({required this.operation, this.detail});
+
+  final String operation;
+  final String? detail;
+
+  @override
+  String get userMessage =>
+      'Audio playback hit a snag. The rest of the session is unaffected.';
+
+  @override
+  String toString() => 'AudioPlaybackFailure($operation, detail: $detail)';
+}
+
+/// Failure to initialise / deinitialise the underlying audio engine.
+class AudioEngineFailure extends Failure {
+  const AudioEngineFailure({required this.operation, this.detail});
+
+  final String operation;
+  final String? detail;
+
+  @override
+  String get userMessage =>
+      'Audio is unavailable on this device. Voice and ambient sound are off.';
+
+  @override
+  String toString() => 'AudioEngineFailure($operation, detail: $detail)';
+}

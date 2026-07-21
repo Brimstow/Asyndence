@@ -1,6 +1,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import 'package:pulse/core/domain/failures/failure.dart';
+import 'package:asyndence/core/domain/failures/failure.dart';
 
 part 'error_notifier.g.dart';
 

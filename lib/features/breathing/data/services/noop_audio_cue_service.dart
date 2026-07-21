@@ -1,7 +1,7 @@
 import 'dart:typed_data';
 
-import 'package:pulse/features/breathing/data/services/audio_cue_service.dart';
-import 'package:pulse/features/breathing/domain/enums/breathing_status.dart';
+import 'package:asyndence/features/breathing/data/services/audio_cue_service.dart';
+import 'package:asyndence/features/breathing/domain/enums/breathing_status.dart';
 
 /// No-op [AudioCueService] for tests and environments without audio.
 class NoopAudioCueService implements AudioCueService {

@@ -6,12 +6,12 @@ import 'package:hive_ce/hive.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:pulse/core/data/insforge/insforge_client.dart';
-import 'package:pulse/core/data/sync/outbox.dart';
-import 'package:pulse/core/data/sync/sync_engine.dart';
-import 'package:pulse/core/data/sync/sync_record.dart';
-import 'package:pulse/core/data/sync/sync_status.dart';
-import 'package:pulse/core/domain/failures/failure.dart';
+import 'package:asyndence/core/data/insforge/insforge_client.dart';
+import 'package:asyndence/core/data/sync/outbox.dart';
+import 'package:asyndence/core/data/sync/sync_engine.dart';
+import 'package:asyndence/core/data/sync/sync_record.dart';
+import 'package:asyndence/core/data/sync/sync_status.dart';
+import 'package:asyndence/core/domain/failures/failure.dart';
 
 class MockInsForgeClient extends Mock implements InsForgeClient {}
 

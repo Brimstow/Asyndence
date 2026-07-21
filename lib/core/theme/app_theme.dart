@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import 'package:pulse/core/theme/app_colors.dart';
-import 'package:pulse/core/theme/app_typography.dart';
+import 'package:asyndence/core/theme/app_colors.dart';
+import 'package:asyndence/core/theme/app_typography.dart';
 
-/// Theme factory for PULSE.
+/// Theme factory for Asyndence.
 ///
 /// Dark theme is primary — optimized for long focus sessions.
 abstract final class AppTheme {

@@ -9,8 +9,9 @@
 </p>
 
 <p align="center">
-  <!-- TODO: Add badges here once CI is wired up -->
-  <span>Build: TBD</span> · <span>Coverage: TBD</span> · <span>Platforms: Windows · macOS · Linux</span>
+  <a href="https://github.com/Brimstow/Asyndence/actions/workflows/ci.yml"><img src="https://github.com/Brimstow/Asyndence/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
+  <img src="https://img.shields.io/badge/platforms-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-blueviolet" alt="Platforms">
 </p>
 
 ---
@@ -70,9 +71,24 @@ The app is structured around three tiers so the core experience stays free while
 
 ## Screenshots
 
-<!-- TODO: Add screenshots here once UI is finalized -->
-
-> _Screenshots coming soon. Placeholders for the main timer, analytics dashboard, breathing screen, and biometric dashboard will be added here._
+<table>
+  <tr>
+    <td align="center"><img src="assets/screenshots/timer.png" alt="Timer screen" width="400"></td>
+    <td align="center"><img src="assets/screenshots/analytics.png" alt="Analytics dashboard" width="400"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Timer</b></td>
+    <td align="center"><b>Analytics</b></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="assets/screenshots/breathing.png" alt="Breathing screen" width="400"></td>
+    <td align="center"><img src="assets/screenshots/biometric.png" alt="Biometric dashboard" width="400"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Breathing</b></td>
+    <td align="center"><b>Biometric</b></td>
+  </tr>
+</table>
 
 ## Engineering highlights
 
@@ -206,9 +222,7 @@ powershell -ExecutionPolicy Bypass -File .agents/enforce.ps1
 
 ## License
 
-<!-- TODO: Choose and add a license file. Common choices: MIT, Apache-2.0, or a proprietary license. -->
-
-> _License pending. This project currently has no open-source license. Contact the maintainers if you want to use or redistribute it._
+This project is licensed under the [MIT License](LICENSE).
 
 ---
 

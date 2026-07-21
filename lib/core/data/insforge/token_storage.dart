@@ -15,8 +15,8 @@ class TokenStorage {
 
   final FlutterSecureStorage _storage;
 
-  static const _accessTokenKey = 'pulse_access_token';
-  static const _refreshTokenKey = 'pulse_refresh_token';
+  static const _accessTokenKey = 'asyndence_access_token';
+  static const _refreshTokenKey = 'asyndence_refresh_token';
 
   /// Persist both tokens after successful authentication.
   Future<void> saveTokens({

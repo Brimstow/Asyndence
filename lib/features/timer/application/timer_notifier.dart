@@ -6,21 +6,20 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:uuid/uuid.dart';
 
-import 'package:pulse/core/constants/timer_defaults.dart';
-import 'package:pulse/features/breathing/application/breathing_notifier.dart';
-import 'package:pulse/features/breathing/domain/enums/breathing_pattern_type.dart';
-import 'package:pulse/features/breathing/domain/enums/breathing_status.dart';
-import 'package:pulse/features/breathing/domain/logic/breathing_patterns.dart';
-import 'package:pulse/features/timer/application/timer_session_providers.dart';
-import 'package:pulse/features/timer/domain/entities/timer_session.dart';
-import 'package:pulse/features/timer/domain/entities/timer_state.dart';
-import 'package:pulse/features/timer/domain/enums/break_mode.dart';
-import 'package:pulse/features/timer/domain/enums/break_phase.dart';
-import 'package:pulse/features/timer/domain/enums/session_outcome.dart';
-import 'package:pulse/features/timer/domain/enums/timer_event.dart';
-import 'package:pulse/features/timer/domain/enums/timer_status.dart';
-import 'package:pulse/features/timer/domain/logic/timer_reducer.dart';
-import 'package:pulse/features/settings/application/settings_notifier.dart';
+import 'package:asyndence/core/constants/timer_defaults.dart';
+import 'package:asyndence/core/domain/entitlement/feature_flag.dart';
+import 'package:asyndence/core/providers/breathing_exports.dart';
+import 'package:asyndence/core/providers/entitlement_providers.dart';
+import 'package:asyndence/core/providers/settings_exports.dart';
+import 'package:asyndence/features/timer/application/timer_session_providers.dart';
+import 'package:asyndence/features/timer/domain/entities/timer_session.dart';
+import 'package:asyndence/features/timer/domain/entities/timer_state.dart';
+import 'package:asyndence/features/timer/domain/enums/break_mode.dart';
+import 'package:asyndence/features/timer/domain/enums/break_phase.dart';
+import 'package:asyndence/features/timer/domain/enums/session_outcome.dart';
+import 'package:asyndence/features/timer/domain/enums/timer_event.dart';
+import 'package:asyndence/features/timer/domain/enums/timer_status.dart';
+import 'package:asyndence/features/timer/domain/logic/timer_reducer.dart';
 
 part 'timer_notifier.g.dart';
 
@@ -50,6 +49,19 @@ class TimerNotifier extends _$TimerNotifier {
 
   /// Tracks the currently active session being recorded.
   String? _currentSessionId;
+
+  // -------------------------------------------------------------------------
+  // Break voice commentary state.
+  //
+  // Active timers and bookkeeping for the layered cue scheduler driven by
+  // `lib/features/breathing/domain/logic/break_commentary_scheduler.dart`.
+  // See `docs/specs/wind-down-ramp-up-voice-commentary.md` §4.8.
+  // -------------------------------------------------------------------------
+  final List<Timer> _commentaryTimers = [];
+  List<ScheduledCue> _commentaryScheduledCues = const [];
+  final Set<CommentaryLayer> _commentaryFiredLayers = {};
+  CommentaryWindow? _commentaryWindow;
+  CommentaryTone? _commentaryTone;
 
   @override
   TimerState build() {
@@ -107,8 +119,9 @@ class TimerNotifier extends _$TimerNotifier {
             settings?.breakMinutes ??
             TimerDefaults.breakDurationMinutes,
         breakMode: breakMode,
-        windDownSeconds: settings?.windDownSeconds ?? 120,
-        rampUpSeconds: settings?.rampUpSeconds ?? 60,
+        windDownSeconds:
+            settings?.windDownSeconds ?? TimerDefaults.windDownSeconds,
+        rampUpSeconds: settings?.rampUpSeconds ?? TimerDefaults.rampUpSeconds,
       );
     }
 
@@ -244,6 +257,56 @@ class TimerNotifier extends _$TimerNotifier {
     if (event == TimerEvent.reset) {
       _stopBreathing();
     }
+
+    // ------------------------------------------------------------------
+    // Break voice commentary lifecycle.
+    // ------------------------------------------------------------------
+    final wasWindDown = previousStatus == TimerStatus.windDown;
+    final isWindDown = currentStatus == TimerStatus.windDown;
+    final wasRampUp = previousStatus == TimerStatus.rampUp;
+    final isRampUp = currentStatus == TimerStatus.rampUp;
+
+    // Warm the TTS cache for break commentary the moment we enter focus.
+    // The wind-down kickoff is a cache-miss + cold-network round-trip on
+    // first run; preloading here gives the cache the entire focus block
+    // (typically 25+ minutes) to finish, so wind-down opens with audio
+    // already resident and the kickoff fires without the cold-start pause.
+    if (currentStatus == TimerStatus.focusing &&
+        previousStatus != TimerStatus.focusing) {
+      _preloadBreakCommentary();
+    }
+
+    if (isWindDown && !wasWindDown) {
+      // Resume from pause keeps the existing schedule; everything else is
+      // a fresh entry into the wind-down phase.
+      _startCommentary(
+        BreakPhase.windDown,
+        isResume: previousStatus == TimerStatus.paused,
+      );
+    } else if (!isWindDown && wasWindDown) {
+      if (currentStatus == TimerStatus.paused) {
+        _pauseCommentary();
+      } else {
+        _resetCommentary();
+      }
+    }
+
+    if (isRampUp && !wasRampUp) {
+      _startCommentary(
+        BreakPhase.rampUp,
+        isResume: previousStatus == TimerStatus.paused,
+      );
+    } else if (!isRampUp && wasRampUp) {
+      if (currentStatus == TimerStatus.paused) {
+        _pauseCommentary();
+      } else {
+        _resetCommentary();
+      }
+    }
+
+    if (event == TimerEvent.reset) {
+      _resetCommentary();
+    }
   }
 
   /// Auto-start a breathing exercise based on user settings or recovery
@@ -298,6 +361,221 @@ class TimerNotifier extends _$TimerNotifier {
     if (breathing.isActive || breathing.status == BreathingStatus.paused) {
       ref.read(breathingNotifierProvider.notifier).stop();
     }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Break voice commentary scheduling.
+  //
+  // Schedules layered Open / Settle / Hand-off cues during wind-down and
+  // Re-anchor / Re-orient / Prime cues during ramp-up. Pure scheduling logic
+  // lives in `break_commentary_scheduler.dart`; this section handles the
+  // Timer plumbing, pause/resume re-anchoring, and TTS playback.
+  // ---------------------------------------------------------------------------
+
+  /// Start (or resume) the commentary schedule for [phase].
+  ///
+  /// When [isResume] is false, computes a fresh schedule from the configured
+  /// window length and warms the TTS cache. When true, reuses the schedule
+  /// captured on the original entry and only schedules layers that have not
+  /// yet fired and whose fire-time has not already passed.
+  void _startCommentary(BreakPhase phase, {required bool isResume}) {
+    // Clear any in-flight timers from a previous (interrupted) run before we
+    // (potentially) install fresh ones.
+    for (final timer in _commentaryTimers) {
+      timer.cancel();
+    }
+    _commentaryTimers.clear();
+
+    final voiceService = ref.read(voiceGuidanceServiceProvider);
+
+    final CommentaryWindow window;
+    final CommentaryTone tone;
+
+    if (isResume) {
+      final w = _commentaryWindow;
+      final t = _commentaryTone;
+      if (w == null || t == null || _commentaryScheduledCues.isEmpty) {
+        // Nothing was scheduled before pause — nothing to resume.
+        return;
+      }
+      window = w;
+      tone = t;
+    } else {
+      final settings = ref.read(settingsNotifierProvider).valueOrNull;
+      if (settings == null) return;
+      if (!settings.breakCommentaryEnabled) return;
+
+      final canAccess = ref.read(canAccessProvider(FeatureFlag.voiceGuidance));
+      if (!canAccess) return;
+      if (voiceService == null) return;
+
+      tone = parseCommentaryTone(settings.breakCommentaryTone);
+      window = phase == BreakPhase.windDown
+          ? CommentaryWindow.windDown
+          : CommentaryWindow.rampUp;
+
+      final fullWindowSeconds = window == CommentaryWindow.windDown
+          ? state.windDownSeconds
+          : state.rampUpSeconds;
+      if (fullWindowSeconds <= 0) {
+        _resetCommentary();
+        return;
+      }
+
+      final aPhrase = phraseFor(window, tone, CommentaryLayer.a);
+      final bPhrase = phraseFor(window, tone, CommentaryLayer.b);
+      final cPhrase = phraseFor(window, tone, CommentaryLayer.c);
+      if (aPhrase == null || bPhrase == null || cPhrase == null) {
+        _resetCommentary();
+        return;
+      }
+
+      _commentaryFiredLayers.clear();
+      _commentaryWindow = window;
+      _commentaryTone = tone;
+      _commentaryScheduledCues = scheduleBreakCommentary(
+        window: window,
+        windowSeconds: fullWindowSeconds,
+        aSec: aPhrase.estimatedSeconds,
+        bSec: bPhrase.estimatedSeconds,
+        cSec: cPhrase.estimatedSeconds,
+      );
+
+      // Warm the TTS cache before the first cue fires. Fire-and-forget.
+      Future(() async {
+        try {
+          await voiceService.preloadPhrases([
+            aPhrase.text,
+            bPhrase.text,
+            cPhrase.text,
+          ]);
+        } catch (e) {
+          debugPrint('TimerNotifier: commentary preload error: $e');
+        }
+      });
+    }
+
+    if (voiceService == null) return;
+    if (_commentaryScheduledCues.isEmpty) return;
+
+    // Compute elapsed within the window so resumed schedules drop missed cues.
+    final fullWindowSeconds = window == CommentaryWindow.windDown
+        ? state.windDownSeconds
+        : state.rampUpSeconds;
+    final elapsedSeconds = fullWindowSeconds - state.remainingSeconds;
+
+    // Pure helper computes which cues still need to fire and at what delay.
+    // `delaySeconds == 0` produces a Timer that fires on the next event-loop
+    // tick — the cold-open path for Layer A when the window first opens.
+    final instructions = commentaryFireInstructions(
+      schedule: _commentaryScheduledCues,
+      elapsedSeconds: elapsedSeconds,
+      alreadyFired: _commentaryFiredLayers,
+    );
+
+    // Mark already-passed slots fired so a later resume won't re-emit them.
+    for (final cue in _commentaryScheduledCues) {
+      if (_commentaryFiredLayers.contains(cue.layer)) continue;
+      if (cue.fireAtSeconds - elapsedSeconds < 0) {
+        _commentaryFiredLayers.add(cue.layer);
+      }
+    }
+
+    for (final inst in instructions) {
+      _commentaryTimers.add(
+        Timer(Duration(seconds: inst.delaySeconds), () {
+          _fireCommentaryCue(inst.layer, voiceService, window, tone);
+        }),
+      );
+    }
+  }
+
+  /// Warm the TTS cache for every break-commentary phrase the upcoming
+  /// break will use (wind-down × A/B/C + ramp-up × A/B/C, for the selected
+  /// tone). Called on focus-phase entry so the network round-trip and
+  /// edge-function cold-start happen during focus, never during the cue
+  /// window itself. Idempotent: `preloadPhrases` skips already-cached keys.
+  ///
+  /// Provider reads are wrapped in try/catch so that a missing/unconfigured
+  /// entitlement or voice-service provider (e.g. in unit tests that only
+  /// override the timer repository) never crashes the focus dispatch path.
+  void _preloadBreakCommentary() {
+    try {
+      final settings = ref.read(settingsNotifierProvider).valueOrNull;
+      if (settings == null) return;
+      if (!settings.breakCommentaryEnabled) return;
+
+      final canAccess = ref.read(canAccessProvider(FeatureFlag.voiceGuidance));
+      if (!canAccess) return;
+
+      final voiceService = ref.read(voiceGuidanceServiceProvider);
+      if (voiceService == null) return;
+
+      final tone = parseCommentaryTone(settings.breakCommentaryTone);
+      final phrases = <String>[];
+      for (final window in CommentaryWindow.values) {
+        for (final layer in CommentaryLayer.values) {
+          final phrase = phraseFor(window, tone, layer);
+          if (phrase != null) phrases.add(phrase.text);
+        }
+      }
+      if (phrases.isEmpty) return;
+
+      Future(() async {
+        try {
+          await voiceService.preloadPhrases(phrases);
+        } catch (e) {
+          debugPrint('TimerNotifier: focus-start commentary preload error: $e');
+        }
+      });
+    } catch (e) {
+      debugPrint('TimerNotifier: commentary preload skipped: $e');
+    }
+  }
+
+  /// Cancel pending cue timers but keep the schedule and fired-layer set so
+  /// resume can pick up where we left off.
+  void _pauseCommentary() {
+    for (final timer in _commentaryTimers) {
+      timer.cancel();
+    }
+    _commentaryTimers.clear();
+  }
+
+  /// Cancel everything and clear the schedule. Called on natural phase
+  /// completion, skip, and reset.
+  void _resetCommentary() {
+    for (final timer in _commentaryTimers) {
+      timer.cancel();
+    }
+    _commentaryTimers.clear();
+    _commentaryScheduledCues = const [];
+    _commentaryFiredLayers.clear();
+    _commentaryWindow = null;
+    _commentaryTone = null;
+  }
+
+  /// Looks up the spoken text for [layer] and plays it via the existing TTS
+  /// pipeline. Failures are logged but never thrown.
+  void _fireCommentaryCue(
+    CommentaryLayer layer,
+    VoiceGuidanceService voiceService,
+    CommentaryWindow window,
+    CommentaryTone tone,
+  ) {
+    _commentaryFiredLayers.add(layer);
+    final phrase = phraseFor(window, tone, layer);
+    if (phrase == null) return;
+
+    Future(() async {
+      try {
+        final bytes = await voiceService.fetchAudio(phrase.text);
+        if (bytes == null) return;
+        await ref.read(audioCueServiceProvider).playBytes(bytes);
+      } catch (e) {
+        debugPrint('TimerNotifier: commentary cue error: $e');
+      }
+    });
   }
 
   void _startTicker() {
@@ -462,8 +740,10 @@ class TimerNotifier extends _$TimerNotifier {
         completedSessions: (map['completedSessions'] as num).toInt(),
         breakPhase: breakPhase,
         breakMode: breakMode,
-        windDownSeconds: (map['windDownSeconds'] as num?)?.toInt() ?? 120,
-        rampUpSeconds: (map['rampUpSeconds'] as num?)?.toInt() ?? 60,
+        windDownSeconds: (map['windDownSeconds'] as num?)?.toInt() ??
+            TimerDefaults.windDownSeconds,
+        rampUpSeconds: (map['rampUpSeconds'] as num?)?.toInt() ??
+            TimerDefaults.rampUpSeconds,
         statusBeforePause: beforePause,
       );
 

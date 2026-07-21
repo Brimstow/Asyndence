@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:pulse/features/biometric/application/biometric_providers.dart';
+import 'package:asyndence/features/biometric/application/biometric_providers.dart';
 
 /// Dropdown widget for selecting biometric data source.
 ///

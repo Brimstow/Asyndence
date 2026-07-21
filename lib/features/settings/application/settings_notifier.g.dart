@@ -45,7 +45,7 @@ final settingsRepositoryProvider = Provider<SettingsRepository>.internal(
 @Deprecated('Will be removed in 3.0. Use Ref instead')
 // ignore: unused_element
 typedef SettingsRepositoryRef = ProviderRef<SettingsRepository>;
-String _$settingsNotifierHash() => r'a43f2457b7003ea46cd4280ad0d65e1d17787f12';
+String _$settingsNotifierHash() => r'a22f0264ea3c5639e67d02dad5e68791c0fe5d21';
 
 /// Manages loading and saving user settings.
 ///

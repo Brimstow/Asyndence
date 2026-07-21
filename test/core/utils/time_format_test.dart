@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:pulse/core/utils/time_format.dart';
+import 'package:asyndence/core/utils/time_format.dart';
 
 void main() {
   group('formatMMSS', () {

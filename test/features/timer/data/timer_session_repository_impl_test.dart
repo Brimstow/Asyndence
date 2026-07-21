@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
-import 'package:pulse/features/timer/data/datasources/local_timer_session_datasource.dart';
-import 'package:pulse/features/timer/data/timer_session_repository_impl.dart';
-import 'package:pulse/features/timer/domain/entities/timer_session.dart';
-import 'package:pulse/features/timer/domain/enums/session_outcome.dart';
+import 'package:asyndence/features/timer/data/datasources/local_timer_session_datasource.dart';
+import 'package:asyndence/features/timer/data/timer_session_repository_impl.dart';
+import 'package:asyndence/features/timer/domain/entities/timer_session.dart';
+import 'package:asyndence/features/timer/domain/enums/session_outcome.dart';
 
 class MockLocalTimerSessionDatasource extends Mock
     implements LocalTimerSessionDatasource {}

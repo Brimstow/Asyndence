@@ -4,9 +4,9 @@ import 'package:flutter_blue_plus/flutter_blue_plus.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 
-import 'package:pulse/core/platform/ble_adapter.dart';
-import 'package:pulse/core/platform/ble_init_result.dart';
-import 'package:pulse/core/platform/ble_platform_initializer.dart';
+import 'package:asyndence/core/platform/ble_adapter.dart';
+import 'package:asyndence/core/platform/ble_init_result.dart';
+import 'package:asyndence/core/platform/ble_platform_initializer.dart';
 
 class MockBleAdapter extends Mock implements BleAdapter {}
 
@@ -27,7 +27,7 @@ void main() {
       when(() => mockAdapter.isSupported).thenAnswer((_) async => true);
       when(() => mockAdapter.adapterState)
           .thenAnswer((_) => Stream.value(BluetoothAdapterState.on));
-      when(() => mockAdapter.setLogLevel(any())).thenReturn(null);
+      when(() => mockAdapter.setLogLevel(any())).thenAnswer((_) async {});
 
       final result = await BlePlatformInitializer.initialize(mockAdapter);
 
@@ -38,7 +38,7 @@ void main() {
 
     test('returns unsupported when Bluetooth is not supported', () async {
       when(() => mockAdapter.isSupported).thenAnswer((_) async => false);
-      when(() => mockAdapter.setLogLevel(any())).thenReturn(null);
+      when(() => mockAdapter.setLogLevel(any())).thenAnswer((_) async {});
 
       final result = await BlePlatformInitializer.initialize(mockAdapter);
 
@@ -51,7 +51,7 @@ void main() {
       when(() => mockAdapter.isSupported).thenAnswer((_) async => true);
       when(() => mockAdapter.adapterState)
           .thenAnswer((_) => Stream.value(BluetoothAdapterState.off));
-      when(() => mockAdapter.setLogLevel(any())).thenReturn(null);
+      when(() => mockAdapter.setLogLevel(any())).thenAnswer((_) async {});
 
       final result = await BlePlatformInitializer.initialize(mockAdapter);
 
@@ -65,7 +65,7 @@ void main() {
       // Stream that never emits and never closes (triggers timeout)
       final controller = StreamController<BluetoothAdapterState>();
       when(() => mockAdapter.adapterState).thenAnswer((_) => controller.stream);
-      when(() => mockAdapter.setLogLevel(any())).thenReturn(null);
+      when(() => mockAdapter.setLogLevel(any())).thenAnswer((_) async {});
 
       final result = await BlePlatformInitializer.initialize(mockAdapter);
 
@@ -77,7 +77,7 @@ void main() {
       when(() => mockAdapter.isSupported).thenAnswer((_) async => true);
       when(() => mockAdapter.adapterState)
           .thenAnswer((_) => Stream.value(BluetoothAdapterState.turningOn));
-      when(() => mockAdapter.setLogLevel(any())).thenReturn(null);
+      when(() => mockAdapter.setLogLevel(any())).thenAnswer((_) async {});
 
       final result = await BlePlatformInitializer.initialize(mockAdapter);
 

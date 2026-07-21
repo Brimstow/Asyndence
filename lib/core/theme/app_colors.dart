@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Semantic color palette for PULSE.
+/// Semantic color palette for Asyndence.
 ///
 /// Named by purpose, not by hue. Focus and break phases get distinct colors.
 abstract final class AppColors {

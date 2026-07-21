@@ -2,7 +2,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:pulse/core/platform/windows_icon_ffi.dart';
+import 'package:asyndence/core/platform/windows_icon_ffi.dart';
 
 void main() {
   // Minimal valid PNG: 8-byte signature + IHDR + IEND.

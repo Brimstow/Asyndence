@@ -5,9 +5,9 @@ import 'dart:io';
 import 'package:fpdart/fpdart.dart';
 import 'package:http/http.dart' as http;
 
-import 'package:pulse/core/domain/failures/failure.dart';
-import 'package:pulse/core/data/insforge/insforge_config.dart';
-import 'package:pulse/core/data/insforge/token_storage.dart';
+import 'package:asyndence/core/domain/failures/failure.dart';
+import 'package:asyndence/core/data/insforge/insforge_config.dart';
+import 'package:asyndence/core/data/insforge/token_storage.dart';
 
 /// A thin, generic REST client for the InsForge backend.
 ///

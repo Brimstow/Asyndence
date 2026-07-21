@@ -4,15 +4,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:pulse/core/domain/entitlement/feature_flag.dart';
-import 'package:pulse/core/providers/break_prompt_providers.dart';
-import 'package:pulse/core/providers/entitlement_providers.dart';
-import 'package:pulse/core/theme/app_colors.dart';
-import 'package:pulse/core/theme/app_typography.dart';
-import 'package:pulse/core/providers/recovery_bridge_providers.dart';
-import 'package:pulse/features/settings/application/settings_notifier.dart';
-import 'package:pulse/features/timer/application/timer_notifier.dart';
-import 'package:pulse/features/timer/domain/enums/timer_status.dart';
+import 'package:asyndence/core/domain/entitlement/feature_flag.dart';
+import 'package:asyndence/core/providers/break_prompt_providers.dart';
+import 'package:asyndence/core/providers/entitlement_providers.dart';
+import 'package:asyndence/core/theme/app_colors.dart';
+import 'package:asyndence/core/theme/app_typography.dart';
+import 'package:asyndence/core/providers/recovery_bridge_providers.dart';
+import 'package:asyndence/core/providers/settings_exports.dart';
+import 'package:asyndence/features/timer/application/timer_notifier.dart';
+import 'package:asyndence/features/timer/domain/enums/timer_status.dart';
 
 /// Bottom-sheet card that prompts the user to start a breathing exercise
 /// during their break period.

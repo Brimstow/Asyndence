@@ -1,6 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-import 'package:pulse/core/constants/timer_defaults.dart';
+import 'package:asyndence/core/constants/timer_defaults.dart';
 
 part 'user_settings.freezed.dart';
 part 'user_settings.g.dart';
@@ -19,8 +19,8 @@ abstract class UserSettings with _$UserSettings {
     @Default(true) bool audioEnabled,
     @Default(true) bool visualCuesEnabled,
     @Default(0.7) double audioVolume,
-    @Default(120) int windDownSeconds,
-    @Default(60) int rampUpSeconds,
+    @Default(TimerDefaults.windDownSeconds) int windDownSeconds,
+    @Default(TimerDefaults.rampUpSeconds) int rampUpSeconds,
     String? preferredBreathingPattern,
 
     // Personal-use patterns (e.g. WHM) — hidden by default.
@@ -36,6 +36,12 @@ abstract class UserSettings with _$UserSettings {
     // Cycles are calculated: ceil(targetSeconds / cycleDurationSeconds).
     // The breathing always completes its last full cycle.
     @Default(20) int structuredBreakMinutes,
+
+    // Voice commentary spoken during wind-down and ramp-up windows.
+    // Tone: 'coach' (default) | 'calm' | 'clinical'.
+    // See docs/specs/wind-down-ramp-up-voice-commentary.md.
+    @Default(true) bool breakCommentaryEnabled,
+    @Default('coach') String breakCommentaryTone,
 
     // Sync fields — nullable so existing code using const UserSettings() works.
     String? id,

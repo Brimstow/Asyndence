@@ -4,8 +4,8 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce/hive.dart';
 
-import 'package:pulse/core/data/sync/outbox.dart';
-import 'package:pulse/core/data/sync/sync_record.dart';
+import 'package:asyndence/core/data/sync/outbox.dart';
+import 'package:asyndence/core/data/sync/sync_record.dart';
 
 void main() {
   late Box<SyncRecord> box;
