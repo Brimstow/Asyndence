@@ -74,6 +74,7 @@ app.*.map.json
 
 # InsForge & AI agent skills
 .insforge
+insforge_functions/
 .agent
 .agents
 .augment
@@ -86,3 +87,6 @@ app.*.map.json
 .roo
 .trae
 .windsurf
+
+# Jujutsu VCS
+.jj/
