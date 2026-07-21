@@ -3,7 +3,7 @@ import 'dart:typed_data';
 import 'package:tray_manager/tray_manager.dart';
 import 'package:window_manager/window_manager.dart';
 
-import 'package:pulse/core/platform/platform_service.dart';
+import 'package:asyndence/core/platform/platform_service.dart';
 
 /// Linux implementation of [PlatformService].
 ///
@@ -16,7 +16,7 @@ class LinuxPlatformService with TrayListener implements PlatformService {
   @override
   Future<void> initialize() async {
     await _trayManager.setIcon('assets/app_icon.png');
-    await _trayManager.setToolTip('PULSE');
+    await _trayManager.setToolTip('Asyndence');
     _trayManager.addListener(this);
   }
 

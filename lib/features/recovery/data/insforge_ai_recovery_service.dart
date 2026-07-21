@@ -4,14 +4,14 @@ import 'package:flutter/foundation.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:http/http.dart' as http;
 
-import 'package:pulse/core/data/insforge/insforge_config.dart';
-import 'package:pulse/core/data/insforge/token_storage.dart';
-import 'package:pulse/core/domain/enums/breathing_pattern_type.dart';
-import 'package:pulse/core/domain/failures/failure.dart';
-import 'package:pulse/features/recovery/domain/entities/biometric_snapshot.dart';
-import 'package:pulse/features/recovery/domain/entities/recovery_protocol.dart';
-import 'package:pulse/features/recovery/domain/enums/recovery_type.dart';
-import 'package:pulse/features/recovery/domain/repositories/recovery_repository.dart';
+import 'package:asyndence/core/data/insforge/insforge_config.dart';
+import 'package:asyndence/core/data/insforge/token_storage.dart';
+import 'package:asyndence/core/domain/enums/breathing_pattern_type.dart';
+import 'package:asyndence/core/domain/failures/failure.dart';
+import 'package:asyndence/features/recovery/domain/entities/biometric_snapshot.dart';
+import 'package:asyndence/features/recovery/domain/entities/recovery_protocol.dart';
+import 'package:asyndence/features/recovery/domain/enums/recovery_type.dart';
+import 'package:asyndence/features/recovery/domain/repositories/recovery_repository.dart';
 
 /// Calls the InsForge `ai-recovery` edge function to get a personalized
 /// recovery protocol based on biometric data.
@@ -46,7 +46,9 @@ class InsForgeAiRecoveryService implements RecoveryRepository {
         );
       }
 
-      final uri = Uri.parse('${_config.baseUrl}/api/functions/ai-recovery');
+      // InsForge edge functions are exposed at `/functions/<slug>`, not
+      // `/api/functions/<slug>`. The `/api/` prefix returns 404.
+      final uri = Uri.parse('${_config.baseUrl}/functions/ai-recovery');
       final request = http.Request('POST', uri)
         ..headers.addAll({
           'Content-Type': 'application/json',

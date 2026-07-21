@@ -1,7 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-import 'package:pulse/features/breathing/domain/entities/breathing_phase.dart';
-import 'package:pulse/features/breathing/domain/enums/breathing_pattern_type.dart';
+import 'package:asyndence/features/breathing/domain/entities/breathing_phase.dart';
+import 'package:asyndence/features/breathing/domain/enums/breathing_pattern_type.dart';
 
 part 'breathing_pattern.freezed.dart';
 

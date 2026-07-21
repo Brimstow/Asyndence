@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:pulse/core/theme/app_colors.dart';
-import 'package:pulse/core/theme/app_typography.dart';
-import 'package:pulse/features/timer/application/session_stats_providers.dart';
-import 'package:pulse/features/timer/presentation/widgets/daily_focus_chart.dart';
-import 'package:pulse/features/timer/presentation/widgets/summary_cards.dart';
+import 'package:asyndence/core/theme/app_colors.dart';
+import 'package:asyndence/core/theme/app_typography.dart';
+import 'package:asyndence/features/timer/application/session_stats_providers.dart';
+import 'package:asyndence/features/timer/presentation/widgets/daily_focus_chart.dart';
+import 'package:asyndence/features/timer/presentation/widgets/summary_cards.dart';
 
 /// Analytics dashboard page (Pro-gated via TierGate in router).
 class AnalyticsPage extends ConsumerWidget {

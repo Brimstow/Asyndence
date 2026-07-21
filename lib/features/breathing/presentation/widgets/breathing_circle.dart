@@ -2,8 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-import 'package:pulse/core/theme/app_colors.dart';
-import 'package:pulse/features/breathing/domain/enums/breathing_status.dart';
+import 'package:asyndence/core/theme/app_colors.dart';
+import 'package:asyndence/features/breathing/domain/enums/breathing_status.dart';
 
 /// Animated breathing circle that expands/contracts with the breathing phases.
 ///

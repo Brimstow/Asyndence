@@ -4,11 +4,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fpdart/fpdart.dart';
 import 'package:mocktail/mocktail.dart';
 
-import 'package:pulse/core/data/insforge/desktop_oauth_handler.dart';
-import 'package:pulse/core/data/insforge/insforge_client.dart';
-import 'package:pulse/core/data/insforge/token_storage.dart';
-import 'package:pulse/core/domain/failures/failure.dart';
-import 'package:pulse/features/auth/data/insforge_auth_repository.dart';
+import 'package:asyndence/core/data/insforge/desktop_oauth_handler.dart';
+import 'package:asyndence/core/data/insforge/insforge_client.dart';
+import 'package:asyndence/core/data/insforge/token_storage.dart';
+import 'package:asyndence/core/domain/failures/failure.dart';
+import 'package:asyndence/features/auth/data/insforge_auth_repository.dart';
 
 class MockInsForgeClient extends Mock implements InsForgeClient {}
 

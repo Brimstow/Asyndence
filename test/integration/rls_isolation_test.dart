@@ -28,8 +28,8 @@ void main() {
 
   // Unique emails per run to avoid 409 conflicts.
   final stamp = DateTime.now().millisecondsSinceEpoch;
-  final emailA = 'rls_test_a_$stamp@pulse-test.local';
-  final emailB = 'rls_test_b_$stamp@pulse-test.local';
+  final emailA = 'rls_test_a_$stamp@asyndence-test.local';
+  final emailB = 'rls_test_b_$stamp@asyndence-test.local';
   const password = 'TestPass123!';
 
   setUpAll(() async {

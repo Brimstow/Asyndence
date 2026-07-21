@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'package:pulse/core/theme/app_colors.dart';
-import 'package:pulse/features/timer/domain/enums/timer_status.dart';
+import 'package:asyndence/core/theme/app_colors.dart';
+import 'package:asyndence/features/timer/domain/enums/timer_status.dart';
 
 /// Context-sensitive control buttons that change based on timer status.
 ///

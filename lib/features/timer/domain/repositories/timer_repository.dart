@@ -1,5 +1,5 @@
-import 'package:pulse/core/domain/failures/failure.dart';
-import 'package:pulse/core/utils/either.dart';
+import 'package:asyndence/core/domain/failures/failure.dart';
+import 'package:asyndence/core/utils/either.dart';
 
 /// Interface for persisting timer session data.
 ///

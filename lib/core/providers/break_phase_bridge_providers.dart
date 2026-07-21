@@ -1,10 +1,10 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import 'package:pulse/features/breathing/application/breathing_notifier.dart';
-import 'package:pulse/features/breathing/domain/enums/breathing_status.dart';
-import 'package:pulse/features/timer/application/timer_notifier.dart';
-import 'package:pulse/features/timer/domain/enums/break_phase.dart';
-import 'package:pulse/features/timer/domain/enums/timer_status.dart';
+import 'package:asyndence/features/breathing/application/breathing_notifier.dart';
+import 'package:asyndence/features/breathing/domain/enums/breathing_status.dart';
+import 'package:asyndence/features/timer/application/timer_notifier.dart';
+import 'package:asyndence/features/timer/domain/enums/break_phase.dart';
+import 'package:asyndence/features/timer/domain/enums/timer_status.dart';
 
 part 'break_phase_bridge_providers.g.dart';
 

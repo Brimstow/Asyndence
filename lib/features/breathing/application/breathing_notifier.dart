@@ -3,19 +3,19 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import 'package:pulse/core/domain/entitlement/feature_flag.dart';
-import 'package:pulse/core/providers/entitlement_providers.dart';
-import 'package:pulse/features/breathing/application/audio_providers.dart';
-import 'package:pulse/features/breathing/application/voice_providers.dart';
-import 'package:pulse/features/breathing/data/services/audio_cue_service.dart';
-import 'package:pulse/features/breathing/data/voice_guidance_service.dart';
-import 'package:pulse/features/breathing/domain/entities/breathing_pattern.dart';
-import 'package:pulse/features/breathing/domain/entities/breathing_state.dart';
-import 'package:pulse/features/breathing/domain/enums/breathing_event.dart';
-import 'package:pulse/features/breathing/domain/enums/breathing_status.dart';
-import 'package:pulse/features/breathing/domain/logic/breathing_patterns.dart';
-import 'package:pulse/features/breathing/domain/logic/breathing_reducer.dart';
-import 'package:pulse/features/settings/application/settings_notifier.dart';
+import 'package:asyndence/core/domain/entitlement/feature_flag.dart';
+import 'package:asyndence/core/providers/entitlement_providers.dart';
+import 'package:asyndence/features/breathing/application/audio_providers.dart';
+import 'package:asyndence/features/breathing/application/voice_providers.dart';
+import 'package:asyndence/features/breathing/data/services/audio_cue_service.dart';
+import 'package:asyndence/features/breathing/data/voice_guidance_service.dart';
+import 'package:asyndence/features/breathing/domain/entities/breathing_pattern.dart';
+import 'package:asyndence/features/breathing/domain/entities/breathing_state.dart';
+import 'package:asyndence/features/breathing/domain/enums/breathing_event.dart';
+import 'package:asyndence/features/breathing/domain/enums/breathing_status.dart';
+import 'package:asyndence/features/breathing/domain/logic/breathing_patterns.dart';
+import 'package:asyndence/features/breathing/domain/logic/breathing_reducer.dart';
+import 'package:asyndence/core/providers/settings_exports.dart';
 
 part 'breathing_notifier.g.dart';
 

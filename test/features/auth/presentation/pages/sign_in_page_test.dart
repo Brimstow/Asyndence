@@ -5,11 +5,11 @@ import 'package:fpdart/fpdart.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 
-import 'package:pulse/core/domain/failures/failure.dart';
-import 'package:pulse/features/auth/application/auth_providers.dart';
-import 'package:pulse/features/auth/domain/entities/auth_user.dart';
-import 'package:pulse/features/auth/domain/repositories/auth_repository.dart';
-import 'package:pulse/features/auth/presentation/pages/sign_in_page.dart';
+import 'package:asyndence/core/domain/failures/failure.dart';
+import 'package:asyndence/features/auth/application/auth_providers.dart';
+import 'package:asyndence/features/auth/domain/entities/auth_user.dart';
+import 'package:asyndence/features/auth/domain/repositories/auth_repository.dart';
+import 'package:asyndence/features/auth/presentation/pages/sign_in_page.dart';
 
 class MockAuthRepository extends Mock implements AuthRepository {}
 
@@ -65,7 +65,7 @@ void main() {
       await tester.tap(find.text("Don't have an account? Create one"));
       await tester.pumpAndSettle();
 
-      expect(find.text('Create your PULSE account'), findsOneWidget);
+      expect(find.text('Create your Asyndence account'), findsOneWidget);
       expect(find.text('Create Account'), findsWidgets);
       expect(find.widgetWithText(TextFormField, 'Name'), findsOneWidget);
     });

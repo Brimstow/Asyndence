@@ -4,22 +4,24 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:pulse/core/theme/app_colors.dart';
-import 'package:pulse/core/theme/app_typography.dart';
-import 'package:pulse/features/breathing/application/breathing_notifier.dart';
-import 'package:pulse/features/breathing/application/breathing_providers.dart';
-import 'package:pulse/features/breathing/domain/entities/breathing_pattern.dart';
-import 'package:pulse/features/breathing/domain/enums/breathing_pattern_type.dart';
-import 'package:pulse/features/breathing/domain/enums/breathing_status.dart';
-import 'package:pulse/features/breathing/domain/logic/whm_helpers.dart';
-import 'package:pulse/features/breathing/presentation/widgets/breathing_circle.dart';
-import 'package:pulse/features/breathing/presentation/widgets/breathing_controls.dart';
-import 'package:pulse/features/breathing/presentation/widgets/cycle_progress_indicator.dart';
-import 'package:pulse/features/breathing/presentation/widgets/pattern_selector.dart';
-import 'package:pulse/features/breathing/presentation/widgets/phase_flash_border.dart';
-import 'package:pulse/features/breathing/presentation/widgets/technique_attribution.dart';
-import 'package:pulse/features/breathing/presentation/widgets/whm_safety_dialog.dart';
-import 'package:pulse/features/settings/application/settings_notifier.dart';
+import 'package:asyndence/core/theme/app_colors.dart';
+import 'package:asyndence/core/theme/app_typography.dart';
+import 'package:asyndence/core/providers/connectivity_provider.dart';
+import 'package:asyndence/features/ambient_sound/presentation/widgets/ambient_volume_rail.dart';
+import 'package:asyndence/features/breathing/application/breathing_notifier.dart';
+import 'package:asyndence/features/breathing/application/breathing_providers.dart';
+import 'package:asyndence/features/breathing/domain/entities/breathing_pattern.dart';
+import 'package:asyndence/features/breathing/domain/enums/breathing_pattern_type.dart';
+import 'package:asyndence/features/breathing/domain/enums/breathing_status.dart';
+import 'package:asyndence/features/breathing/domain/logic/whm_helpers.dart';
+import 'package:asyndence/features/breathing/presentation/widgets/breathing_circle.dart';
+import 'package:asyndence/features/breathing/presentation/widgets/breathing_controls.dart';
+import 'package:asyndence/features/breathing/presentation/widgets/cycle_progress_indicator.dart';
+import 'package:asyndence/features/breathing/presentation/widgets/pattern_selector.dart';
+import 'package:asyndence/features/breathing/presentation/widgets/phase_flash_border.dart';
+import 'package:asyndence/features/breathing/presentation/widgets/technique_attribution.dart';
+import 'package:asyndence/features/breathing/presentation/widgets/whm_safety_dialog.dart';
+import 'package:asyndence/core/providers/settings_exports.dart';
 
 /// Full-page breathing exercise screen.
 ///
@@ -78,12 +80,40 @@ class BreathingPage extends ConsumerWidget {
               ),
             ),
           ),
-          body: Center(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
-              child: _buildContent(
-                  context, ref, state, notifier, patterns, breakDefaultType),
-            ),
+          body: Stack(
+            children: [
+              Center(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 32,
+                    vertical: 16,
+                  ),
+                  child: _buildContent(
+                      context, ref, state, notifier, patterns, breakDefaultType),
+                ),
+              ),
+              // Ambient volume rails: voice (left) + ambient bed (right).
+              // Only shown during an active or paused breathing exercise so
+              // they don't clutter the idle pattern-selector view.
+              if (state.isActive || state.status == BreathingStatus.paused) ...[
+                const Positioned(
+                  left: 16,
+                  top: 0,
+                  bottom: 0,
+                  child: Center(
+                    child: AmbientVolumeRail(channel: AmbientChannel.voice),
+                  ),
+                ),
+                const Positioned(
+                  right: 16,
+                  top: 0,
+                  bottom: 0,
+                  child: Center(
+                    child: AmbientVolumeRail(channel: AmbientChannel.ambient),
+                  ),
+                ),
+              ],
+            ],
           ),
         ),
       ),
@@ -113,7 +143,8 @@ class BreathingPage extends ConsumerWidget {
           const SizedBox(height: 32),
           PatternSelector(
             patterns: List.from(patterns),
-            onSelect: (pattern) => _startPattern(context, pattern, notifier),
+            onSelect: (pattern) =>
+                _startPattern(context, ref, pattern, notifier),
             onSetBreakDefault: (pattern) {
               ref
                   .read(settingsNotifierProvider.notifier)
@@ -211,8 +242,15 @@ class BreathingPage extends ConsumerWidget {
   }
 
   /// Starts a breathing exercise, showing the WHM safety dialog first if needed.
+  ///
+  /// On cloud-only platforms (iOS / Android / web), warns the user via a
+  /// SnackBar when offline so they understand spoken coaching won't play
+  /// this session — only phase tones. Desktop users get Piper auto-degrade
+  /// transparently and don't need a warning. See
+  /// `docs/specs/voice-offline-strategy.md` § 4.4.
   Future<void> _startPattern(
     BuildContext context,
+    WidgetRef ref,
     BreathingPattern pattern,
     BreathingNotifier notifier,
   ) async {
@@ -224,6 +262,18 @@ class BreathingPage extends ConsumerWidget {
         if (accepted != true) return;
         await prefs.setBool(kWhmSafetyAcknowledgedKey, true);
       }
+    }
+    if (context.mounted &&
+        isCloudOnlyTtsPlatform &&
+        !ref.read(isOnlineProvider)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Offline \u2014 phase tones only. Spoken coaching needs internet.',
+          ),
+          duration: Duration(seconds: 4),
+        ),
+      );
     }
     notifier.startExercise(pattern);
   }

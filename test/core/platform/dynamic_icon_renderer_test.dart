@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:pulse/core/platform/dynamic_icon_renderer.dart';
-import 'package:pulse/core/platform/icon_render_spec.dart';
+import 'package:asyndence/core/platform/dynamic_icon_renderer.dart';
+import 'package:asyndence/core/platform/icon_render_spec.dart';
 
 void main() {
   const focusSpec = IconRenderSpec(

@@ -126,7 +126,7 @@ as TimerStatus?,
 
 
 class _$TimerStateImpl  implements _TimerState {
-  const _$TimerStateImpl({required this.status, required this.remainingSeconds, required this.focusDurationSeconds, required this.breakDurationSeconds, required this.completedSessions, this.breakPhase, this.breakMode = BreakMode.structured, this.windDownSeconds = 120, this.rampUpSeconds = 60, this.statusBeforePause});
+  const _$TimerStateImpl({required this.status, required this.remainingSeconds, required this.focusDurationSeconds, required this.breakDurationSeconds, required this.completedSessions, this.breakPhase, this.breakMode = BreakMode.structured, this.windDownSeconds = TimerDefaults.windDownSeconds, this.rampUpSeconds = TimerDefaults.rampUpSeconds, this.statusBeforePause});
 
   
 

@@ -3,7 +3,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:pulse/features/breathing/data/tts_cache.dart';
+import 'package:asyndence/features/breathing/data/tts_cache.dart';
 
 void main() {
   late TtsCache cache;

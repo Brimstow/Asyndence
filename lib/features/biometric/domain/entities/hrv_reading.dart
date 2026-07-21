@@ -1,6 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:pulse/features/biometric/domain/enums/biometric_data_source_type.dart';
-import 'package:pulse/features/biometric/domain/value_objects/hrv_metrics.dart';
+import 'package:asyndence/features/biometric/domain/enums/biometric_data_source_type.dart';
+import 'package:asyndence/features/biometric/domain/value_objects/hrv_metrics.dart';
 
 part 'hrv_reading.freezed.dart';
 part 'hrv_reading.g.dart';

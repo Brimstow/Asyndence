@@ -5,10 +5,10 @@ import 'package:fpdart/fpdart.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mocktail/mocktail.dart';
 
-import 'package:pulse/features/auth/application/auth_providers.dart';
-import 'package:pulse/features/auth/domain/entities/auth_user.dart';
-import 'package:pulse/features/auth/domain/repositories/auth_repository.dart';
-import 'package:pulse/features/auth/presentation/widgets/auth_status_chip.dart';
+import 'package:asyndence/features/auth/application/auth_providers.dart';
+import 'package:asyndence/features/auth/domain/entities/auth_user.dart';
+import 'package:asyndence/features/auth/domain/repositories/auth_repository.dart';
+import 'package:asyndence/features/auth/presentation/widgets/auth_status_chip.dart';
 
 class MockAuthRepository extends Mock implements AuthRepository {}
 

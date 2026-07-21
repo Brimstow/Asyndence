@@ -1,10 +1,9 @@
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart';
 
-import 'package:pulse/features/breathing/data/tts_cache.dart';
-import 'package:pulse/features/breathing/data/voice_guidance_service.dart';
+import 'package:asyndence/features/breathing/data/tts_cache.dart';
+import 'package:asyndence/features/breathing/data/voice_guidance_service.dart';
 
 /// Local Piper TTS client for offline voice guidance.
 ///
@@ -30,12 +29,15 @@ class PiperVoiceGuidanceService implements VoiceGuidanceService {
   final double _lengthScale;
 
   static const _timeout = Duration(seconds: 10);
+  static const _cachePrefix = 'piper:';
+
+  String _cacheKey(String text) => '$_cachePrefix$text';
 
   @override
   Future<int> preloadPhrases(List<String> phrases) async {
     var cached = 0;
     for (final phrase in phrases) {
-      if (_cache.contains(phrase)) {
+      if (_cache.contains(_cacheKey(phrase))) {
         cached++;
         continue;
       }
@@ -47,8 +49,9 @@ class PiperVoiceGuidanceService implements VoiceGuidanceService {
 
   @override
   Future<Uint8List?> fetchAudio(String text) async {
+    final key = _cacheKey(text);
     try {
-      final cached = await _cache.get(text);
+      final cached = await _cache.get(key);
       if (cached != null) {
         debugPrint('PiperVoiceGuidanceService: cache hit for "$text"');
         return cached;
@@ -66,7 +69,7 @@ class PiperVoiceGuidanceService implements VoiceGuidanceService {
         return null;
       }
 
-      final tempDir = Directory.systemTemp.createTempSync('pulse_piper_');
+      final tempDir = Directory.systemTemp.createTempSync('asyndence_piper_');
       final outputPath = '${tempDir.path}${Platform.pathSeparator}out.wav';
 
       final process = await Process.start(
@@ -112,7 +115,7 @@ class PiperVoiceGuidanceService implements VoiceGuidanceService {
         return null;
       }
 
-      await _cache.put(text, audioBytes);
+      await _cache.put(key, audioBytes);
       debugPrint(
         'PiperVoiceGuidanceService: cached ${audioBytes.length} bytes for "$text"',
       );

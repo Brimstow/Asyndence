@@ -1,5 +1,5 @@
-import 'package:pulse/core/domain/entitlement/feature_flag.dart';
-import 'package:pulse/core/domain/entitlement/product_tier.dart';
+import 'package:asyndence/core/domain/entitlement/feature_flag.dart';
+import 'package:asyndence/core/domain/entitlement/product_tier.dart';
 
 /// Abstract interface for checking the user's product tier.
 ///

@@ -5,21 +5,21 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:pulse/core/data/entitlement/local_entitlement_service.dart';
-import 'package:pulse/core/domain/entitlement/entitlement_service.dart';
-import 'package:pulse/core/domain/entitlement/feature_flag.dart';
-import 'package:pulse/core/domain/entitlement/product_tier.dart';
-import 'package:pulse/core/providers/entitlement_providers.dart';
-import 'package:pulse/features/breathing/application/audio_providers.dart';
-import 'package:pulse/features/breathing/application/breathing_notifier.dart';
-import 'package:pulse/features/breathing/application/voice_providers.dart';
-import 'package:pulse/features/breathing/data/services/audio_cue_service.dart';
-import 'package:pulse/features/breathing/data/voice_guidance_service.dart';
-import 'package:pulse/features/breathing/domain/enums/breathing_pattern_type.dart';
-import 'package:pulse/features/breathing/domain/enums/breathing_status.dart';
-import 'package:pulse/features/breathing/domain/logic/breathing_patterns.dart';
-import 'package:pulse/features/settings/application/settings_notifier.dart';
-import 'package:pulse/features/settings/domain/entities/user_settings.dart';
+import 'package:asyndence/core/data/entitlement/local_entitlement_service.dart';
+import 'package:asyndence/core/domain/entitlement/entitlement_service.dart';
+import 'package:asyndence/core/domain/entitlement/feature_flag.dart';
+import 'package:asyndence/core/domain/entitlement/product_tier.dart';
+import 'package:asyndence/core/providers/entitlement_providers.dart';
+import 'package:asyndence/features/breathing/application/audio_providers.dart';
+import 'package:asyndence/features/breathing/application/breathing_notifier.dart';
+import 'package:asyndence/features/breathing/application/voice_providers.dart';
+import 'package:asyndence/features/breathing/data/services/audio_cue_service.dart';
+import 'package:asyndence/features/breathing/data/voice_guidance_service.dart';
+import 'package:asyndence/features/breathing/domain/enums/breathing_pattern_type.dart';
+import 'package:asyndence/features/breathing/domain/enums/breathing_status.dart';
+import 'package:asyndence/features/breathing/domain/logic/breathing_patterns.dart';
+import 'package:asyndence/features/settings/application/settings_notifier.dart';
+import 'package:asyndence/features/settings/domain/entities/user_settings.dart';
 
 class MockAudioCueService extends Mock implements AudioCueService {}
 

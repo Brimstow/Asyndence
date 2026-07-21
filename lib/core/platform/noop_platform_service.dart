@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 
-import 'package:pulse/core/platform/platform_service.dart';
+import 'package:asyndence/core/platform/platform_service.dart';
 
 /// No-op implementation for non-Windows platforms and tests.
 class NoopPlatformService implements PlatformService {

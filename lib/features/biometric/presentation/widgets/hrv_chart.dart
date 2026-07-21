@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
-import 'package:pulse/features/biometric/domain/entities/hrv_reading.dart';
-import 'package:pulse/features/biometric/domain/logic/intensity_classifier.dart';
-import 'package:pulse/features/biometric/domain/enums/intensity_level.dart';
+import 'package:asyndence/features/biometric/domain/entities/hrv_reading.dart';
+import 'package:asyndence/features/biometric/domain/logic/intensity_classifier.dart';
+import 'package:asyndence/features/biometric/domain/enums/intensity_level.dart';
 
 /// Real-time HRV chart widget displaying RMSSD values over time.
 ///
@@ -64,7 +64,7 @@ class HrvChart extends StatelessWidget {
                   dotData: const FlDotData(show: false),
                   belowBarData: BarAreaData(
                     show: true,
-                    color: lineColor.withOpacity(0.1),
+                    color: lineColor.withValues(alpha: 0.1),
                   ),
                 ),
               ],
@@ -74,9 +74,9 @@ class HrvChart extends StatelessWidget {
                     showTitles: true,
                     reservedSize: 40,
                     getTitlesWidget: (value, meta) => Text(
-                        value.toInt().toString(),
-                        style: const TextStyle(fontSize: 10),
-                      ),
+                      value.toInt().toString(),
+                      style: const TextStyle(fontSize: 10),
+                    ),
                   ),
                 ),
                 bottomTitles: AxisTitles(
@@ -113,14 +113,14 @@ class HrvChart extends StatelessWidget {
                 drawVerticalLine: false,
                 horizontalInterval: 10,
                 getDrawingHorizontalLine: (value) => FlLine(
-                    color: Colors.grey.withOpacity(0.2),
-                    strokeWidth: 1,
-                  ),
+                  color: Colors.grey.withValues(alpha: 0.2),
+                  strokeWidth: 1,
+                ),
               ),
               borderData: FlBorderData(
                 show: true,
                 border: Border.all(
-                  color: Colors.grey.withOpacity(0.3),
+                  color: Colors.grey.withValues(alpha: 0.3),
                   width: 1,
                 ),
               ),
@@ -128,22 +128,22 @@ class HrvChart extends StatelessWidget {
                 enabled: true,
                 touchTooltipData: LineTouchTooltipData(
                   getTooltipItems: (touchedSpots) => touchedSpots.map((spot) {
-                      final index = spot.x.toInt();
-                      if (index < 0 || index >= displayReadings.length) {
-                        return null;
-                      }
-                      final reading = displayReadings[index];
-                      final time = reading.timestamp;
-                      return LineTooltipItem(
-                        'RMSSD: ${spot.y.toStringAsFixed(1)}ms\n'
-                        '${time.hour}:${time.minute.toString().padLeft(2, '0')}:${time.second.toString().padLeft(2, '0')}',
-                        const TextStyle(
-                          color: Colors.white,
-                          fontSize: 12,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      );
-                    }).toList(),
+                    final index = spot.x.toInt();
+                    if (index < 0 || index >= displayReadings.length) {
+                      return null;
+                    }
+                    final reading = displayReadings[index];
+                    final time = reading.timestamp;
+                    return LineTooltipItem(
+                      'RMSSD: ${spot.y.toStringAsFixed(1)}ms\n'
+                      '${time.hour}:${time.minute.toString().padLeft(2, '0')}:${time.second.toString().padLeft(2, '0')}',
+                      const TextStyle(
+                        color: Colors.white,
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    );
+                  }).toList(),
                 ),
               ),
               minY: 0,
@@ -156,10 +156,11 @@ class HrvChart extends StatelessWidget {
   }
 
   /// Convert HRV readings to FlSpot data points.
-  List<FlSpot> _convertToSpots(List<HrvReading> readings) => List.generate(readings.length, (index) {
-      final rmssd = readings[index].metrics.rmssd ?? 0.0;
-      return FlSpot(index.toDouble(), rmssd);
-    });
+  List<FlSpot> _convertToSpots(List<HrvReading> readings) =>
+      List.generate(readings.length, (index) {
+        final rmssd = readings[index].metrics.rmssd ?? 0.0;
+        return FlSpot(index.toDouble(), rmssd);
+      });
 
   /// Calculate intensity level from readings using trend analysis.
   IntensityLevel _calculateAverageIntensity(List<HrvReading> readings) {
@@ -201,4 +202,3 @@ class HrvChart extends StatelessWidget {
     return ((maxRmssd * 1.2) / 10).ceil() * 10;
   }
 }
-

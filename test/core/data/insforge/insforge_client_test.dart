@@ -6,10 +6,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:mocktail/mocktail.dart';
 
-import 'package:pulse/core/data/insforge/insforge_client.dart';
-import 'package:pulse/core/data/insforge/insforge_config.dart';
-import 'package:pulse/core/data/insforge/token_storage.dart';
-import 'package:pulse/core/domain/failures/failure.dart';
+import 'package:asyndence/core/data/insforge/insforge_client.dart';
+import 'package:asyndence/core/data/insforge/insforge_config.dart';
+import 'package:asyndence/core/data/insforge/token_storage.dart';
+import 'package:asyndence/core/domain/failures/failure.dart';
 
 class MockHttpClient extends Mock implements http.Client {}
 

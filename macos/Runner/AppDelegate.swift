@@ -14,7 +14,7 @@ class AppDelegate: FlutterAppDelegate {
   override func applicationDidFinishLaunching(_ notification: Notification) {
     let controller = mainFlutterWindow!.contentViewController as! FlutterViewController
     let channel = FlutterMethodChannel(
-      name: "com.pulse.platform/dock_icon",
+      name: "com.asyndence.platform/dock_icon",
       binaryMessenger: controller.engine.binaryMessenger
     )
     channel.setMethodCallHandler(handleDockIconCall)

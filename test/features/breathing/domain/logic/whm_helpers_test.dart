@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:pulse/features/breathing/domain/entities/breathing_state.dart';
-import 'package:pulse/features/breathing/domain/enums/breathing_event.dart';
-import 'package:pulse/features/breathing/domain/logic/breathing_patterns.dart';
-import 'package:pulse/features/breathing/domain/logic/breathing_reducer.dart';
-import 'package:pulse/features/breathing/domain/logic/whm_helpers.dart';
+import 'package:asyndence/features/breathing/domain/entities/breathing_state.dart';
+import 'package:asyndence/features/breathing/domain/enums/breathing_event.dart';
+import 'package:asyndence/features/breathing/domain/logic/breathing_patterns.dart';
+import 'package:asyndence/features/breathing/domain/logic/breathing_reducer.dart';
+import 'package:asyndence/features/breathing/domain/logic/whm_helpers.dart';
 
 void main() {
   // Small WHM pattern (3 breaths) for fast tests.

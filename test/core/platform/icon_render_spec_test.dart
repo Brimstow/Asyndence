@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:pulse/core/platform/icon_render_spec.dart';
-import 'package:pulse/core/theme/app_colors.dart';
-import 'package:pulse/features/timer/domain/entities/timer_state.dart';
-import 'package:pulse/features/timer/domain/enums/timer_status.dart';
+import 'package:asyndence/core/platform/icon_render_spec.dart';
+import 'package:asyndence/core/theme/app_colors.dart';
+import 'package:asyndence/features/timer/domain/entities/timer_state.dart';
+import 'package:asyndence/features/timer/domain/enums/timer_status.dart';
 
 void main() {
   TimerState stateWith(

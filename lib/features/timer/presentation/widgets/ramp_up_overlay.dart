@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:pulse/core/providers/app_providers.dart';
-import 'package:pulse/core/theme/app_colors.dart';
-import 'package:pulse/core/theme/app_typography.dart';
-import 'package:pulse/features/timer/application/timer_notifier.dart';
-import 'package:pulse/features/timer/domain/enums/timer_status.dart';
+import 'package:asyndence/core/providers/app_providers.dart';
+import 'package:asyndence/core/theme/app_colors.dart';
+import 'package:asyndence/core/theme/app_typography.dart';
+import 'package:asyndence/features/timer/application/timer_notifier.dart';
+import 'package:asyndence/features/timer/domain/enums/timer_status.dart';
 
 /// Overlay that renders the "Ready to focus?" card when the timer reaches
 /// [TimerStatus.completed] in free break mode (when rampUpSeconds > 0).

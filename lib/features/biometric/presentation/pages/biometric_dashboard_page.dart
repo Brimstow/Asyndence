@@ -2,18 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:pulse/core/platform/ble_init_result.dart';
-import 'package:pulse/core/platform/ble_platform_initializer.dart';
-import 'package:pulse/features/biometric/application/biometric_providers.dart';
-import 'package:pulse/features/biometric/domain/enums/connection_status.dart';
-import 'package:pulse/features/biometric/domain/logic/intensity_classifier.dart';
-import 'package:pulse/features/biometric/presentation/widgets/biometric_session_list.dart';
-import 'package:pulse/features/biometric/presentation/widgets/biometric_sync_status.dart';
-import 'package:pulse/features/biometric/presentation/widgets/data_source_selector.dart';
-import 'package:pulse/features/biometric/presentation/widgets/device_connection_button.dart';
-import 'package:pulse/features/biometric/presentation/widgets/hrv_chart.dart';
-import 'package:pulse/features/biometric/presentation/widgets/intensity_zone_card.dart';
-import 'package:pulse/features/biometric/presentation/widgets/live_hrv_display.dart';
+import 'package:asyndence/core/platform/ble_init_result.dart';
+import 'package:asyndence/core/platform/ble_platform_initializer.dart';
+import 'package:asyndence/features/biometric/application/biometric_providers.dart';
+import 'package:asyndence/features/biometric/domain/enums/connection_status.dart';
+import 'package:asyndence/features/biometric/domain/logic/intensity_classifier.dart';
+import 'package:asyndence/features/biometric/presentation/widgets/biometric_session_list.dart';
+import 'package:asyndence/features/biometric/presentation/widgets/biometric_sync_status.dart';
+import 'package:asyndence/features/biometric/presentation/widgets/data_source_selector.dart';
+import 'package:asyndence/features/biometric/presentation/widgets/device_connection_button.dart';
+import 'package:asyndence/features/biometric/presentation/widgets/hrv_chart.dart';
+import 'package:asyndence/features/biometric/presentation/widgets/intensity_zone_card.dart';
+import 'package:asyndence/features/biometric/presentation/widgets/live_hrv_display.dart';
 
 /// Biometric dashboard page for Bio-tier users.
 ///
@@ -27,58 +27,56 @@ class BiometricDashboardPage extends ConsumerWidget {
   const BiometricDashboardPage({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Biometric Dashboard'),
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back_rounded),
-          onPressed: () => context.go('/'),
+  Widget build(BuildContext context, WidgetRef ref) => Scaffold(
+        appBar: AppBar(
+          title: const Text('Biometric Dashboard'),
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back_rounded),
+            onPressed: () => context.go('/'),
+          ),
         ),
-      ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            // --- BLE Adapter Status ---
-            const _BleStatusBanner(),
-            const SizedBox(height: 16),
+        body: const SingleChildScrollView(
+          padding: EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // --- BLE Adapter Status ---
+              _BleStatusBanner(),
+              SizedBox(height: 16),
 
-            // --- Data Source Selector ---
-            const DataSourceSelector(),
-            const SizedBox(height: 16),
+              // --- Data Source Selector ---
+              DataSourceSelector(),
+              SizedBox(height: 16),
 
-            // --- Connection Controls ---
-            const DeviceConnectionButton(),
-            const SizedBox(height: 16),
+              // --- Connection Controls ---
+              DeviceConnectionButton(),
+              SizedBox(height: 16),
 
-            // --- Live HRV Chart ---
-            const _LiveHrvChartSection(),
-            const SizedBox(height: 16),
+              // --- Live HRV Chart ---
+              _LiveHrvChartSection(),
+              SizedBox(height: 16),
 
-            // --- Live Metrics ---
-            const LiveHrvDisplay(),
-            const SizedBox(height: 16),
+              // --- Live Metrics ---
+              LiveHrvDisplay(),
+              SizedBox(height: 16),
 
-            // --- Intensity Zone ---
-            const _IntensityZoneSection(),
-            const SizedBox(height: 24),
+              // --- Intensity Zone ---
+              _IntensityZoneSection(),
+              SizedBox(height: 24),
 
-            // --- Session History ---
-            const _SectionLabel(text: 'SESSION HISTORY'),
-            const SizedBox(height: 8),
-            const BiometricSessionList(),
-            const SizedBox(height: 16),
+              // --- Session History ---
+              _SectionLabel(text: 'SESSION HISTORY'),
+              SizedBox(height: 8),
+              BiometricSessionList(),
+              SizedBox(height: 16),
 
-            // --- Sync Status ---
-            const BiometricSyncStatus(),
-            const SizedBox(height: 24),
-          ],
+              // --- Sync Status ---
+              BiometricSyncStatus(),
+              SizedBox(height: 24),
+            ],
+          ),
         ),
-      ),
-    );
-  }
+      );
 }
 
 /// Banner showing BLE adapter availability.
@@ -119,9 +117,9 @@ class _BleStatusBanner extends ConsumerWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.1),
+        color: color.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: color.withOpacity(0.3)),
+        border: Border.all(color: color.withValues(alpha: 0.3)),
       ),
       child: Row(
         children: [

@@ -1,15 +1,15 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:pulse/core/data/sync/outbox.dart';
-import 'package:pulse/features/biometric/data/datasources/ble_device_scanner.dart';
-import 'package:pulse/features/biometric/data/datasources/health_platform_service.dart';
-import 'package:pulse/features/biometric/data/datasources/local_biometric_datasource.dart';
-import 'package:pulse/features/biometric/data/datasources/mock_biometric_datasource.dart';
-import 'package:pulse/features/biometric/data/repositories/biometric_repository_impl.dart';
-import 'package:pulse/features/biometric/domain/entities/biometric_session.dart';
-import 'package:pulse/features/biometric/domain/entities/hrv_reading.dart';
-import 'package:pulse/features/biometric/domain/enums/connection_status.dart';
-import 'package:pulse/features/biometric/domain/value_objects/hrv_metrics.dart';
+import 'package:asyndence/core/data/sync/outbox.dart';
+import 'package:asyndence/features/biometric/data/datasources/ble_device_scanner.dart';
+import 'package:asyndence/features/biometric/data/datasources/health_platform_service.dart';
+import 'package:asyndence/features/biometric/data/datasources/local_biometric_datasource.dart';
+import 'package:asyndence/features/biometric/data/datasources/mock_biometric_datasource.dart';
+import 'package:asyndence/features/biometric/data/repositories/biometric_repository_impl.dart';
+import 'package:asyndence/features/biometric/domain/entities/biometric_session.dart';
+import 'package:asyndence/features/biometric/domain/entities/hrv_reading.dart';
+import 'package:asyndence/features/biometric/domain/enums/connection_status.dart';
+import 'package:asyndence/features/biometric/domain/value_objects/hrv_metrics.dart';
 
 // Mock classes
 class MockLocalBiometricDatasource extends Mock

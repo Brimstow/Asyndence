@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_blue_plus/flutter_blue_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:pulse/features/biometric/application/biometric_providers.dart';
-import 'package:pulse/features/biometric/domain/enums/connection_status.dart';
+import 'package:asyndence/features/biometric/application/biometric_providers.dart';
+import 'package:asyndence/features/biometric/domain/enums/connection_status.dart';
 
 /// Button widget for connecting/disconnecting biometric devices.
 ///
@@ -121,7 +121,7 @@ class _ConnectionStatusChip extends StatelessWidget {
     return Chip(
       avatar: Icon(icon, size: 16, color: color),
       label: Text(label),
-      backgroundColor: color.withOpacity(0.1),
+      backgroundColor: color.withValues(alpha: 0.1),
       side: BorderSide(color: color),
     );
   }

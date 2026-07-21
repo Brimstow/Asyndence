@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'package:pulse/features/biometric/domain/entities/biometric_session.dart';
-import 'package:pulse/features/biometric/domain/enums/intensity_level.dart';
+import 'package:asyndence/features/biometric/domain/entities/biometric_session.dart';
+import 'package:asyndence/features/biometric/domain/enums/intensity_level.dart';
 
 /// Card displaying a single biometric session summary.
 ///
@@ -128,9 +128,9 @@ class _IntensityBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.15),
+        color: color.withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: color.withOpacity(0.4)),
+        border: Border.all(color: color.withValues(alpha: 0.4)),
       ),
       child: Text(
         level.label,

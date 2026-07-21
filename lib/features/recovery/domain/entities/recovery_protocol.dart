@@ -1,7 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-import 'package:pulse/core/domain/enums/breathing_pattern_type.dart';
-import 'package:pulse/features/recovery/domain/enums/recovery_type.dart';
+import 'package:asyndence/core/domain/enums/breathing_pattern_type.dart';
+import 'package:asyndence/features/recovery/domain/enums/recovery_type.dart';
 
 part 'recovery_protocol.freezed.dart';
 

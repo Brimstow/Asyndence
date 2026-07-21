@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
-import 'package:pulse/core/data/insforge/token_storage.dart';
+import 'package:asyndence/core/data/insforge/token_storage.dart';
 
 class MockFlutterSecureStorage extends Mock implements FlutterSecureStorage {}
 
@@ -24,7 +24,7 @@ void main() {
       await tokenStorage.saveTokens(accessToken: 'access_123');
 
       verify(() => mockStorage.write(
-            key: 'pulse_access_token',
+            key: 'asyndence_access_token',
             value: 'access_123',
           )).called(1);
     });
@@ -40,11 +40,11 @@ void main() {
       );
 
       verify(() => mockStorage.write(
-            key: 'pulse_access_token',
+            key: 'asyndence_access_token',
             value: 'access_123',
           )).called(1);
       verify(() => mockStorage.write(
-            key: 'pulse_refresh_token',
+            key: 'asyndence_refresh_token',
             value: 'refresh_456',
           )).called(1);
     });
@@ -52,7 +52,7 @@ void main() {
 
   group('getAccessToken', () {
     test('returns stored token', () async {
-      when(() => mockStorage.read(key: 'pulse_access_token'))
+      when(() => mockStorage.read(key: 'asyndence_access_token'))
           .thenAnswer((_) async => 'stored_token');
 
       final result = await tokenStorage.getAccessToken();
@@ -60,7 +60,7 @@ void main() {
     });
 
     test('returns null when no token stored', () async {
-      when(() => mockStorage.read(key: 'pulse_access_token'))
+      when(() => mockStorage.read(key: 'asyndence_access_token'))
           .thenAnswer((_) async => null);
 
       final result = await tokenStorage.getAccessToken();
@@ -70,7 +70,7 @@ void main() {
 
   group('getRefreshToken', () {
     test('returns stored refresh token', () async {
-      when(() => mockStorage.read(key: 'pulse_refresh_token'))
+      when(() => mockStorage.read(key: 'asyndence_refresh_token'))
           .thenAnswer((_) async => 'refresh_token');
 
       final result = await tokenStorage.getRefreshToken();
@@ -85,14 +85,14 @@ void main() {
 
       await tokenStorage.clearTokens();
 
-      verify(() => mockStorage.delete(key: 'pulse_access_token')).called(1);
-      verify(() => mockStorage.delete(key: 'pulse_refresh_token')).called(1);
+      verify(() => mockStorage.delete(key: 'asyndence_access_token')).called(1);
+      verify(() => mockStorage.delete(key: 'asyndence_refresh_token')).called(1);
     });
   });
 
   group('hasTokens', () {
     test('returns true when access token exists', () async {
-      when(() => mockStorage.read(key: 'pulse_access_token'))
+      when(() => mockStorage.read(key: 'asyndence_access_token'))
           .thenAnswer((_) async => 'some_token');
 
       final result = await tokenStorage.hasTokens();
@@ -100,7 +100,7 @@ void main() {
     });
 
     test('returns false when no access token', () async {
-      when(() => mockStorage.read(key: 'pulse_access_token'))
+      when(() => mockStorage.read(key: 'asyndence_access_token'))
           .thenAnswer((_) async => null);
 
       final result = await tokenStorage.hasTokens();

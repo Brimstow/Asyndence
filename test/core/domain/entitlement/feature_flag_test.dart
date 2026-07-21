@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:pulse/core/domain/entitlement/feature_flag.dart';
-import 'package:pulse/core/domain/entitlement/product_tier.dart';
+import 'package:asyndence/core/domain/entitlement/feature_flag.dart';
+import 'package:asyndence/core/domain/entitlement/product_tier.dart';
 
 void main() {
   group('FeatureFlag', () {

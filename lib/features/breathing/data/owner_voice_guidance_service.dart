@@ -1,11 +1,10 @@
 import 'dart:convert';
-import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
-import 'package:pulse/features/breathing/data/tts_cache.dart';
-import 'package:pulse/features/breathing/data/voice_guidance_service.dart';
+import 'package:asyndence/features/breathing/data/tts_cache.dart';
+import 'package:asyndence/features/breathing/data/voice_guidance_service.dart';
 
 /// Direct ElevenLabs TTS client for owner/debug use.
 ///
@@ -30,12 +29,15 @@ class OwnerVoiceGuidanceService implements VoiceGuidanceService {
   static const _apiKey = String.fromEnvironment('ELEVENLABS_API_KEY');
   static const _voiceId = '21m00Tcm4TlvDq8ikWAM'; // Rachel — calm, clear
   static const _timeout = Duration(seconds: 15);
+  static const _cachePrefix = 'elevenlabs-direct:';
+
+  String _cacheKey(String text) => '$_cachePrefix$text';
 
   @override
   Future<int> preloadPhrases(List<String> phrases) async {
     var cached = 0;
     for (final phrase in phrases) {
-      if (_cache.contains(phrase)) {
+      if (_cache.contains(_cacheKey(phrase))) {
         cached++;
         continue;
       }
@@ -52,8 +54,9 @@ class OwnerVoiceGuidanceService implements VoiceGuidanceService {
       return null;
     }
 
+    final key = _cacheKey(text);
     try {
-      final cached = await _cache.get(text);
+      final cached = await _cache.get(key);
       if (cached != null) {
         debugPrint('OwnerVoiceGuidanceService: cache hit for "$text"');
         return cached;
@@ -102,7 +105,7 @@ class OwnerVoiceGuidanceService implements VoiceGuidanceService {
         return null;
       }
 
-      await _cache.put(text, audioBytes);
+      await _cache.put(key, audioBytes);
       debugPrint(
         'OwnerVoiceGuidanceService: cached ${audioBytes.length} bytes for "$text"',
       );

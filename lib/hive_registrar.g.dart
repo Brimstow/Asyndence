@@ -3,10 +3,10 @@
 // Check in to version control
 
 import 'package:hive_ce/hive.dart';
-import 'package:pulse/core/data/sync/sync_record.dart';
-import 'package:pulse/features/biometric/data/models/biometric_session_model.dart';
-import 'package:pulse/features/biometric/data/models/hrv_reading_model.dart';
-import 'package:pulse/features/timer/data/models/timer_session_model.dart';
+import 'package:asyndence/core/data/sync/sync_record.dart';
+import 'package:asyndence/features/biometric/data/models/biometric_session_model.dart';
+import 'package:asyndence/features/biometric/data/models/hrv_reading_model.dart';
+import 'package:asyndence/features/timer/data/models/timer_session_model.dart';
 
 extension HiveRegistrar on HiveInterface {
   void registerAdapters() {

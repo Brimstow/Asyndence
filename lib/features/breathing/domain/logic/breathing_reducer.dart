@@ -1,8 +1,8 @@
-import 'package:pulse/features/breathing/domain/entities/breathing_phase.dart';
-import 'package:pulse/features/breathing/domain/entities/breathing_state.dart';
-import 'package:pulse/features/breathing/domain/enums/breathing_event.dart';
-import 'package:pulse/features/breathing/domain/enums/breathing_phase_type.dart';
-import 'package:pulse/features/breathing/domain/enums/breathing_status.dart';
+import 'package:asyndence/features/breathing/domain/entities/breathing_phase.dart';
+import 'package:asyndence/features/breathing/domain/entities/breathing_state.dart';
+import 'package:asyndence/features/breathing/domain/enums/breathing_event.dart';
+import 'package:asyndence/features/breathing/domain/enums/breathing_phase_type.dart';
+import 'package:asyndence/features/breathing/domain/enums/breathing_status.dart';
 
 /// Pure state machine: (BreathingState, BreathingEvent) -> BreathingState.
 ///

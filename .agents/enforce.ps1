@@ -155,6 +155,10 @@ if ($crossFeatureCount -eq 0) { Write-Pass "Features are isolated" } else { $vio
 
 # ---------------------------------------------------------------------------
 # Gate 5: Test coverage (parses lcov.info directly, no external tool)
+#
+# Mirrors Get-ProductionDartFiles: ignores generated files (.g.dart,
+# .freezed.dart) and anything under a test directory so the threshold is
+# computed against the same set of files Gate 1 considers production code.
 # ---------------------------------------------------------------------------
 Write-Gate 5 "Test coverage"
 
@@ -162,9 +166,20 @@ $lcov = "coverage/lcov.info"
 if (Test-Path $lcov) {
     $linesFound = 0
     $linesHit   = 0
+    $currentFile = $null
+    $skipCurrent = $false
     Get-Content -LiteralPath $lcov | ForEach-Object {
-        if     ($_ -match '^LF:(\d+)') { $linesFound += [int]$Matches[1] }
-        elseif ($_ -match '^LH:(\d+)') { $linesHit   += [int]$Matches[1] }
+        if ($_ -match '^SF:(.+)$') {
+            $currentFile = $Matches[1]
+            $skipCurrent =
+                ($currentFile -match '\.g\.dart$') -or
+                ($currentFile -match '\.freezed\.dart$') -or
+                ($currentFile -match '[\\/]test[\\/]')
+        }
+        elseif (-not $skipCurrent) {
+            if     ($_ -match '^LF:(\d+)') { $linesFound += [int]$Matches[1] }
+            elseif ($_ -match '^LH:(\d+)') { $linesHit   += [int]$Matches[1] }
+        }
     }
     if ($linesFound -gt 0) {
         $pct = [math]::Round(($linesHit / $linesFound) * 100, 2)

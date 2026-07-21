@@ -1,6 +1,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import 'package:pulse/features/recovery/domain/repositories/recovery_repository.dart';
+import 'package:asyndence/features/recovery/domain/repositories/recovery_repository.dart';
 
 part 'recovery_providers.g.dart';
 

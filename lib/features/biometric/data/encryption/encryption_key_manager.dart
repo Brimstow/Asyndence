@@ -11,8 +11,8 @@ import 'package:hive_ce/hive.dart';
 /// - Windows: Credential Manager
 /// - Linux: Secret Service API (libsecret)
 class EncryptionKeyManager {
-  static const String _keyName = 'pulse_biometric_db_key';
-  static const String _keyVersionName = 'pulse_biometric_db_key_version';
+  static const String _keyName = 'asyndence_biometric_db_key';
+  static const String _keyVersionName = 'asyndence_biometric_db_key_version';
 
   final FlutterSecureStorage _secureStorage;
 

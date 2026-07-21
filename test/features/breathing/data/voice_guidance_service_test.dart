@@ -7,10 +7,10 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:mocktail/mocktail.dart';
 
-import 'package:pulse/core/data/insforge/insforge_config.dart';
-import 'package:pulse/core/data/insforge/token_storage.dart';
-import 'package:pulse/features/breathing/data/tts_cache.dart';
-import 'package:pulse/features/breathing/data/voice_guidance_service.dart';
+import 'package:asyndence/core/data/insforge/insforge_config.dart';
+import 'package:asyndence/core/data/insforge/token_storage.dart';
+import 'package:asyndence/features/breathing/data/tts_cache.dart';
+import 'package:asyndence/features/breathing/data/voice_guidance_service.dart';
 
 class MockTokenStorage extends Mock implements TokenStorage {}
 
@@ -126,20 +126,18 @@ void main() {
 
       expect(capturedRequest, isNotNull);
       expect(capturedRequest!.url.toString(),
-          'https://test.insforge.app/api/functions/tts-proxy');
+          'https://test.insforge.app/functions/tts-proxy');
       expect(capturedRequest!.headers['Authorization'], 'Bearer test-token');
       expect(capturedRequest!.headers['apikey'], 'test-key');
 
-      final body =
-          jsonDecode((capturedRequest as http.Request).body)
-              as Map<String, dynamic>;
+      final body = jsonDecode((capturedRequest as http.Request).body)
+          as Map<String, dynamic>;
       expect(body['text'], 'Hold');
     });
 
     test('preloadPhrases caches multiple phrases', () async {
       final client = MockClient(
-        (_) async =>
-            http.Response.bytes(Uint8List.fromList([1, 2, 3]), 200),
+        (_) async => http.Response.bytes(Uint8List.fromList([1, 2, 3]), 200),
       );
 
       final service = createService(client);
@@ -154,8 +152,11 @@ void main() {
     });
 
     test('preloadPhrases skips already cached phrases', () async {
-      // Pre-cache one phrase.
-      await cache.put('Hold', Uint8List.fromList([10, 20]));
+      // Pre-cache one phrase using the same provider-namespaced key the
+      // service uses internally ('<provider>:<voiceTag>:<text>'). Default
+      // provider is 'elevenlabs', default voice tag is 'default'.
+      // See VoiceGuidanceService._cacheKey.
+      await cache.put('elevenlabs:default:Hold', Uint8List.fromList([10, 20]));
 
       var serverCalls = 0;
       final client = MockClient((_) async {

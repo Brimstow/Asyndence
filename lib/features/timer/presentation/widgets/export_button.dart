@@ -4,10 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 
-import 'package:pulse/core/theme/app_colors.dart';
-import 'package:pulse/core/theme/app_typography.dart';
-import 'package:pulse/features/timer/application/timer_session_providers.dart';
-import 'package:pulse/features/timer/domain/services/session_export_service.dart';
+import 'package:asyndence/core/theme/app_colors.dart';
+import 'package:asyndence/core/theme/app_typography.dart';
+import 'package:asyndence/features/timer/application/timer_session_providers.dart';
+import 'package:asyndence/features/timer/domain/services/session_export_service.dart';
 
 /// Export button for the session history page.
 ///
@@ -68,7 +68,7 @@ class ExportButton extends ConsumerWidget {
       final now = DateTime.now();
       final timestamp =
           '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
-      final fileName = 'pulse_sessions_$timestamp.$ext';
+      final fileName = 'asyndence_sessions_$timestamp.$ext';
       final file = File('${docsDir.path}/$fileName');
       await file.writeAsString(content);
 

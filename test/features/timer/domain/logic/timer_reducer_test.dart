@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:pulse/features/timer/domain/entities/timer_state.dart';
-import 'package:pulse/features/timer/domain/enums/break_mode.dart';
-import 'package:pulse/features/timer/domain/enums/break_phase.dart';
-import 'package:pulse/features/timer/domain/enums/timer_event.dart';
-import 'package:pulse/features/timer/domain/enums/timer_status.dart';
-import 'package:pulse/features/timer/domain/logic/timer_reducer.dart';
+import 'package:asyndence/features/timer/domain/entities/timer_state.dart';
+import 'package:asyndence/features/timer/domain/enums/break_mode.dart';
+import 'package:asyndence/features/timer/domain/enums/break_phase.dart';
+import 'package:asyndence/features/timer/domain/enums/timer_event.dart';
+import 'package:asyndence/features/timer/domain/enums/timer_status.dart';
+import 'package:asyndence/features/timer/domain/logic/timer_reducer.dart';
 
 void main() {
   late TimerState initial;

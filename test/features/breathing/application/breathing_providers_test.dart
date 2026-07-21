@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pulse/features/breathing/domain/entities/breathing_pattern.dart';
-import 'package:pulse/features/breathing/domain/enums/breathing_pattern_type.dart';
+import 'package:asyndence/features/breathing/domain/entities/breathing_pattern.dart';
+import 'package:asyndence/features/breathing/domain/enums/breathing_pattern_type.dart';
 // We import the providers file to test the private-via-public mapping.
-import 'package:pulse/features/breathing/application/breathing_providers.dart';
+import 'package:asyndence/features/breathing/application/breathing_providers.dart';
 
 // The provider tests require a ProviderContainer.
 import 'package:flutter_riverpod/flutter_riverpod.dart';

@@ -1,10 +1,10 @@
 import 'package:hive_ce/hive.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:pulse/features/biometric/data/encryption/encryption_key_manager.dart';
-import 'package:pulse/features/biometric/data/models/biometric_session_model.dart';
-import 'package:pulse/features/biometric/data/models/hrv_reading_model.dart';
-import 'package:pulse/features/biometric/domain/entities/biometric_session.dart';
-import 'package:pulse/features/biometric/domain/entities/hrv_reading.dart';
+import 'package:asyndence/features/biometric/data/encryption/encryption_key_manager.dart';
+import 'package:asyndence/features/biometric/data/models/biometric_session_model.dart';
+import 'package:asyndence/features/biometric/data/models/hrv_reading_model.dart';
+import 'package:asyndence/features/biometric/domain/entities/biometric_session.dart';
+import 'package:asyndence/features/biometric/domain/entities/hrv_reading.dart';
 
 /// Local datasource for biometric data using encrypted Hive storage.
 ///

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:pulse/features/timer/domain/enums/timer_status.dart';
-import 'package:pulse/features/timer/presentation/widgets/timer_controls.dart';
+import 'package:asyndence/features/timer/domain/enums/timer_status.dart';
+import 'package:asyndence/features/timer/presentation/widgets/timer_controls.dart';
 
 void main() {
   Widget wrap(Widget child) => MaterialApp(

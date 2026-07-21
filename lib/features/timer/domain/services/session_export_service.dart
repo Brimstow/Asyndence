@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:pulse/features/timer/domain/entities/timer_session.dart';
+import 'package:asyndence/features/timer/domain/entities/timer_session.dart';
 
 /// Export a list of timer sessions to CSV format.
 ///

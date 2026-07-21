@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'package:pulse/core/theme/app_colors.dart';
-import 'package:pulse/features/breathing/domain/enums/breathing_status.dart';
+import 'package:asyndence/core/theme/app_colors.dart';
+import 'package:asyndence/features/breathing/domain/enums/breathing_status.dart';
 
 /// Subtle border glow that flashes on phase transitions.
 ///

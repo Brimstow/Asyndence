@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:pulse/core/platform/timer_title_formatter.dart';
-import 'package:pulse/features/timer/domain/entities/timer_state.dart';
-import 'package:pulse/features/timer/domain/enums/timer_status.dart';
+import 'package:asyndence/core/platform/timer_title_formatter.dart';
+import 'package:asyndence/features/timer/domain/entities/timer_state.dart';
+import 'package:asyndence/features/timer/domain/enums/timer_status.dart';
 
 void main() {
   TimerState stateWith(TimerStatus status, {int remaining = 1500}) =>
@@ -15,63 +15,63 @@ void main() {
       );
 
   group('formatWindowTitle', () {
-    test('idle -> "PULSE"', () {
-      expect(formatWindowTitle(stateWith(TimerStatus.idle)), 'PULSE');
+    test('idle -> "Asyndence"', () {
+      expect(formatWindowTitle(stateWith(TimerStatus.idle)), 'Asyndence');
     });
 
-    test('completed -> "PULSE"', () {
+    test('completed -> "Asyndence"', () {
       expect(
         formatWindowTitle(stateWith(TimerStatus.completed, remaining: 0)),
-        'PULSE',
+        'Asyndence',
       );
     });
 
-    test('focusing -> "PULSE — MM:SS Focus"', () {
+    test('focusing -> "Asyndence — MM:SS Focus"', () {
       expect(
         formatWindowTitle(stateWith(TimerStatus.focusing, remaining: 5400)),
-        'PULSE \u2014 90:00 Focus',
+        'Asyndence \u2014 90:00 Focus',
       );
     });
 
-    test('paused -> "PULSE — MM:SS Paused"', () {
+    test('paused -> "Asyndence — MM:SS Paused"', () {
       expect(
         formatWindowTitle(stateWith(TimerStatus.paused, remaining: 3000)),
-        'PULSE \u2014 50:00 Paused',
+        'Asyndence \u2014 50:00 Paused',
       );
     });
 
-    test('breakTime -> "PULSE — MM:SS Break"', () {
+    test('breakTime -> "Asyndence — MM:SS Break"', () {
       expect(
         formatWindowTitle(stateWith(TimerStatus.breakTime, remaining: 1200)),
-        'PULSE \u2014 20:00 Break',
+        'Asyndence \u2014 20:00 Break',
       );
     });
 
-    test('breakPaused -> "PULSE — MM:SS Break (Paused)"', () {
+    test('breakPaused -> "Asyndence — MM:SS Break (Paused)"', () {
       expect(
         formatWindowTitle(stateWith(TimerStatus.breakPaused, remaining: 600)),
-        'PULSE \u2014 10:00 Break (Paused)',
+        'Asyndence \u2014 10:00 Break (Paused)',
       );
     });
 
     test('single-digit seconds formatted correctly', () {
       expect(
         formatWindowTitle(stateWith(TimerStatus.focusing, remaining: 61)),
-        'PULSE \u2014 01:01 Focus',
+        'Asyndence \u2014 01:01 Focus',
       );
     });
 
-    test('windDown -> "PULSE — MM:SS Wind Down"', () {
+    test('windDown -> "Asyndence — MM:SS Wind Down"', () {
       expect(
         formatWindowTitle(stateWith(TimerStatus.windDown, remaining: 90)),
-        'PULSE \u2014 01:30 Wind Down',
+        'Asyndence \u2014 01:30 Wind Down',
       );
     });
 
-    test('rampUp -> "PULSE — MM:SS Ramp Up"', () {
+    test('rampUp -> "Asyndence — MM:SS Ramp Up"', () {
       expect(
         formatWindowTitle(stateWith(TimerStatus.rampUp, remaining: 45)),
-        'PULSE \u2014 00:45 Ramp Up',
+        'Asyndence \u2014 00:45 Ramp Up',
       );
     });
   });

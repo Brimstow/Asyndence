@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 
-import 'package:pulse/features/breathing/domain/enums/breathing_status.dart';
+import 'package:asyndence/features/breathing/domain/enums/breathing_status.dart';
 
 /// Abstract interface for playing audio cues during breathing exercises.
 ///

@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:health/health.dart';
 
-import 'package:pulse/features/biometric/domain/entities/hrv_reading.dart';
-import 'package:pulse/features/biometric/domain/enums/biometric_data_source_type.dart';
-import 'package:pulse/features/biometric/domain/value_objects/hrv_metrics.dart';
+import 'package:asyndence/features/biometric/domain/entities/hrv_reading.dart';
+import 'package:asyndence/features/biometric/domain/enums/biometric_data_source_type.dart';
+import 'package:asyndence/features/biometric/domain/value_objects/hrv_metrics.dart';
 
 /// Health Platform Service for reading heart rate and HRV data from HealthKit/Health Connect.
 ///

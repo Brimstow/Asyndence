@@ -1,8 +1,8 @@
-import 'package:pulse/core/utils/either.dart';
-import 'package:pulse/core/domain/failures/failure.dart';
-import 'package:pulse/features/biometric/domain/entities/hrv_reading.dart';
-import 'package:pulse/features/biometric/domain/entities/biometric_session.dart';
-import 'package:pulse/features/biometric/domain/enums/connection_status.dart';
+import 'package:asyndence/core/utils/either.dart';
+import 'package:asyndence/core/domain/failures/failure.dart';
+import 'package:asyndence/features/biometric/domain/entities/hrv_reading.dart';
+import 'package:asyndence/features/biometric/domain/entities/biometric_session.dart';
+import 'package:asyndence/features/biometric/domain/enums/connection_status.dart';
 
 /// Repository interface for biometric data operations.
 ///

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:pulse/features/biometric/application/biometric_providers.dart';
-import 'package:pulse/features/biometric/domain/entities/hrv_reading.dart';
+import 'package:asyndence/features/biometric/application/biometric_providers.dart';
+import 'package:asyndence/features/biometric/domain/entities/hrv_reading.dart';
 
 /// Widget displaying live HRV metrics from connected biometric device.
 ///
@@ -88,77 +88,77 @@ class _MetricsGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Column(
-      children: [
-        Align(
-          alignment: Alignment.centerLeft,
-          child: _DataSourceBadge(reading: reading),
-        ),
-        const SizedBox(height: 12),
+        children: [
+          Align(
+            alignment: Alignment.centerLeft,
+            child: _DataSourceBadge(reading: reading),
+          ),
+          const SizedBox(height: 12),
 
-        // Primary metric: Heart Rate
-        _PrimaryMetricCard(
-          label: 'Heart Rate',
-          value: reading.metrics.meanHr?.toStringAsFixed(0) ?? '--',
-          unit: 'BPM',
-          icon: Icons.favorite,
-          color: Colors.red,
-        ),
-        const SizedBox(height: 16),
+          // Primary metric: Heart Rate
+          _PrimaryMetricCard(
+            label: 'Heart Rate',
+            value: reading.metrics.meanHr?.toStringAsFixed(0) ?? '--',
+            unit: 'BPM',
+            icon: Icons.favorite,
+            color: Colors.red,
+          ),
+          const SizedBox(height: 16),
 
-        // Secondary metrics grid
-        Row(
-          children: [
-            Expanded(
-              child: _SecondaryMetricCard(
-                label: 'RMSSD',
-                value: reading.metrics.rmssd?.toStringAsFixed(1) ?? '--',
-                unit: 'ms',
-                tooltip: 'Root Mean Square of Successive Differences',
+          // Secondary metrics grid
+          Row(
+            children: [
+              Expanded(
+                child: _SecondaryMetricCard(
+                  label: 'RMSSD',
+                  value: reading.metrics.rmssd?.toStringAsFixed(1) ?? '--',
+                  unit: 'ms',
+                  tooltip: 'Root Mean Square of Successive Differences',
+                ),
               ),
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: _SecondaryMetricCard(
-                label: 'SDNN',
-                value: reading.metrics.sdnn?.toStringAsFixed(1) ?? '--',
-                unit: 'ms',
-                tooltip: 'Standard Deviation of NN intervals',
+              const SizedBox(width: 8),
+              Expanded(
+                child: _SecondaryMetricCard(
+                  label: 'SDNN',
+                  value: reading.metrics.sdnn?.toStringAsFixed(1) ?? '--',
+                  unit: 'ms',
+                  tooltip: 'Standard Deviation of NN intervals',
+                ),
               ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 8),
-        Row(
-          children: [
-            Expanded(
-              child: _SecondaryMetricCard(
-                label: 'pNN50',
-                value: reading.metrics.pnn50?.toStringAsFixed(1) ?? '--',
-                unit: '%',
-                tooltip:
-                    'Percentage of successive RR intervals differing by >50ms',
+            ],
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              Expanded(
+                child: _SecondaryMetricCard(
+                  label: 'pNN50',
+                  value: reading.metrics.pnn50?.toStringAsFixed(1) ?? '--',
+                  unit: '%',
+                  tooltip:
+                      'Percentage of successive RR intervals differing by >50ms',
+                ),
               ),
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: _SecondaryMetricCard(
-                label: 'RR Count',
-                value: reading.metrics.rrCount?.toString() ?? '--',
-                unit: '',
-                tooltip: 'Number of RR intervals in calculation',
+              const SizedBox(width: 8),
+              Expanded(
+                child: _SecondaryMetricCard(
+                  label: 'RR Count',
+                  value: reading.metrics.rrCount?.toString() ?? '--',
+                  unit: '',
+                  tooltip: 'Number of RR intervals in calculation',
+                ),
               ),
-            ),
-          ],
-        ),
+            ],
+          ),
 
-        // Timestamp
-        const SizedBox(height: 12),
-        Text(
-          'Updated: ${_formatTimestamp(reading.timestamp)}',
-          style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
-        ),
-      ],
-    );
+          // Timestamp
+          const SizedBox(height: 12),
+          Text(
+            'Updated: ${_formatTimestamp(reading.timestamp)}',
+            style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
+          ),
+        ],
+      );
 
   String _formatTimestamp(DateTime timestamp) {
     final now = DateTime.now();
@@ -183,9 +183,8 @@ class _DataSourceBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final isMock = reading.isMockData;
     final color = isMock ? Colors.amber.shade700 : Colors.green.shade700;
-    final label = isMock
-        ? 'Mock data'
-        : 'Real data: ${reading.dataSource.label}';
+    final label =
+        isMock ? 'Mock data' : 'Real data: ${reading.dataSource.label}';
 
     return Chip(
       visualDensity: VisualDensity.compact,
@@ -195,7 +194,7 @@ class _DataSourceBadge extends StatelessWidget {
         size: 16,
       ),
       label: Text(label),
-      backgroundColor: color.withOpacity(0.12),
+      backgroundColor: color.withValues(alpha: 0.12),
       side: BorderSide(color: color),
     );
   }
@@ -219,52 +218,53 @@ class _PrimaryMetricCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: color.withOpacity(0.1),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.withOpacity(0.3)),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(icon, color: color, size: 32),
-          const SizedBox(width: 16),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                label,
-                style: TextStyle(
-                  fontSize: 14,
-                  color: Colors.grey.shade700,
-                  fontWeight: FontWeight.w500,
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: color.withValues(alpha: 0.1),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: color.withValues(alpha: 0.3)),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(icon, color: color, size: 32),
+            const SizedBox(width: 16),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: Colors.grey.shade700,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
-              ),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.baseline,
-                textBaseline: TextBaseline.alphabetic,
-                children: [
-                  Text(
-                    value,
-                    style: TextStyle(
-                      fontSize: 36,
-                      fontWeight: FontWeight.bold,
-                      color: color,
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.baseline,
+                  textBaseline: TextBaseline.alphabetic,
+                  children: [
+                    Text(
+                      value,
+                      style: TextStyle(
+                        fontSize: 36,
+                        fontWeight: FontWeight.bold,
+                        color: color,
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 4),
-                  Text(
-                    unit,
-                    style: TextStyle(fontSize: 16, color: Colors.grey.shade600),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
+                    const SizedBox(width: 4),
+                    Text(
+                      unit,
+                      style:
+                          TextStyle(fontSize: 16, color: Colors.grey.shade600),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ],
+        ),
+      );
 }
 
 /// Small card for secondary metrics
@@ -283,48 +283,49 @@ class _SecondaryMetricCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Tooltip(
-      message: tooltip,
-      child: Container(
-        padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
-          color: Colors.grey.shade100,
-          borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: Colors.grey.shade300),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: 12,
-                color: Colors.grey.shade600,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-            const SizedBox(height: 4),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.baseline,
-              textBaseline: TextBaseline.alphabetic,
-              children: [
-                Text(
-                  value,
-                  style: const TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
-                  ),
+        message: tooltip,
+        child: Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: Colors.grey.shade100,
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(color: Colors.grey.shade300),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: 12,
+                  color: Colors.grey.shade600,
+                  fontWeight: FontWeight.w500,
                 ),
-                if (unit.isNotEmpty) ...[
-                  const SizedBox(width: 2),
+              ),
+              const SizedBox(height: 4),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.baseline,
+                textBaseline: TextBaseline.alphabetic,
+                children: [
                   Text(
-                    unit,
-                    style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
+                    value,
+                    style: const TextStyle(
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
+                  if (unit.isNotEmpty) ...[
+                    const SizedBox(width: 2),
+                    Text(
+                      unit,
+                      style:
+                          TextStyle(fontSize: 12, color: Colors.grey.shade600),
+                    ),
+                  ],
                 ],
-              ],
-            ),
-          ],
+              ),
+            ],
+          ),
         ),
-      ),
-    );
+      );
 }

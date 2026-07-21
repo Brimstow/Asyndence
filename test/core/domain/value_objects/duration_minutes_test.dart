@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:pulse/core/domain/failures/failure.dart';
-import 'package:pulse/core/domain/value_objects/duration_minutes.dart';
+import 'package:asyndence/core/domain/failures/failure.dart';
+import 'package:asyndence/core/domain/value_objects/duration_minutes.dart';
 
 void main() {
   group('DurationMinutes.create', () {

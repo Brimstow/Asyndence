@@ -1,9 +1,9 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import 'package:pulse/features/timer/data/datasources/local_timer_session_datasource.dart';
-import 'package:pulse/features/timer/data/timer_session_repository_impl.dart';
-import 'package:pulse/features/timer/domain/entities/timer_session.dart';
-import 'package:pulse/features/timer/domain/repositories/timer_session_repository.dart';
+import 'package:asyndence/features/timer/data/datasources/local_timer_session_datasource.dart';
+import 'package:asyndence/features/timer/data/timer_session_repository_impl.dart';
+import 'package:asyndence/features/timer/domain/entities/timer_session.dart';
+import 'package:asyndence/features/timer/domain/repositories/timer_session_repository.dart';
 
 part 'timer_session_providers.g.dart';
 

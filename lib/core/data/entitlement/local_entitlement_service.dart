@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:pulse/core/domain/entitlement/entitlement_service.dart';
-import 'package:pulse/core/domain/entitlement/feature_flag.dart';
-import 'package:pulse/core/domain/entitlement/product_tier.dart';
+import 'package:asyndence/core/domain/entitlement/entitlement_service.dart';
+import 'package:asyndence/core/domain/entitlement/feature_flag.dart';
+import 'package:asyndence/core/domain/entitlement/product_tier.dart';
 
 /// SharedPreferences-backed entitlement service.
 ///

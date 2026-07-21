@@ -3,9 +3,9 @@ import 'dart:convert';
 import 'package:fpdart/fpdart.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:pulse/core/domain/failures/failure.dart';
-import 'package:pulse/features/settings/domain/entities/user_settings.dart';
-import 'package:pulse/features/settings/domain/repositories/settings_repository.dart';
+import 'package:asyndence/core/domain/failures/failure.dart';
+import 'package:asyndence/features/settings/domain/entities/user_settings.dart';
+import 'package:asyndence/features/settings/domain/repositories/settings_repository.dart';
 
 /// SharedPreferences-backed implementation of [SettingsRepository].
 ///

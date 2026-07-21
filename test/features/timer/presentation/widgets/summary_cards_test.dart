@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:pulse/features/timer/presentation/widgets/summary_cards.dart';
+import 'package:asyndence/features/timer/presentation/widgets/summary_cards.dart';
 
 void main() {
   Widget buildWidget({

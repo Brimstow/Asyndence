@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:pulse/core/theme/app_colors.dart';
-import 'package:pulse/features/auth/application/auth_notifier.dart';
-import 'package:pulse/features/auth/application/auth_providers.dart';
+import 'package:asyndence/core/theme/app_colors.dart';
+import 'package:asyndence/features/auth/application/auth_notifier.dart';
+import 'package:asyndence/features/auth/application/auth_providers.dart';
 
 /// Compact authentication status indicator for the timer page nav.
 ///

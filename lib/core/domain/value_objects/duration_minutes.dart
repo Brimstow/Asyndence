@@ -1,6 +1,6 @@
 import 'package:fpdart/fpdart.dart';
 
-import 'package:pulse/core/domain/failures/failure.dart';
+import 'package:asyndence/core/domain/failures/failure.dart';
 
 /// Validated duration in minutes. Guaranteed to be within
 /// `minValue` and `maxValue`.

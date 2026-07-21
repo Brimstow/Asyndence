@@ -4,24 +4,24 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:pulse/core/providers/app_providers.dart';
-import 'package:pulse/core/providers/auth_exports.dart';
-import 'package:pulse/core/providers/break_phase_bridge_providers.dart';
-import 'package:pulse/core/theme/app_colors.dart';
-import 'package:pulse/core/theme/app_typography.dart';
-import 'package:pulse/features/breathing/application/breathing_notifier.dart';
-import 'package:pulse/features/breathing/presentation/widgets/breathing_circle.dart';
-import 'package:pulse/features/timer/application/timer_notifier.dart';
-import 'package:pulse/features/timer/domain/enums/break_phase.dart';
-import 'package:pulse/features/timer/domain/enums/timer_status.dart';
-import 'package:pulse/features/timer/presentation/widgets/break_breathing_prompt.dart';
-import 'package:pulse/features/timer/presentation/widgets/phase_indicator.dart';
-import 'package:pulse/features/timer/presentation/widgets/free_tier_stats.dart';
-import 'package:pulse/features/timer/presentation/widgets/ramp_up_overlay.dart';
-import 'package:pulse/features/timer/presentation/widgets/session_counter.dart';
-import 'package:pulse/features/timer/presentation/widgets/timer_controls.dart';
-import 'package:pulse/features/timer/presentation/widgets/timer_display.dart';
-import 'package:pulse/features/timer/presentation/widgets/wind_down_overlay.dart';
+import 'package:asyndence/core/providers/app_providers.dart';
+import 'package:asyndence/core/providers/auth_exports.dart';
+import 'package:asyndence/core/providers/break_phase_bridge_providers.dart';
+import 'package:asyndence/core/providers/ambient_phase_bridge_providers.dart';
+import 'package:asyndence/core/providers/breathing_exports.dart';
+import 'package:asyndence/core/theme/app_colors.dart';
+import 'package:asyndence/core/theme/app_typography.dart';
+import 'package:asyndence/features/timer/application/timer_notifier.dart';
+import 'package:asyndence/features/timer/domain/enums/break_phase.dart';
+import 'package:asyndence/features/timer/domain/enums/timer_status.dart';
+import 'package:asyndence/features/timer/presentation/widgets/break_breathing_prompt.dart';
+import 'package:asyndence/features/timer/presentation/widgets/phase_indicator.dart';
+import 'package:asyndence/features/timer/presentation/widgets/free_tier_stats.dart';
+import 'package:asyndence/features/timer/presentation/widgets/ramp_up_overlay.dart';
+import 'package:asyndence/features/timer/presentation/widgets/session_counter.dart';
+import 'package:asyndence/features/timer/presentation/widgets/timer_controls.dart';
+import 'package:asyndence/features/timer/presentation/widgets/timer_display.dart';
+import 'package:asyndence/features/timer/presentation/widgets/wind_down_overlay.dart';
 
 /// Main timer screen — composes all timer widgets.
 ///
@@ -189,6 +189,12 @@ class TimerPage extends ConsumerWidget {
               // Invisible widget that dispatches phaseComplete when breathing finishes.
               Consumer(builder: (context, ref, _) {
                 ref.watch(breakPhaseBridgeProvider);
+                return const SizedBox.shrink();
+              }),
+              // Bridge watcher: keeps ambient-phase bridge alive so the
+              // ambient layer reacts to TimerStatus / BreakPhase changes.
+              Consumer(builder: (context, ref, _) {
+                ref.watch(ambientPhaseBridgeProvider);
                 return const SizedBox.shrink();
               }),
               // Debug-only biometric panel entry — bottom right

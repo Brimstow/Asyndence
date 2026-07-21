@@ -2,8 +2,8 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:pulse/features/timer/application/session_stats_providers.dart';
-import 'package:pulse/features/timer/presentation/widgets/daily_focus_chart.dart';
+import 'package:asyndence/features/timer/application/session_stats_providers.dart';
+import 'package:asyndence/features/timer/presentation/widgets/daily_focus_chart.dart';
 
 void main() {
   List<DailyFocusData> makeData(int count) => List.generate(
