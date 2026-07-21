@@ -64,7 +64,7 @@ class BLEHeartRateService {
   /// Throws [Exception] if connection fails or Heart Rate service not found
   Future<void> connect() async {
     // Connect to device with auto-connect disabled for faster connection
-    await _device.connect(autoConnect: false);
+    await _device.connect(license: License.nonprofit, autoConnect: false);
 
     // Discover services
     final services = await _device.discoverServices();
