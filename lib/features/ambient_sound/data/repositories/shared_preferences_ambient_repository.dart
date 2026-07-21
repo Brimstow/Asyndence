@@ -10,7 +10,7 @@ import 'package:asyndence/features/ambient_sound/domain/repositories/ambient_set
 
 /// SharedPreferences-backed implementation of [AmbientSettingsRepository].
 ///
-/// Persists [AmbientSettings] as a JSON blob under [_key]. Corrupt or
+/// Persists [AmbientSettings] as a JSON blob under [_prefsId]. Corrupt or
 /// unparseable records fall back to [AmbientSettings.defaults] — the user
 /// never sees a hard error; we just lose their last-used overrides.
 class SharedPreferencesAmbientRepository implements AmbientSettingsRepository {
@@ -18,12 +18,12 @@ class SharedPreferencesAmbientRepository implements AmbientSettingsRepository {
 
   final SharedPreferences _prefs;
 
-  static const _key = 'ambient.settings.v1';
+  static const _prefsId = 'ambient.settings.v1';
 
   @override
   Future<Either<Failure, AmbientSettings>> load() async {
     try {
-      final raw = _prefs.getString(_key);
+      final raw = _prefs.getString(_prefsId);
       if (raw == null) return Right(AmbientSettings.defaults());
 
       final decoded = jsonDecode(raw);
@@ -56,7 +56,7 @@ class SharedPreferencesAmbientRepository implements AmbientSettingsRepository {
   Future<Either<Failure, Unit>> save(AmbientSettings settings) async {
     try {
       final encoded = jsonEncode(settings.toJson());
-      final ok = await _prefs.setString(_key, encoded);
+      final ok = await _prefs.setString(_prefsId, encoded);
       if (!ok) {
         return const Left(StorageFailure('setString returned false'));
       }
