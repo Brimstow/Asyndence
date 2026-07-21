@@ -74,19 +74,19 @@ The app is structured around three tiers so the core experience stays free while
 <table>
   <tr>
     <td align="center"><img src="assets/screenshots/timer.png" alt="Timer screen" width="400"></td>
-    <td align="center"><img src="assets/screenshots/analytics.png" alt="Analytics dashboard" width="400"></td>
+    <td align="center"><img src="assets/screenshots/breathing.png" alt="Breathing screen" width="400"></td>
   </tr>
   <tr>
     <td align="center"><b>Timer</b></td>
-    <td align="center"><b>Analytics</b></td>
+    <td align="center"><b>Box Breathing</b></td>
   </tr>
   <tr>
-    <td align="center"><img src="assets/screenshots/breathing.png" alt="Breathing screen" width="400"></td>
-    <td align="center"><img src="assets/screenshots/biometric.png" alt="Biometric dashboard" width="400"></td>
+    <td align="center"><img src="assets/screenshots/recovery.png" alt="Recovery wind-down screen" width="400"></td>
+    <td align="center"><img src="assets/screenshots/settings.png" alt="Settings screen" width="400"></td>
   </tr>
   <tr>
-    <td align="center"><b>Breathing</b></td>
-    <td align="center"><b>Biometric</b></td>
+    <td align="center"><b>Recovery (Wind Down)</b></td>
+    <td align="center"><b>Settings</b></td>
   </tr>
 </table>
 
