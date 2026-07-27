@@ -1,0 +1,111 @@
+name: Release Desktop Builds
+
+# Builds Windows, macOS, and Linux desktop executables and publishes them as a
+# GitHub Release. Triggers on version tags (v*) for real releases, or via
+# workflow_dispatch to produce testable artifacts (downloadable from the run's
+# Artifacts tab) without creating a release.
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Build Windows
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+
+      - run: flutter build windows --release
+
+      - name: Archive Windows bundle
+        run: Compress-Archive -Path build/windows/x64/runner/Release/* -DestinationPath asyndence-windows-x64.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asyndence-windows-x64
+          path: asyndence-windows-x64.zip
+          retention-days: 30
+
+  build-macos:
+    name: Build macOS
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+
+      - run: flutter build macos --release
+
+      - name: Archive macOS bundle
+        run: ditto -c -k --keepParent build/macos/Build/Products/Release/asyndence.app asyndence-macos.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asyndence-macos
+          path: asyndence-macos.zip
+          retention-days: 30
+
+  build-linux:
+    name: Build Linux
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config \
+            libgtk-3-dev liblzma-dev build-essential libasound2-dev
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+
+      - run: flutter build linux --release
+
+      - name: Archive Linux bundle
+        run: tar -czf asyndence-linux-x64.tar.gz -C build/linux/x64/release/bundle .
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asyndence-linux-x64
+          path: asyndence-linux-x64.tar.gz
+          retention-days: 30
+
+  release:
+    name: Publish GitHub Release
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: [build-windows, build-macos, build-linux]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            artifacts/asyndence-windows-x64/asyndence-windows-x64.zip
+            artifacts/asyndence-macos/asyndence-macos.zip
+            artifacts/asyndence-linux-x64/asyndence-linux-x64.tar.gz
