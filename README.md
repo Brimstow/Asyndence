@@ -23,6 +23,10 @@ Asyndence is a desktop-first focus timer built around ultradian rhythms: long, f
 
 Unlike most Pomodoro timers, Asyndence does not treat rest as a failure. It treats recovery as part of the work. The result is longer, more sustainable deep work sessions without the afternoon crash.
 
+## Current status
+
+Desktop phase, in active development. The focus timer, session analytics, guided breathing, and recovery protocols are working today. BLE + HRV biometrics are built and tested — rolling into the guided recovery flow next.
+
 ## Who is it for?
 
 Asyndence is built for anyone whose work requires long, uninterrupted focus:
