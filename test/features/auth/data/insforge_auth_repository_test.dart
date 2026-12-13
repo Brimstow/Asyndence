@@ -287,13 +287,13 @@ void main() {
 
   group('JWT decoding edge cases', () {
     test('malformed token with 2 parts returns fallback user', () async {
-      final twoPartToken = 'header.payload'; // missing signature segment
+      const twoPartToken = 'header.payload'; // missing signature segment
 
       when(() => mockClient.post<Map<String, dynamic>>(
             any(),
             body: any(named: 'body'),
             fromJson: any(named: 'fromJson'),
-          )).thenAnswer((_) async => Right({
+          )).thenAnswer((_) async => const Right({
             'access_token': twoPartToken,
             'refresh_token': 'refresh',
           }));
@@ -318,13 +318,13 @@ void main() {
     });
 
     test('malformed token with 4+ parts returns fallback user', () async {
-      final fourPartToken = 'a.b.c.d'; // extra segments
+      const fourPartToken = 'a.b.c.d'; // extra segments
 
       when(() => mockClient.post<Map<String, dynamic>>(
             any(),
             body: any(named: 'body'),
             fromJson: any(named: 'fromJson'),
-          )).thenAnswer((_) async => Right({
+          )).thenAnswer((_) async => const Right({
             'access_token': fourPartToken,
             'refresh_token': 'refresh',
           }));
@@ -425,7 +425,7 @@ void main() {
             any(),
             body: any(named: 'body'),
             fromJson: any(named: 'fromJson'),
-          )).thenAnswer((_) async => Right({
+          )).thenAnswer((_) async => const Right({
             'refresh_token': 'refresh',
             // no access_token
           }));

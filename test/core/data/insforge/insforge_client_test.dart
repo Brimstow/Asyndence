@@ -46,7 +46,7 @@ void main() {
         .thenAnswer((_) async => null);
   });
 
-  http.StreamedResponse _streamedResponse(int statusCode, String body) {
+  http.StreamedResponse makeStreamedResponse(int statusCode, String body) {
     final bytes = utf8.encode(body);
     return http.StreamedResponse(
       Stream.value(bytes),
@@ -58,7 +58,7 @@ void main() {
   group('GET requests', () {
     test('returns Right on 200 with parsed JSON', () async {
       when(() => mockHttp.send(any())).thenAnswer(
-        (_) async => _streamedResponse(200, '{"name":"test"}'),
+        (_) async => makeStreamedResponse(200, '{"name":"test"}'),
       );
 
       final result = await client.get<Map<String, dynamic>>(
@@ -75,7 +75,7 @@ void main() {
 
     test('injects Authorization and apikey headers', () async {
       when(() => mockHttp.send(any())).thenAnswer(
-        (_) async => _streamedResponse(200, '{}'),
+        (_) async => makeStreamedResponse(200, '{}'),
       );
 
       await client.get<Map<String, dynamic>>(
@@ -92,7 +92,7 @@ void main() {
 
     test('includes query parameters', () async {
       when(() => mockHttp.send(any())).thenAnswer(
-        (_) async => _streamedResponse(200, '{}'),
+        (_) async => makeStreamedResponse(200, '{}'),
       );
 
       await client.get<Map<String, dynamic>>(
@@ -111,7 +111,7 @@ void main() {
   group('POST requests', () {
     test('sends body as JSON', () async {
       when(() => mockHttp.send(any())).thenAnswer(
-        (_) async => _streamedResponse(201, '{"id":"123"}'),
+        (_) async => makeStreamedResponse(201, '{"id":"123"}'),
       );
 
       final result = await client.post<Map<String, dynamic>>(
@@ -132,7 +132,7 @@ void main() {
   group('upsert', () {
     test('sends POST with Prefer header', () async {
       when(() => mockHttp.send(any())).thenAnswer(
-        (_) async => _streamedResponse(200, '{}'),
+        (_) async => makeStreamedResponse(200, '{}'),
       );
 
       await client.upsert<Map<String, dynamic>>(
@@ -152,7 +152,7 @@ void main() {
   group('error mapping', () {
     test('400 returns NetworkFailure', () async {
       when(() => mockHttp.send(any())).thenAnswer(
-        (_) async => _streamedResponse(400, '{"message":"bad request"}'),
+        (_) async => makeStreamedResponse(400, '{"message":"bad request"}'),
       );
 
       final result = await client.get<void>('/api/bad');
@@ -169,7 +169,7 @@ void main() {
 
     test('422 returns ValidationFailure', () async {
       when(() => mockHttp.send(any())).thenAnswer(
-        (_) async => _streamedResponse(422, '{"message":"invalid field"}'),
+        (_) async => makeStreamedResponse(422, '{"message":"invalid field"}'),
       );
 
       final result = await client.post<void>('/api/test', body: {});
@@ -183,7 +183,7 @@ void main() {
 
     test('500 returns NetworkFailure', () async {
       when(() => mockHttp.send(any())).thenAnswer(
-        (_) async => _streamedResponse(500, '{"error":"internal"}'),
+        (_) async => makeStreamedResponse(500, '{"error":"internal"}'),
       );
 
       final result = await client.get<void>('/api/fail');
@@ -200,7 +200,7 @@ void main() {
 
     test('429 returns NetworkFailure with rate limit message', () async {
       when(() => mockHttp.send(any())).thenAnswer(
-        (_) async => _streamedResponse(429, ''),
+        (_) async => makeStreamedResponse(429, ''),
       );
 
       final result = await client.get<void>('/api/test');
@@ -263,16 +263,16 @@ void main() {
         callCount++;
         if (callCount == 1) {
           // First call: 401
-          return _streamedResponse(401, '{"message":"expired"}');
+          return makeStreamedResponse(401, '{"message":"expired"}');
         } else if (callCount == 2) {
           // Refresh call: success
-          return _streamedResponse(
+          return makeStreamedResponse(
             200,
             '{"access_token":"new_token","refresh_token":"new_refresh"}',
           );
         } else {
           // Retry: success
-          return _streamedResponse(200, '{"data":"success"}');
+          return makeStreamedResponse(200, '{"data":"success"}');
         }
       });
 
@@ -294,7 +294,7 @@ void main() {
           .thenAnswer((_) async => 'refresh_token');
 
       when(() => mockHttp.send(any())).thenAnswer(
-        (_) async => _streamedResponse(401, '{"message":"expired"}'),
+        (_) async => makeStreamedResponse(401, '{"message":"expired"}'),
       );
 
       final result = await client.get<void>('/api/protected');
@@ -317,7 +317,7 @@ void main() {
           .thenAnswer((_) async => null);
 
       when(() => mockHttp.send(any())).thenAnswer(
-        (_) async => _streamedResponse(401, ''),
+        (_) async => makeStreamedResponse(401, ''),
       );
 
       final result = await client.get<void>('/api/protected');
@@ -335,7 +335,7 @@ void main() {
       when(() => mockTokenStorage.getAccessToken())
           .thenAnswer((_) async => null);
       when(() => mockHttp.send(any())).thenAnswer(
-        (_) async => _streamedResponse(200, '{}'),
+        (_) async => makeStreamedResponse(200, '{}'),
       );
 
       await client.get<Map<String, dynamic>>(
@@ -353,7 +353,7 @@ void main() {
   group('DELETE requests', () {
     test('returns Right(null) on success', () async {
       when(() => mockHttp.send(any())).thenAnswer(
-        (_) async => _streamedResponse(204, ''),
+        (_) async => makeStreamedResponse(204, ''),
       );
 
       final result = await client.delete('/api/items/123');

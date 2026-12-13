@@ -110,7 +110,7 @@ class InsForgeClient {
       if (response.statusCode == 401 && !isRetry) {
         final refreshed = await _tryRefreshToken();
         if (refreshed) {
-          return _request(
+          return await _request(
             method,
             path,
             body: body,

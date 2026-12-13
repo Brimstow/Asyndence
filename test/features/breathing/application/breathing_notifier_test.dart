@@ -269,17 +269,17 @@ void main() {
     test('audioEnabled=false suppresses audio cues', () async {
       // Use a separate mock so calls from other containers don't leak.
       final noAudioMock = MockAudioCueService();
-      when(() => noAudioMock.initialize()).thenAnswer((_) async {});
+      when(noAudioMock.initialize).thenAnswer((_) async {});
       when(() => noAudioMock.playPhaseTransition(
             from: any(named: 'from'),
             to: any(named: 'to'),
           )).thenAnswer((_) async {});
-      when(() => noAudioMock.playSessionStart()).thenAnswer((_) async {});
-      when(() => noAudioMock.playSessionComplete()).thenAnswer((_) async {});
-      when(() => noAudioMock.playWindDownWarning()).thenAnswer((_) async {});
+      when(noAudioMock.playSessionStart).thenAnswer((_) async {});
+      when(noAudioMock.playSessionComplete).thenAnswer((_) async {});
+      when(noAudioMock.playWindDownWarning).thenAnswer((_) async {});
       when(() => noAudioMock.playBytes(any())).thenAnswer((_) async {});
       when(() => noAudioMock.setVolume(any())).thenAnswer((_) async {});
-      when(() => noAudioMock.dispose()).thenAnswer((_) async {});
+      when(noAudioMock.dispose).thenAnswer((_) async {});
 
       final prefs = await SharedPreferences.getInstance();
       final containerNoAudio = ProviderContainer(overrides: [
@@ -289,7 +289,7 @@ void main() {
           LocalEntitlementService(prefs),
         ),
         settingsNotifierProvider
-            .overrideWith(() => _DisabledAudioSettingsNotifier()),
+            .overrideWith(_DisabledAudioSettingsNotifier.new),
       ]);
 
       // Wait for settings to resolve (AsyncNotifier).
@@ -301,7 +301,7 @@ void main() {
 
       await Future<void>.delayed(Duration.zero);
 
-      verifyNever(() => noAudioMock.playSessionStart());
+      verifyNever(noAudioMock.playSessionStart);
       verifyNever(() => noAudioMock.playPhaseTransition(
             from: any(named: 'from'),
             to: any(named: 'to'),

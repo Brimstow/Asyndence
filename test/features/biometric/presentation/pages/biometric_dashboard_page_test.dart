@@ -17,23 +17,22 @@ void main() {
       BleInitResult bleResult = BleInitResult.ready,
       ConnectionStatus connectionStatus = ConnectionStatus.disconnected,
       String? deviceName,
-    }) {
-      return ProviderScope(
-        overrides: [
-          bleInitResultProvider.overrideWithValue(bleResult),
-          biometricConnectionStatusProvider.overrideWith(
-            () => _TestConnectionStatus(connectionStatus),
+    }) =>
+        ProviderScope(
+          overrides: [
+            bleInitResultProvider.overrideWithValue(bleResult),
+            biometricConnectionStatusProvider.overrideWith(
+              () => _TestConnectionStatus(connectionStatus),
+            ),
+            connectedDeviceNameProvider.overrideWith(
+              () => _TestDeviceName(deviceName),
+            ),
+          ],
+          child: MaterialApp(
+            home: const BiometricDashboardPage(),
+            navigatorObservers: [_FakeNavigatorObserver()],
           ),
-          connectedDeviceNameProvider.overrideWith(
-            () => _TestDeviceName(deviceName),
-          ),
-        ],
-        child: MaterialApp(
-          home: const BiometricDashboardPage(),
-          navigatorObservers: [_FakeNavigatorObserver()],
-        ),
-      );
-    }
+        );
 
     testWidgets('renders appbar with title', (tester) async {
       await tester.pumpWidget(buildPage());

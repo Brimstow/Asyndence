@@ -76,9 +76,9 @@ void main() {
 
     // ── avgRmssd and sessionDurationMinutes don't affect result ──
     test('result depends only on hrvTrend, not avgRmssd', () {
-      final low = BiometricSnapshot(
+      const low = BiometricSnapshot(
           avgRmssd: 10.0, hrvTrend: 0.0, sessionDurationMinutes: 25);
-      final high = BiometricSnapshot(
+      const high = BiometricSnapshot(
           avgRmssd: 200.0, hrvTrend: 0.0, sessionDurationMinutes: 25);
       expect(computeAdaptiveMultiplier(low), computeAdaptiveMultiplier(high));
     });
